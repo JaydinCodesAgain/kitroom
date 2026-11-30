@@ -16,7 +16,6 @@ interface JerseyMeshProps {
   revealScale?: number;
 }
 
-// Cache loaded HTMLImageElements so switching hero/product kits is instant
 const IMAGE_CACHE = new Map<string, HTMLImageElement>();
 
 function loadImageCached(url: string): Promise<HTMLImageElement | null> {
@@ -34,7 +33,6 @@ function loadImageCached(url: string): Promise<HTMLImageElement | null> {
   });
 }
 
-// Shared ultra-fine woven athletic polyester bump map (smooth & subtle, never crumbly!)
 let SHARED_FABRIC_BUMP: THREE.CanvasTexture | null = null;
 function getSmoothFabricBump(): THREE.CanvasTexture {
   if (SHARED_FABRIC_BUMP) return SHARED_FABRIC_BUMP;
@@ -47,39 +45,36 @@ function getSmoothFabricBump(): THREE.CanvasTexture {
   for (let y = 0; y < 64; y += 4) {
     for (let x = 0; x < 64; x += 4) {
       const shift = (y / 4) % 2 === 0 ? 0 : 2;
-      ctx.fillStyle = 'rgba(255,255,255,0.14)';
+      ctx.fillStyle = 'rgba(255,255,255,0.09)';
       ctx.fillRect((x + shift) % 64, y, 2, 1);
-      ctx.fillStyle = 'rgba(0,0,0,0.14)';
+      ctx.fillStyle = 'rgba(0,0,0,0.09)';
       ctx.fillRect((x + shift + 1) % 64, y + 2, 2, 1);
     }
   }
   const tex = new THREE.CanvasTexture(c);
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(16, 16);
+  tex.repeat.set(18, 18);
   tex.needsUpdate = true;
   SHARED_FABRIC_BUMP = tex;
   return tex;
 }
 
 /**
- * Takes the raw sculpted GLB mesh, irons out harsh crumpled wrinkles via
- * 3 gentle Laplacian smoothing passes (keeping collar/cuff/hem silhouette crisp),
- * and generates clean dual-side orthographic UVs:
- *  - Left half of texture (U 0.00..0.50): Front of jersey (exact fit for official kit PNG)
- *  - Right half of texture (U 0.50..1.00): Back of jersey (clean stripes + live personalisation)
+ * Volume-preserving Taubin smoothing (alternating +lambda / -mu passes):
+ * Eliminates deep cotton-shirt creases & armpit lumps completely while keeping
+ * the exact athletic shoulder, collar, sleeve, and hem silhouette crisp and unshrunk.
  */
-function buildSmoothDualUVGeometry(source: THREE.BufferGeometry): THREE.BufferGeometry {
-  // Convert to non-indexed so front/back triangles never share stretched UVs across the side seam
+function buildPressedJerseyGeometry(source: THREE.BufferGeometry): THREE.BufferGeometry {
   const indexed = source.clone();
   const posAttr = indexed.attributes.position as THREE.BufferAttribute;
   const idxAttr = indexed.index;
 
-  // Build adjacency list on indexed vertices to smoothly iron out high-frequency cloth crinkles
   if (idxAttr) {
     const vCount = posAttr.count;
     const neighbors: Set<number>[] = Array.from({ length: vCount }, () => new Set<number>());
     const arr = idxAttr.array;
+
     for (let i = 0; i < arr.length; i += 3) {
       const a = arr[i];
       const b = arr[i + 1];
@@ -89,7 +84,7 @@ function buildSmoothDualUVGeometry(source: THREE.BufferGeometry): THREE.BufferGe
       neighbors[c].add(a).add(b);
     }
 
-    // Also weld spatial duplicates by rounded position key so UV seams smooth cleanly without cracks
+    // Weld spatially coincident seam vertices so smoothing never cracks UV seams
     const keyToGroup = new Map<string, number[]>();
     for (let i = 0; i < vCount; i++) {
       const k = `${Math.round(posAttr.getX(i) * 2000)}_${Math.round(posAttr.getY(i) * 2000)}_${Math.round(posAttr.getZ(i) * 2000)}`;
@@ -110,15 +105,33 @@ function buildSmoothDualUVGeometry(source: THREE.BufferGeometry): THREE.BufferGe
       }
     }
 
+    // Detect open boundary vertices (collar rim, sleeve cuffs, bottom hem) so we pin them crisp
+    const edgeCount = new Map<string, number>();
+    const addEdge = (u: number, v: number) => {
+      const key = u < v ? `${u}_${v}` : `${v}_${u}`;
+      edgeCount.set(key, (edgeCount.get(key) ?? 0) + 1);
+    };
+    for (let i = 0; i < arr.length; i += 3) {
+      addEdge(arr[i], arr[i + 1]);
+      addEdge(arr[i + 1], arr[i + 2]);
+      addEdge(arr[i + 2], arr[i]);
+    }
+    const isBoundary = new Uint8Array(vCount);
+    edgeCount.forEach((count, key) => {
+      if (count === 1) {
+        const [u, v] = key.split('_').map(Number);
+        isBoundary[u] = 1;
+        isBoundary[v] = 1;
+      }
+    });
+
     const curr = new Float32Array(posAttr.array as Float32Array);
     const next = new Float32Array(curr.length);
-    const lambda = 0.48;
 
-    // 10 seam-preserving smoothing passes to iron out crumpled creases into clean pressed jersey cloth
-    for (let pass = 0; pass < 10; pass++) {
+    const step = (factor: number) => {
       for (let i = 0; i < vCount; i++) {
         const nSet = neighbors[i];
-        if (nSet.size < 3) {
+        if (isBoundary[i] || nSet.size < 3) {
           next[i * 3] = curr[i * 3];
           next[i * 3 + 1] = curr[i * 3 + 1];
           next[i * 3 + 2] = curr[i * 3 + 2];
@@ -133,14 +146,20 @@ function buildSmoothDualUVGeometry(source: THREE.BufferGeometry): THREE.BufferGe
           sz += curr[n * 3 + 2];
         });
         const inv = 1 / nSet.size;
-        next[i * 3] = curr[i * 3] + (sx * inv - curr[i * 3]) * lambda;
-        next[i * 3 + 1] = curr[i * 3 + 1] + (sy * inv - curr[i * 3 + 1]) * lambda;
-        next[i * 3 + 2] = curr[i * 3 + 2] + (sz * inv - curr[i * 3 + 2]) * lambda;
+        next[i * 3] = curr[i * 3] + (sx * inv - curr[i * 3]) * factor;
+        next[i * 3 + 1] = curr[i * 3 + 1] + (sy * inv - curr[i * 3 + 1]) * factor;
+        next[i * 3 + 2] = curr[i * 3 + 2] + (sz * inv - curr[i * 3 + 2]) * factor;
       }
       curr.set(next);
+    };
+
+    // 18 Taubin shrink/inflate iterations -> silky, pressed match-day jersey surface with zero volume loss
+    for (let iter = 0; iter < 18; iter++) {
+      step(0.5);
+      step(-0.52);
     }
 
-    // Re-sync welded vertices so zero seam cracks ever appear
+    // Re-sync welded seam vertices
     for (const group of keyToGroup.values()) {
       if (group.length > 1) {
         let ax = 0;
@@ -164,7 +183,14 @@ function buildSmoothDualUVGeometry(source: THREE.BufferGeometry): THREE.BufferGe
     posAttr.needsUpdate = true;
   }
 
-  // Compute silky smooth vertex normals BEFORE splitting for UVs
+  // Center geometry cleanly around origin (0,0,0) so collar & hem never crop
+  indexed.computeBoundingBox();
+  const bb0 = indexed.boundingBox!;
+  const cx = (bb0.min.x + bb0.max.x) / 2;
+  const cy = (bb0.min.y + bb0.max.y) / 2;
+  const cz = (bb0.min.z + bb0.max.z) / 2;
+  indexed.translate(-cx, -cy, -cz);
+
   indexed.computeVertexNormals();
   indexed.computeBoundingBox();
   const bb = indexed.boundingBox!;
@@ -183,20 +209,17 @@ function buildSmoothDualUVGeometry(source: THREE.BufferGeometry): THREE.BufferGe
   const uvs = new Float32Array(p.count * 2);
 
   for (let i = 0; i < p.count; i += 3) {
-    // Classify triangle as FRONT or BACK using average Z & normal Z
     const avgNz = (n.getZ(i) + n.getZ(i + 1) + n.getZ(i + 2)) / 3;
     const avgZ = (p.getZ(i) + p.getZ(i + 1) + p.getZ(i + 2)) / 3;
-    const isFront = avgNz >= -0.08 && avgZ >= -0.02;
+    const isFront = avgNz >= -0.06 && avgZ >= -0.015;
 
     for (let k = 0; k < 3; k++) {
       const vi = i + k;
       const nx = THREE.MathUtils.clamp((p.getX(vi) - minX) / spanX, 0, 1);
       const ny = THREE.MathUtils.clamp((p.getY(vi) - minY) / spanY, 0, 1);
       if (isFront) {
-        // Front half of canvas: U in [0.02, 0.48]
         uvs[vi * 2] = 0.02 + nx * 0.46;
       } else {
-        // Back half of canvas (mirrored horizontally): U in [0.52, 0.98]
         uvs[vi * 2] = 0.52 + (1 - nx) * 0.46;
       }
       uvs[vi * 2 + 1] = 0.02 + ny * 0.96;
@@ -207,10 +230,6 @@ function buildSmoothDualUVGeometry(source: THREE.BufferGeometry): THREE.BufferGe
   return nonIdx;
 }
 
-/**
- * Composites the real official kit PNG cleanly onto the front half (0..512)
- * and renders a tailored matching back panel + live personalisation onto the back half (512..1024).
- */
 function buildCompositeKitTexture(
   img: HTMLImageElement,
   design: JerseyDesign,
@@ -224,18 +243,15 @@ function buildCompositeKitTexture(
   canvas.height = height;
   const ctx = canvas.getContext('2d')!;
 
-  // 1. Base fabric colour across full canvas (prevents any edge halo at seams)
   ctx.fillStyle = design.primaryColor;
   ctx.fillRect(0, 0, width, height);
 
-  // 2. FRONT HALF (0..512): Paint official kit cropped tightly to its exact shirt alpha bounds
-  // Official kit PNGs consistently span X [0.13..0.87], Y [0.035..0.965]
+  // FRONT HALF (0..512)
   const srcX = img.naturalWidth * 0.13;
   const srcY = img.naturalHeight * 0.035;
   const srcW = img.naturalWidth * 0.74;
   const srcH = img.naturalHeight * 0.93;
 
-  // Draw slightly enlarged edge-bleed pass behind first so curved sleeves/hem never show seam gaps
   ctx.save();
   ctx.beginPath();
   ctx.rect(0, 0, 512, 1024);
@@ -244,7 +260,7 @@ function buildCompositeKitTexture(
   ctx.drawImage(img, srcX, srcY, srcW, srcH, 10, 20, 492, 984);
   ctx.restore();
 
-  // 3. BACK HALF (512..1024): Clean matching back fabric + stripes if striped kit
+  // BACK HALF (512..1024)
   ctx.save();
   ctx.beginPath();
   ctx.rect(512, 0, 512, 1024);
@@ -272,19 +288,16 @@ function buildCompositeKitTexture(
     ctx.fillRect(512, 0, 512, 1024);
   }
 
-  // Subtle top collar accent stripe across back neckline
   ctx.fillStyle = design.collarColor;
   ctx.fillRect(512, 0, 512, 46);
 
-  // Subtle back neck sign-off
   ctx.fillStyle = design.numberColor;
   ctx.globalAlpha = 0.72;
   ctx.font = '700 16px "JetBrains Mono", monospace';
   ctx.textAlign = 'center';
-  ctx.fillText('KITROOM · AUTHENTIC', 768, 128);
+  ctx.fillText('KIT LOCKER · AUTHENTIC', 768, 128);
   ctx.globalAlpha = 1;
 
-  // Live Custom Player Name + Squad Number
   const name = playerName?.trim().toUpperCase();
   const num = playerNumber?.trim();
   if (name || num) {
@@ -330,12 +343,6 @@ function buildCompositeKitTexture(
   return tex;
 }
 
-/**
- * Smooth, pressed, tailored 3D Football Shirt:
- * - Irons out crumpled GLB folds via Laplacian vertex smoothing
- * - Uses clean dual-side orthographic UVs (zero torn Decal edges or z-fighting!)
- * - Silky fine athletic polyester bump map (zero crumbly JPEG normal-map noise!)
- */
 export function JerseyMesh({
   design,
   imageUrl,
@@ -349,7 +356,7 @@ export function JerseyMesh({
   const groupRef = useRef<THREE.Group>(null);
   const gltf = useGLTF('/models/shirt_baked.glb');
 
-  const smoothGeometry = useMemo(() => {
+  const pressedGeometry = useMemo(() => {
     const node = gltf.nodes.T_Shirt_male as THREE.Mesh | undefined;
     let baseGeom = node?.geometry;
     if (!baseGeom) {
@@ -357,14 +364,14 @@ export function JerseyMesh({
         if (!baseGeom && (obj as THREE.Mesh).isMesh) baseGeom = (obj as THREE.Mesh).geometry;
       });
     }
-    return baseGeom ? buildSmoothDualUVGeometry(baseGeom) : null;
+    return baseGeom ? buildPressedJerseyGeometry(baseGeom) : null;
   }, [gltf]);
 
   useEffect(() => {
     return () => {
-      smoothGeometry?.dispose();
+      pressedGeometry?.dispose();
     };
-  }, [smoothGeometry]);
+  }, [pressedGeometry]);
 
   const [kitImg, setKitImg] = useState<HTMLImageElement | null>(() =>
     imageUrl ? IMAGE_CACHE.get(imageUrl) ?? null : null
@@ -387,7 +394,6 @@ export function JerseyMesh({
   const playerName = personalisation?.playerName;
   const playerNumber = personalisation?.number;
 
-  // Build crisp composite front+back texture whenever kit or personalisation updates
   const compositeMap = useMemo(() => {
     if (kitImg) {
       return buildCompositeKitTexture(kitImg, design, playerName, playerNumber);
@@ -420,39 +426,39 @@ export function JerseyMesh({
     const t = state.clock.getElapsedTime();
     const dt = Math.min(delta, 0.05);
 
-    const targetS = 3.05 * revealScale;
+    const targetS = 3.2 * revealScale;
     g.scale.setScalar(THREE.MathUtils.lerp(g.scale.x, targetS, Math.min(1, dt * 7)));
 
     if (!reducedMotion) {
-      g.position.y = 0.04 + Math.sin(t * 1.1) * 0.035;
+      g.position.y = Math.sin(t * 1.05) * 0.032;
     }
 
     if (targetYaw !== null) {
       g.rotation.y = THREE.MathUtils.lerp(g.rotation.y, targetYaw, Math.min(1, dt * 6));
     } else if (autoRotate && !reducedMotion) {
-      g.rotation.y = Math.sin(t * 0.55) * 0.52;
+      g.rotation.y = Math.sin(t * 0.48) * 0.46;
     }
 
     if (mouseReactive && !reducedMotion) {
-      const targetTiltX = THREE.MathUtils.clamp(-state.pointer.y * 0.14, -0.18, 0.18);
-      const targetTiltZ = THREE.MathUtils.clamp(-state.pointer.x * 0.08, -0.12, 0.12);
+      const targetTiltX = THREE.MathUtils.clamp(-state.pointer.y * 0.12, -0.15, 0.15);
+      const targetTiltZ = THREE.MathUtils.clamp(-state.pointer.x * 0.06, -0.1, 0.1);
       g.rotation.x = THREE.MathUtils.lerp(g.rotation.x, targetTiltX, Math.min(1, dt * 4.5));
       g.rotation.z = THREE.MathUtils.lerp(g.rotation.z, targetTiltZ, Math.min(1, dt * 4.5));
     }
   });
 
-  if (!smoothGeometry) return null;
+  if (!pressedGeometry) return null;
 
   const activeMap = compositeMap ?? fallbackTextures?.map ?? null;
 
   return (
-    <group ref={groupRef} scale={3.05 * revealScale} position={[0, 0.04, 0]}>
-      <mesh geometry={smoothGeometry}>
+    <group ref={groupRef} scale={3.2 * revealScale} position={[0, 0, 0]}>
+      <mesh geometry={pressedGeometry}>
         <meshStandardMaterial
           map={activeMap}
           bumpMap={smoothBump}
-          bumpScale={0.0012}
-          roughness={design.fabricFinish === 'vintage-cotton' ? 0.85 : 0.72}
+          bumpScale={0.0008}
+          roughness={design.fabricFinish === 'vintage-cotton' ? 0.86 : 0.76}
           metalness={0.02}
           side={THREE.DoubleSide}
         />

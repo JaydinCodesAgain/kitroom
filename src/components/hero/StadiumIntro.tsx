@@ -25,10 +25,8 @@ const BEATS: { id: Exclude<IntroPhase, 'ready' | 'complete'>; label: string }[] 
 ];
 
 /**
- * Real Cinema Video + Real Multi-Layered Stadium Audio 10-Second Walkout.
- * - Uses genuine hardware-decoded 720p night stadium video (`stadium-walkout.mp4`)
- * - Synchronized real audio (tunnel reverb, muffled->open 70k crowd roar, footsteps,
- *   4 metal-halide floodlight breaker clacks, tension riser, and BOOM sub-impact).
+ * KIT LOCKER 10-Second Cinema Walkout Film + Real Synchronized Stadium Sound.
+ * Sharp architectural broadcast typography — zero AI-style pill badges.
  */
 export function StadiumIntro({
   phase,
@@ -56,20 +54,16 @@ export function StadiumIntro({
   const isPlaying = phase !== 'ready' && phase !== 'complete';
   const isOverlayOpen = phase !== 'complete';
 
-  // Ensure background cinema video runs cleanly
   useEffect(() => {
     const vid = videoRef.current;
     if (!vid) return;
     if (isOverlayOpen) {
-      vid.play().catch(() => {
-        /* ignore autoplay reject */
-      });
+      vid.play().catch(() => {});
     } else {
       vid.pause();
     }
   }, [isOverlayOpen, phase]);
 
-  // Master 10-second timeline + synchronized audio playback
   useEffect(() => {
     if (!isPlaying) {
       stadiumAudio.stop();
@@ -82,13 +76,11 @@ export function StadiumIntro({
       return;
     }
 
-    // Start video from beginning for crisp walkout timing
     if (videoRef.current) {
       videoRef.current.currentTime = 0;
       videoRef.current.play().catch(() => {});
     }
 
-    // Launch real stadium audio sequence!
     stadiumAudio.playSequence(mutedRef.current).catch(() => {});
 
     const startTime = performance.now();
@@ -106,23 +98,14 @@ export function StadiumIntro({
       }, 0)
     );
 
-    // Beat 2 (2.2s): Emerge onto the live roaring pitch
     timers.push(window.setTimeout(() => onPhaseChangeRef.current('pitch'), 2200));
-
-    // Beat 3 (4.5s - 7.4s): 4 Stadium Floodlight Towers Ignite Sequentially
     timers.push(window.setTimeout(() => onPhaseChangeRef.current('floodlights'), 4500));
     timers.push(window.setTimeout(() => setLitTowers(1), 4650));
     timers.push(window.setTimeout(() => setLitTowers(2), 5350));
     timers.push(window.setTimeout(() => setLitTowers(3), 6050));
     timers.push(window.setTimeout(() => setLitTowers(4), 6750));
-
-    // Beat 4 (7.4s): Riser & Centre-Spot Spotlight Lock
     timers.push(window.setTimeout(() => onPhaseChangeRef.current('lock'), 7400));
-
-    // Beat 5 (8.6s): BOOM! Actual official kit slams into full floodlights
     timers.push(window.setTimeout(() => onPhaseChangeRef.current('boom'), 8600));
-
-    // 10.0s: Seamless handoff into interactive 3D hero
     timers.push(window.setTimeout(() => onPhaseChangeRef.current('complete'), TOTAL_DURATION_MS));
 
     return () => {
@@ -150,7 +133,6 @@ export function StadiumIntro({
     onPhaseChange('tunnel');
   };
 
-  // Dynamic dark-tunnel -> blazing-floodlights exposure grading over the REAL stadium video
   const videoExposure =
     phase === 'ready'
       ? 0.28
@@ -193,11 +175,11 @@ export function StadiumIntro({
         <motion.div
           key="stadium-cinema-intro"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } }}
+          exit={{ opacity: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } }}
           className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#030406]"
-          aria-label="KITROOM 10 second stadium pitch walkout film"
+          aria-label="KIT LOCKER 10 second stadium pitch walkout film"
         >
-          {/* REAL HARDWARE-DECODED 720p NIGHT STADIUM VIDEO */}
+          {/* Hardware-Decoded 720p Night Stadium Video */}
           <motion.div
             animate={{ scale: videoScale }}
             transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
@@ -212,13 +194,11 @@ export function StadiumIntro({
               loop
               preload="auto"
               className="h-full w-full object-cover object-center transition-opacity duration-500"
-              style={{
-                opacity: videoExposure,
-              }}
+              style={{ opacity: videoExposure }}
             />
           </motion.div>
 
-          {/* Dark Tunnel Archway Overlay (opens wide when stepping from tunnel onto pitch!) */}
+          {/* Tunnel Archway Framing */}
           <motion.div
             animate={{
               opacity: phase === 'ready' ? 0.88 : phase === 'tunnel' ? 0.92 : 0.25,
@@ -232,26 +212,23 @@ export function StadiumIntro({
             }}
           />
 
-          {/* Cinematic Letterbox Bars for True Film Feel */}
+          {/* Cinema Letterbox Bars */}
           <div className="pointer-events-none fixed inset-x-0 top-0 z-30 h-8 bg-black/90 sm:h-10" />
           <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-20 bg-gradient-to-t from-black via-black/90 to-transparent" />
 
-          {/* ==================== PHASE 0: 1-CLICK SOUND-UNLOCK GATE ==================== */}
+          {/* PHASE 0: CLEAN 1-CLICK SOUND GATE */}
           {phase === 'ready' && (
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               className="relative z-20 flex flex-col items-center px-6 text-center"
             >
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/55 px-4 py-1.5 backdrop-blur-md">
-                <Volume2 className="h-3.5 w-3.5 text-[#C8FF00]" />
-                <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-zinc-200">
-                  Matchday Film · Best With Sound
-                </span>
-              </div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#C8FF00]">
+                Matchday Film · Best With Sound
+              </p>
 
-              <h1 className="mt-5 font-display text-6xl font-black uppercase leading-[0.86] tracking-[0.06em] text-[#F4F5F2] sm:mt-6 sm:text-9xl">
-                KITROOM
+              <h1 className="mt-4 font-display text-6xl font-black uppercase leading-[0.86] tracking-[0.06em] text-[#F4F5F2] sm:text-9xl">
+                KIT LOCKER
               </h1>
               <p className="mt-3 font-editorial text-xl italic text-zinc-300 sm:text-3xl">
                 Walk the tunnel. Step under the lights.
@@ -259,10 +236,9 @@ export function StadiumIntro({
 
               <motion.button
                 type="button"
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.96 }}
+                whileTap={{ scale: 0.97 }}
                 onClick={handleEnterWithSound}
-                className="mt-8 inline-flex h-14 items-center gap-3 rounded-full bg-[#C8FF00] px-8 font-display text-xl font-black uppercase tracking-[0.12em] text-[#08090B] shadow-[0_0_55px_rgba(200,255,0,0.38)] transition-colors hover:bg-[#d8ff4a] sm:mt-9 sm:h-15 sm:px-9 sm:text-2xl sm:tracking-[0.14em]"
+                className="mt-8 inline-flex h-14 items-center gap-3 bg-[#C8FF00] px-9 font-display text-xl font-black uppercase tracking-[0.14em] text-[#08090B] transition-colors hover:bg-[#d8ff4a] sm:h-15 sm:text-2xl"
               >
                 <Play className="h-5 w-5 fill-current" />
                 ENTER THE PITCH
@@ -278,10 +254,9 @@ export function StadiumIntro({
             </motion.div>
           )}
 
-          {/* ==================== PHASES 1-5: 10-SECOND REAL FILM EXPERIENCE ==================== */}
+          {/* PHASES 1-5: 10-SECOND REAL FILM EXPERIENCE */}
           {isPlaying && (
             <>
-              {/* Floodlight Roof Flares Synced with Heavy Breaker Clacks */}
               <div className="pointer-events-none absolute inset-0 overflow-hidden">
                 {litTowers >= 1 && (
                   <motion.div
@@ -333,39 +308,16 @@ export function StadiumIntro({
                 )}
               </div>
 
-              {/* Centre-Spot Lock Ring (7.4s - 8.6s) */}
-              {phase === 'lock' && (
+              {phase === 'boom' && (
                 <motion.div
-                  initial={{ scale: 2.1, opacity: 0 }}
-                  animate={{ scale: 0.68, opacity: 0.92 }}
-                  transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
-                  className="pointer-events-none absolute h-72 w-72 rounded-full border-2 border-[#C8FF00]/80 will-change-transform"
+                  initial={{ opacity: 0.9 }}
+                  animate={{ opacity: 0 }}
+                  transition={{ duration: 0.72, ease: 'easeOut' }}
+                  className="pointer-events-none absolute inset-0 bg-white"
+                  style={{ boxShadow: `inset 0 0 120px ${clubColor}66` }}
                 />
               )}
 
-              {/* BOOM Flash & Shockwave Ring (8.6s - 10.0s) */}
-              {phase === 'boom' && (
-                <>
-                  <motion.div
-                    initial={{ opacity: 0.92 }}
-                    animate={{ opacity: 0 }}
-                    transition={{ duration: 0.72, ease: 'easeOut' }}
-                    className="pointer-events-none absolute inset-0 bg-white"
-                  />
-                  <motion.div
-                    initial={{ scale: 0.2, opacity: 0.95 }}
-                    animate={{ scale: 3.4, opacity: 0 }}
-                    transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
-                    className="pointer-events-none absolute h-72 w-72 rounded-full border-2 will-change-transform"
-                    style={{
-                      borderColor: '#C8FF00',
-                      boxShadow: `0 0 80px 18px ${clubColor}99`,
-                    }}
-                  />
-                </>
-              )}
-
-              {/* Centre Story Copy -> BOOM Actual Kit Reveal */}
               <div className="relative z-20 flex flex-col items-center px-6 text-center">
                 {phase !== 'boom' ? (
                   <>
@@ -374,7 +326,7 @@ export function StadiumIntro({
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.35 }}
-                      className="rounded-full bg-black/50 px-4 py-1 font-mono text-xs uppercase tracking-[0.32em] text-[#C8FF00] backdrop-blur-sm"
+                      className="font-mono text-xs uppercase tracking-[0.32em] text-[#C8FF00]"
                     >
                       {phase === 'tunnel' && '20:45 KICK-OFF · TUNNEL WALK'}
                       {phase === 'pitch' && '70,000 ROARING · ON THE PITCH'}
@@ -388,7 +340,7 @@ export function StadiumIntro({
                       initial={{ opacity: 0, y: 18, scale: 0.96 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                      className="mt-4 font-display text-6xl font-black uppercase leading-[0.88] tracking-[0.06em] text-[#F4F5F2] drop-shadow-[0_12px_32px_rgba(0,0,0,0.95)] sm:text-8xl lg:text-9xl"
+                      className="mt-4 font-display text-5xl font-black uppercase leading-[0.88] tracking-[0.06em] text-[#F4F5F2] drop-shadow-[0_12px_32px_rgba(0,0,0,0.95)] sm:text-8xl lg:text-9xl"
                     >
                       {phase === 'tunnel' && 'FEEL THE NOISE.'}
                       {phase === 'pitch' && 'STEP ONTO THE PITCH.'}
@@ -396,39 +348,36 @@ export function StadiumIntro({
                       {phase === 'lock' && 'WEAR THE GAME.'}
                     </motion.h2>
 
-                    <div className="mt-7 flex items-center gap-3">
+                    <div className="mt-7 flex items-center gap-2.5">
                       {[1, 2, 3, 4].map((n) => (
                         <span
                           key={n}
-                          className={`h-2 w-10 rounded-full transition-all duration-200 ${
-                            litTowers >= n
-                              ? 'bg-[#C8FF00] shadow-[0_0_16px_#C8FF00]'
-                              : 'bg-white/20'
+                          className={`h-1 w-10 transition-colors duration-200 ${
+                            litTowers >= n ? 'bg-[#C8FF00]' : 'bg-white/20'
                           }`}
                         />
                       ))}
                     </div>
                   </>
                 ) : (
-                  /* BOOM: THE ACTUAL OFFICIAL KIT SLAMS INTO THE FLOODLIT STADIUM */
                   <motion.div
-                    initial={{ scale: 0.38, opacity: 0, y: 40 }}
-                    animate={{ scale: [0.38, 1.08, 1.0], opacity: 1, y: 0 }}
-                    transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+                    initial={{ scale: 0.42, opacity: 0, y: 36 }}
+                    animate={{ scale: [0.42, 1.06, 1.0], opacity: 1, y: 0 }}
+                    transition={{ duration: 0.62, ease: [0.16, 1, 0.3, 1] }}
                     className="flex flex-col items-center will-change-transform"
                   >
                     {kitImageUrl && (
                       <img
                         src={kitImageUrl}
                         alt={kitName || 'Official Matchday Kit'}
-                        className="h-[235px] w-auto object-contain drop-shadow-[0_32px_64px_rgba(0,0,0,0.95)] sm:h-[390px]"
+                        className="h-[245px] w-auto object-contain drop-shadow-[0_32px_64px_rgba(0,0,0,0.95)] sm:h-[390px]"
                       />
                     )}
                     <motion.p
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.2, duration: 0.35 }}
-                      className="mt-4 rounded-full bg-black/60 px-4 py-1 font-mono text-xs uppercase tracking-[0.28em] text-[#C8FF00]"
+                      className="mt-4 font-mono text-xs uppercase tracking-[0.28em] text-[#C8FF00]"
                     >
                       {clubName || 'OFFICIAL 2026/27'} · LIVE NOW
                     </motion.p>
@@ -436,7 +385,7 @@ export function StadiumIntro({
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.26, duration: 0.35 }}
-                      className="mt-1 font-display text-4xl font-black uppercase tracking-wider text-white drop-shadow-[0_6px_20px_rgba(0,0,0,0.9)] sm:text-5xl"
+                      className="mt-1 font-display text-4xl font-black uppercase tracking-wider text-white sm:text-5xl"
                     >
                       {kitName || 'WEAR THE GAME.'}
                     </motion.p>
@@ -444,11 +393,11 @@ export function StadiumIntro({
                 )}
               </div>
 
-              {/* Bottom Cinema Timeline + Mute Toggle + Skip */}
+              {/* Bottom Cinema Timeline */}
               <div className="pb-safe absolute inset-x-0 bottom-0 z-30 px-4 pt-3 sm:px-10 sm:pb-5">
                 <div className="mx-auto max-w-5xl">
                   <div className="mb-2.5 flex items-center justify-between gap-3">
-                    <div className="hidden items-center gap-4 md:flex">
+                    <div className="hidden items-center gap-5 md:flex">
                       {BEATS.map((b, idx) => (
                         <span
                           key={b.id}
@@ -461,17 +410,17 @@ export function StadiumIntro({
                       ))}
                     </div>
 
-                    <div className="flex w-full items-center justify-between gap-3 md:w-auto">
+                    <div className="flex w-full items-center justify-between gap-4 md:w-auto">
                       <span className="font-mono text-xs tabular-nums text-zinc-300">
                         00:{elapsedSec.toFixed(1).padStart(4, '0')} / 00:10.0
                       </span>
 
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-4">
                         <button
                           type="button"
                           onClick={handleToggleMute}
                           aria-label={muted ? 'Unmute stadium sound' : 'Mute stadium sound'}
-                          className="inline-flex h-8 items-center gap-1.5 rounded-full border border-white/20 bg-black/65 px-3 font-mono text-[11px] uppercase tracking-wider text-zinc-200 transition-colors hover:border-[#C8FF00] hover:text-[#C8FF00]"
+                          className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-zinc-200 transition-colors hover:text-[#C8FF00]"
                         >
                           {muted ? (
                             <>
@@ -479,7 +428,7 @@ export function StadiumIntro({
                             </>
                           ) : (
                             <>
-                              <Volume2 className="h-3.5 w-3.5 text-[#C8FF00]" /> Sound On
+                              <Volume2 className="h-3.5 w-3.5 text-[#C8FF00]" /> Sound
                             </>
                           )}
                         </button>
@@ -487,7 +436,7 @@ export function StadiumIntro({
                         <button
                           type="button"
                           onClick={handleSkip}
-                          className="h-8 rounded-full border border-white/20 bg-black/65 px-4 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-200 transition-colors hover:border-[#C8FF00] hover:text-[#C8FF00]"
+                          className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-300 transition-colors hover:text-[#C8FF00]"
                         >
                           Skip →
                         </button>
@@ -495,7 +444,7 @@ export function StadiumIntro({
                     </div>
                   </div>
 
-                  <div className="h-1 w-full overflow-hidden rounded-full bg-white/15">
+                  <div className="h-[2px] w-full overflow-hidden bg-white/15">
                     <motion.div
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: 1 }}

@@ -27,7 +27,7 @@ export interface JerseyDesign {
   pattern: JerseyPattern;
   stripeCount?: number;
   sponsorText?: string;
-  brandMark: 'kitroom-wing' | 'tri-stripe' | 'apex-cat' | 'heritage-diamond';
+  brandMark: 'kitlocker-wing' | 'tri-stripe' | 'apex-cat' | 'heritage-diamond';
   crestShape: 'shield' | 'circle' | 'diamond' | 'crest-classic';
   crestMonogram: string;
   crestBg: string;

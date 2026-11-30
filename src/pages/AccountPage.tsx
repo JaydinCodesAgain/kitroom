@@ -64,8 +64,8 @@ export default function AccountPage() {
   const handleAuthSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (authTab === 'signin') {
-      await signIn(email || 'jordan@kitroom.co.za', password || 'kitroom');
-      showToast('Welcome back to MY KITROOM');
+      await signIn(email || 'jordan@kitlocker.co.za', password || 'kitroom');
+      showToast('Welcome back to MY KIT LOCKER');
     } else if (authTab === 'register') {
       await register({
         email,
@@ -74,7 +74,7 @@ export default function AccountPage() {
         phone,
         password,
       });
-      showToast('Account created — Welcome to KITROOM');
+      showToast('Account created — Welcome to KIT LOCKER');
     } else {
       await authService.requestPasswordReset(email);
       setResetSent(true);
@@ -99,7 +99,7 @@ export default function AccountPage() {
     setNewCity('');
     setNewPostal('');
     setShowNewAddr(false);
-    showToast('Address saved to MY KITROOM');
+    showToast('Address saved to MY KIT LOCKER');
   };
 
   // SIGNED-OUT AUTH VIEW
@@ -111,7 +111,7 @@ export default function AccountPage() {
             Squad Access
           </p>
           <h1 className="mt-2 font-display text-6xl font-black uppercase leading-none text-[#F4F5F2]">
-            MY KITROOM
+            MY KIT LOCKER
           </h1>
 
           <div className="mt-6 grid grid-cols-3 gap-1 rounded-xl border border-white/10 bg-[#0D1016] p-1">
@@ -185,7 +185,7 @@ export default function AccountPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="jordan@kitroom.co.za"
+                placeholder="jordan@kitlocker.co.za"
                 className="mt-1.5 h-11 w-full rounded-lg border border-white/12 bg-[#08090B] px-3.5 text-sm text-white focus:border-[#C8FF00] focus:outline-none"
               />
             </div>
@@ -243,7 +243,7 @@ export default function AccountPage() {
             {authTab === 'signin' && (
               <button
                 type="button"
-                onClick={() => signIn('jordan@kitroom.co.za', 'demo')}
+                onClick={() => signIn('jordan@kitlocker.co.za', 'demo')}
                 className="h-11 w-full rounded-xl border border-white/12 font-mono text-xs uppercase tracking-wider text-zinc-300 hover:border-[#C8FF00] hover:text-[#C8FF00]"
               >
                 Quick Demo Sign-In (Jordan Morrison)
@@ -255,7 +255,7 @@ export default function AccountPage() {
     );
   }
 
-  // SIGNED-IN MY KITROOM DASHBOARD
+  // SIGNED-IN MY KIT LOCKER DASHBOARD
   return (
     <div className="min-h-screen bg-[#08090B] pt-24 pb-24">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
@@ -265,7 +265,7 @@ export default function AccountPage() {
               {user.tier} · Member Since {user.memberSince}
             </p>
             <h1 className="mt-2 font-display text-6xl font-black uppercase leading-none text-[#F4F5F2]">
-              MY KITROOM
+              MY KIT LOCKER
             </h1>
             <p className="mt-2 text-sm text-zinc-400">
               Signed in as {user.firstName} {user.surname} ({user.email})
@@ -346,7 +346,7 @@ export default function AccountPage() {
                       </div>
                     </div>
 
-                    <span className="rounded-full border border-[#C8FF00]/40 bg-[#C8FF00]/10 px-3.5 py-1 font-mono text-xs uppercase tracking-wider text-[#C8FF00]">
+                    <span className="border border-[#C8FF00]/45 bg-[#C8FF00]/10 px-3 py-1 font-mono text-xs uppercase tracking-wider text-[#C8FF00]">
                       {order.status}
                     </span>
                   </div>

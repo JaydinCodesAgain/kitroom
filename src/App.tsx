@@ -41,7 +41,7 @@ function ToastBanner() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 12 }}
-          className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full border border-white/15 bg-[#0D1016]/95 px-5 py-2.5 shadow-2xl backdrop-blur-xl"
+          className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 border border-white/15 bg-[#0A0C10]/95 px-5 py-2.5 shadow-2xl backdrop-blur-xl lg:bottom-6"
           role="status"
           aria-live="polite"
         >
@@ -65,7 +65,7 @@ function RouteFallback() {
       <div className="flex flex-col items-center gap-3">
         <div className="h-10 w-10 animate-spin rounded-full border-2 border-white/15 border-t-[#C8FF00]" />
         <span className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-500">
-          Entering KITROOM
+          Entering KIT LOCKER
         </span>
       </div>
     </div>
@@ -78,7 +78,7 @@ export default function App() {
       <StoreProvider>
         <BrowserRouter>
           <ScrollToTop />
-          <div className="kitroom-grain flex min-h-screen flex-col bg-[#08090B] pb-16 text-[#F4F5F2] lg:pb-0">
+          <div className="kitlocker-grain flex min-h-screen flex-col bg-[#08090B] pb-16 text-[#F4F5F2] lg:pb-0">
             <Navbar />
             <main className="flex-1">
               <Suspense fallback={<RouteFallback />}>

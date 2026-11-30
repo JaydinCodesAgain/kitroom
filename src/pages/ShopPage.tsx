@@ -457,7 +457,7 @@ export default function ShopPage() {
                 exit={{ opacity: 0, scale: 0.9 }}
                 type="button"
                 onClick={chip.clear}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#C8FF00]/40 bg-[#C8FF00]/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#C8FF00]"
+                className="inline-flex items-center gap-1.5 border border-[#C8FF00]/45 bg-[#C8FF00]/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#C8FF00]"
               >
                 {chip.label}
                 <X className="h-3 w-3" />

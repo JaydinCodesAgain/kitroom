@@ -53,13 +53,10 @@ export default function NationalTeamsPage() {
         <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#FFB612]/35 bg-[#007A4D]/25 px-3.5 py-1.5">
-                <span className="h-2 w-2 rounded-full bg-[#FFB612]" />
-                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFE294]">
-                  Home Nation Spotlight · South Africa
-                </span>
-              </div>
-              <h1 className="mt-4 font-display text-6xl font-black uppercase leading-[0.9] text-[#F4F5F2] sm:text-8xl">
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFB612]">
+                Home Nation Spotlight · South Africa
+              </p>
+              <h1 className="mt-3 font-display text-6xl font-black uppercase leading-[0.9] text-[#F4F5F2] sm:text-8xl">
                 NATIONAL
                 <span className="block text-[#FFB612]">COLOURS.</span>
               </h1>
@@ -126,7 +123,7 @@ export default function NationalTeamsPage() {
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="no-scrollbar flex flex-nowrap gap-5 overflow-x-auto">
             {CONTINENTS.map((c) => {
               const active = continent === c && !selectedTeamSlug;
               return (
@@ -137,13 +134,14 @@ export default function NationalTeamsPage() {
                     setContinent(c);
                     setSelectedTeamSlug('');
                   }}
-                  className={`rounded-full px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] transition-colors ${
-                    active
-                      ? 'bg-[#C8FF00] font-semibold text-[#08090B]'
-                      : 'border border-white/12 text-zinc-300 hover:border-white/30'
+                  className={`relative shrink-0 pb-2 font-mono text-xs uppercase tracking-[0.16em] transition-colors ${
+                    active ? 'text-[#F4F5F2]' : 'text-zinc-500 hover:text-zinc-200'
                   }`}
                 >
                   {c}
+                  {active && (
+                    <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[#C8FF00]" />
+                  )}
                 </button>
               );
             })}

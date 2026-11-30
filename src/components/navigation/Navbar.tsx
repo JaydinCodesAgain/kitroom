@@ -75,13 +75,13 @@ export function Navbar() {
             <Link
               to="/"
               className="group flex items-center gap-2.5 focus-visible:outline-[#C8FF00]"
-              aria-label="KITROOM Home"
+              aria-label="KIT LOCKER Home"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded bg-[#C8FF00] font-display text-lg font-black tracking-tighter text-[#08090B] transition-transform duration-200 group-hover:rotate-[-4deg]">
-                KR
+              <span className="flex h-8 w-8 items-center justify-center bg-[#C8FF00] font-display text-lg font-black tracking-tighter text-[#08090B]">
+                KL
               </span>
-              <span className="font-display text-2xl font-black uppercase tracking-[0.14em] text-[#F4F5F2]">
-                KITROOM
+              <span className="font-display text-xl font-black uppercase tracking-[0.14em] text-[#F4F5F2] sm:text-2xl">
+                KIT LOCKER
               </span>
             </Link>
           </div>
@@ -101,7 +101,7 @@ export function Navbar() {
                   {item.label}
                   {active && (
                     <motion.span
-                      layoutId="kitroom-nav-underline"
+                      layoutId="kitlocker-nav-underline"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                       className="absolute inset-x-3.5 -bottom-[1px] h-[2px] bg-[#C8FF00]"
                     />
@@ -141,7 +141,7 @@ export function Navbar() {
 
             <Link
               to="/account"
-              aria-label={user ? `MY KITROOM (${user.firstName})` : 'Sign in to MY KITROOM'}
+              aria-label={user ? `MY KIT LOCKER (${user.firstName})` : 'Sign in to MY KIT LOCKER'}
               className="relative flex h-10 w-10 items-center justify-center rounded-lg text-zinc-300 transition-colors hover:bg-white/[0.05] hover:text-white"
             >
               <User className="h-4 w-4" />
@@ -189,8 +189,8 @@ export function Navbar() {
               <div>
                 <div className="flex items-center justify-between border-b border-white/10 pb-5">
                   <div className="flex items-center gap-2.5">
-                    <span className="flex h-7 w-7 items-center justify-center rounded bg-[#C8FF00] font-display text-base font-black text-[#08090B]">
-                      KR
+                    <span className="flex h-7 w-7 items-center justify-center bg-[#C8FF00] font-display text-base font-black text-[#08090B]">
+                      KL
                     </span>
                     <span className="font-display text-xl font-black uppercase tracking-[0.14em]">
                       The Kit Locker
@@ -237,7 +237,7 @@ export function Navbar() {
                     className="flex items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] py-3 text-xs font-semibold uppercase tracking-wider text-zinc-200"
                   >
                     <User className="h-4 w-4" />
-                    MY KITROOM
+                    MY KIT LOCKER
                   </Link>
                   <Link
                     to="/wishlist"

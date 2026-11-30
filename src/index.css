@@ -57,7 +57,7 @@ body {
 }
 
 /* Lightweight static vignette depth (zero SVG feTurbulence repaint cost!) */
-.kitroom-grain::before {
+.kitlocker-grain::before {
   content: "";
   position: fixed;
   inset: 0;

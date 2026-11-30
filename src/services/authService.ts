@@ -11,7 +11,7 @@ export interface AuthUser {
   savedAddresses: Address[];
 }
 
-const SESSION_KEY = 'kitroom_auth_session_v1';
+const SESSION_KEY = 'kitlocker_auth_session_v1';
 
 /**
  * Auth Integration Boundary.

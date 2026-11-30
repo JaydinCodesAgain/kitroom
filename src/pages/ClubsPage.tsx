@@ -30,31 +30,35 @@ export default function ClubsPage() {
             Retro, and Training releases.
           </p>
 
-          {/* League Selector */}
-          <div className="mt-8 flex flex-wrap gap-2.5">
+          {/* Architectural Underline League Selector */}
+          <div className="no-scrollbar mt-8 flex flex-nowrap gap-6 overflow-x-auto border-b border-white/[0.08]">
             <button
               type="button"
               onClick={() => setSelectedLeague('all')}
-              className={`rounded-full px-5 py-2.5 font-mono text-xs uppercase tracking-[0.16em] transition-all ${
-                selectedLeague === 'all'
-                  ? 'bg-[#C8FF00] font-semibold text-[#08090B]'
-                  : 'border border-white/12 text-zinc-300 hover:border-white/30'
+              className={`relative shrink-0 pb-3.5 font-mono text-xs uppercase tracking-[0.16em] transition-colors ${
+                selectedLeague === 'all' ? 'text-[#F4F5F2]' : 'text-zinc-500 hover:text-zinc-200'
               }`}
             >
               All Leagues ({CLUBS.length})
+              {selectedLeague === 'all' && (
+                <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[#C8FF00]" />
+              )}
             </button>
             {LEAGUES.map((league) => (
               <button
                 key={league.slug}
                 type="button"
                 onClick={() => setSelectedLeague(league.slug)}
-                className={`rounded-full px-5 py-2.5 font-mono text-xs uppercase tracking-[0.16em] transition-all ${
+                className={`relative shrink-0 pb-3.5 font-mono text-xs uppercase tracking-[0.16em] transition-colors ${
                   selectedLeague === league.slug
-                    ? 'bg-[#F4F5F2] font-semibold text-[#08090B]'
-                    : 'border border-white/12 text-zinc-300 hover:border-white/30'
+                    ? 'text-[#F4F5F2]'
+                    : 'text-zinc-500 hover:text-zinc-200'
                 }`}
               >
                 {league.name}
+                {selectedLeague === league.slug && (
+                  <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[#C8FF00]" />
+                )}
               </button>
             ))}
           </div>
@@ -79,10 +83,10 @@ export default function ClubsPage() {
               >
                 <Link
                   to={`/clubs/${club.slug}`}
-                  className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0E1117] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-white/30"
+                  className="group relative flex h-full flex-col justify-between border border-white/[0.08] bg-[#0E1015] p-6 transition-colors duration-200 hover:border-white/30"
                 >
                   <div
-                    className="pointer-events-none absolute -right-14 -top-14 h-52 w-52 rounded-full opacity-20 blur-3xl transition-opacity duration-300 group-hover:opacity-45"
+                    className="absolute inset-x-0 top-0 h-[2px]"
                     style={{ backgroundColor: club.primaryColor }}
                   />
 
@@ -95,11 +99,9 @@ export default function ClubsPage() {
                         accentColor={club.accentColor}
                         shape={club.crestShape}
                         crestUrl={club.crestUrl}
-                        size={68}
+                        size={64}
                       />
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-zinc-400 transition-colors group-hover:border-[#C8FF00] group-hover:text-[#C8FF00]">
-                        <ArrowUpRight className="h-4 w-4" />
-                      </span>
+                      <ArrowUpRight className="h-4 w-4 text-zinc-500 transition-colors group-hover:text-[#C8FF00]" />
                     </div>
 
                     <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">

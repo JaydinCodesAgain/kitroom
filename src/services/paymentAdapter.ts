@@ -48,6 +48,6 @@ export async function createPaymentIntent(
         ? 'Tokenized Card Checkout (PCI-DSS Hosted Field Ready)'
         : `${provider} Express Token`,
     integrationNote:
-      'Sandbox confirmation via KITROOM Payment Adapter. Connect backend signing keys for live ZAR settlement.',
+      'Sandbox confirmation via KIT LOCKER Payment Adapter. Connect backend signing keys for live ZAR settlement.',
   };
 }

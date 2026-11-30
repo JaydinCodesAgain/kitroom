@@ -40,7 +40,7 @@ export default function ProductDetailPage() {
   const [customEnabled, setCustomEnabled] = useState(false);
   const [playerName, setPlayerName] = useState('');
   const [playerNumber, setPlayerNumber] = useState('');
-  const [displayMode, setDisplayMode] = useState<'3d' | '2d'>('2d');
+  const [displayMode, setDisplayMode] = useState<'3d' | '2d'>('3d');
   const [cameraPreset, setCameraPreset] = useState<CameraPreset>('hero');
   const [studio2DView, setStudio2DView] = useState<'front' | 'back'>('front');
   const [zoom, setZoom] = useState(1);
@@ -167,7 +167,7 @@ export default function ProductDetailPage() {
             Pretoria, Cape Town, and Durban.
           </p>
           <p>
-            <strong>Click & Collect:</strong> Complimentary collection at KITROOM Rosebank or V&A
+            <strong>Click & Collect:</strong> Complimentary collection at KIT LOCKER Rosebank or V&A
             Waterfront.
           </p>
         </div>
@@ -203,54 +203,45 @@ export default function ProductDetailPage() {
         </nav>
 
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-          {/* LEFT: INTERACTIVE 3D / STUDIO JERSEY STAGE */}
+          {/* LEFT: CLEAN ARCHITECTURAL 3D / STUDIO JERSEY STAGE (ZERO PANELS/BLOBS/PILLS) */}
           <div className="lg:col-span-7">
-            <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[#0C0E14]">
-              {/* Dynamic Club Colour Studio Glow */}
-              <div
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background: `radial-gradient(circle at 50% 45%, ${product.clubColor}30 0%, ${product.secondaryClubColor}10 48%, transparent 75%)`,
-                }}
-              />
-
-              {/* Top Stage Controls */}
-              <div className="relative z-20 flex flex-wrap items-center justify-between gap-2 p-4 sm:p-5">
-                <div className="flex items-center gap-2">
-                  <span className="rounded-full border border-white/12 bg-[#08090B]/80 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-300 backdrop-blur-md">
-                    {displayMode === '3d' ? 'Drag or Touch to Rotate 360°' : '2D Studio Inspection'}
-                  </span>
-                  {hasValidCustom && (
-                    <span className="rounded-full bg-[#C8FF00] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#08090B]">
-                      Live Print Preview
-                    </span>
-                  )}
-                </div>
-
-                <div className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#08090B]/80 p-1 backdrop-blur-md">
+            <div className="relative overflow-hidden border border-white/[0.08] bg-[#0B0D11]">
+              {/* Clean Top Mode Bar */}
+              <div className="relative z-20 flex items-center justify-between border-b border-white/[0.08] px-4 sm:px-5">
+                <div className="flex items-center gap-5">
                   <button
                     type="button"
                     onClick={() => setDisplayMode('3d')}
-                    className={`rounded px-3 py-1 font-mono text-[11px] uppercase ${
-                      displayMode === '3d'
-                        ? 'bg-[#C8FF00] font-semibold text-[#08090B]'
-                        : 'text-zinc-400 hover:text-white'
+                    className={`relative py-3.5 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors ${
+                      displayMode === '3d' ? 'text-[#F4F5F2]' : 'text-zinc-500 hover:text-zinc-200'
                     }`}
                   >
-                    3D View
+                    3D 360°
+                    {displayMode === '3d' && (
+                      <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[#C8FF00]" />
+                    )}
                   </button>
                   <button
                     type="button"
                     onClick={() => setDisplayMode('2d')}
-                    className={`rounded px-3 py-1 font-mono text-[11px] uppercase ${
-                      displayMode === '2d'
-                        ? 'bg-[#C8FF00] font-semibold text-[#08090B]'
-                        : 'text-zinc-400 hover:text-white'
+                    className={`relative py-3.5 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors ${
+                      displayMode === '2d' ? 'text-[#F4F5F2]' : 'text-zinc-500 hover:text-zinc-200'
                     }`}
                   >
-                    Studio Views
+                    Studio Flat
+                    {displayMode === '2d' && (
+                      <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[#C8FF00]" />
+                    )}
                   </button>
                 </div>
+
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+                  {hasValidCustom
+                    ? 'Live Print Active'
+                    : displayMode === '3d'
+                      ? 'Drag to Rotate'
+                      : 'Studio View'}
+                </span>
               </div>
 
               {/* Main Canvas / Visual */}

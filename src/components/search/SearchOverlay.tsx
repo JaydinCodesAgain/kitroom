@@ -79,7 +79,7 @@ export function SearchOverlay() {
           className="fixed inset-0 z-50 overflow-y-auto bg-[#060709]/92 backdrop-blur-2xl"
           role="dialog"
           aria-modal="true"
-          aria-label="Search KITROOM"
+          aria-label="Search KIT LOCKER"
           onClick={() => setSearchOpen(false)}
         >
           <motion.div
@@ -149,7 +149,7 @@ export function SearchOverlay() {
                           key={term}
                           type="button"
                           onClick={() => setQuery(term)}
-                          className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-zinc-200 transition-colors hover:border-[#C8FF00]/60 hover:text-[#C8FF00]"
+                          className="border border-white/12 bg-white/[0.03] px-3.5 py-2 font-mono text-xs uppercase tracking-wider text-zinc-200 transition-colors hover:border-[#C8FF00] hover:text-[#C8FF00]"
                         >
                           {term}
                         </button>
@@ -169,7 +169,7 @@ export function SearchOverlay() {
                         key={term}
                         type="button"
                         onClick={() => setQuery(term)}
-                        className="rounded-full border border-white/12 bg-white/[0.03] px-4 py-2 text-sm text-zinc-200 transition-colors hover:border-[#C8FF00] hover:bg-[#C8FF00]/10 hover:text-white"
+                        className="border border-white/12 bg-white/[0.03] px-3.5 py-2 font-mono text-xs uppercase tracking-wider text-zinc-200 transition-colors hover:border-[#C8FF00] hover:text-[#C8FF00]"
                       >
                         {term}
                       </button>

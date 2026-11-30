@@ -60,7 +60,7 @@ export default function RetroVaultPage() {
 
         <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#D6A566]">
-            KITROOM Archival Collection · Curated Reissues
+            KIT LOCKER Archival Collection · Curated Reissues
           </p>
           <h1 className="mt-3 font-display text-7xl font-black uppercase leading-none text-[#F7F1E8] sm:text-9xl">
             THE VAULT
@@ -69,31 +69,37 @@ export default function RetroVaultPage() {
             Some shirts are bigger than the game.
           </p>
 
-          {/* Decade Navigation */}
-          <div className="mt-10 flex flex-wrap gap-2.5">
+          {/* Decade Underline Navigation */}
+          <div className="no-scrollbar mt-10 flex flex-nowrap gap-6 overflow-x-auto border-b border-[#D6A566]/20">
             <button
               type="button"
               onClick={() => setSelectedDecade('ALL')}
-              className={`rounded-full px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] transition-colors ${
+              className={`relative shrink-0 pb-3.5 font-mono text-xs uppercase tracking-[0.18em] transition-colors ${
                 selectedDecade === 'ALL'
-                  ? 'bg-[#D6A566] font-semibold text-[#0C0A08]'
-                  : 'border border-[#D6A566]/30 text-[#E5CFAF] hover:border-[#D6A566]'
+                  ? 'text-[#F7F1E8]'
+                  : 'text-[#B59F82] hover:text-[#F7F1E8]'
               }`}
             >
               All Decades ({retroProducts.length})
+              {selectedDecade === 'ALL' && (
+                <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[#D6A566]" />
+              )}
             </button>
             {DECADES.map((d) => (
               <button
                 key={d.id}
                 type="button"
                 onClick={() => setSelectedDecade(d.id)}
-                className={`rounded-full px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] transition-colors ${
+                className={`relative shrink-0 pb-3.5 font-mono text-xs uppercase tracking-[0.18em] transition-colors ${
                   selectedDecade === d.id
-                    ? 'bg-[#D6A566] font-semibold text-[#0C0A08]'
-                    : 'border border-[#D6A566]/30 text-[#E5CFAF] hover:border-[#D6A566]'
+                    ? 'text-[#F7F1E8]'
+                    : 'text-[#B59F82] hover:text-[#F7F1E8]'
                 }`}
               >
                 {d.title}
+                {selectedDecade === d.id && (
+                  <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[#D6A566]" />
+                )}
               </button>
             ))}
           </div>

@@ -244,7 +244,7 @@ export default function CartPage() {
                       type="text"
                       value={promoInput}
                       onChange={(e) => setPromoInput(e.target.value)}
-                      placeholder="Try KITROOM10"
+                      placeholder="Try KITLOCKER10"
                       className="h-11 flex-1 rounded-lg border border-white/12 bg-[#08090B] px-3 font-mono text-xs uppercase text-white placeholder:text-zinc-600 focus:border-[#C8FF00] focus:outline-none"
                     />
                     <button

@@ -352,7 +352,7 @@ export function JerseyArtwork({
                   <rect x="-3" y="-7" width="4" height="15" rx="0.5" />
                   <rect x="4" y="-10" width="4" height="18" rx="0.5" />
                 </g>
-              ) : design.brandMark === 'kitroom-wing' ? (
+              ) : design.brandMark === 'kitlocker-wing' ? (
                 <path d="M -14 3 Q -3 11 16 -6 Q -1 3 -10 -3 Z" />
               ) : (
                 <polygon points="0,-9 11,0 0,9 -11,0" />
@@ -438,7 +438,7 @@ export function JerseyArtwork({
                 fontSize="5"
                 fontWeight="700"
               >
-                KR·26
+                KL·26
               </text>
             </g>
           </g>
@@ -457,7 +457,7 @@ export function JerseyArtwork({
               fontSize="7"
               letterSpacing="2"
             >
-              KITROOM · AUTHENTIC
+              KIT LOCKER · AUTHENTIC
             </text>
 
             {(playerName || playerNumber) && design.pattern === 'vertical-stripes' && (

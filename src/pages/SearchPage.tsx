@@ -123,7 +123,7 @@ export default function SearchPage() {
                       setInput(sample);
                       setSearchParams({ q: sample });
                     }}
-                    className="rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-sm text-zinc-200 hover:border-[#C8FF00] hover:text-[#C8FF00]"
+                    className="border border-white/12 bg-white/[0.04] px-4 py-2 font-mono text-xs uppercase tracking-wider text-zinc-200 hover:border-[#C8FF00] hover:text-[#C8FF00]"
                   >
                     {sample}
                   </button>

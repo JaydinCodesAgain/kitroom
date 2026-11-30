@@ -13,19 +13,19 @@ import { getProductById } from '../data/products';
 import { authService, AuthUser } from '../services/authService';
 import { FREE_SHIPPING_THRESHOLD, PERSONALISATION_FEE, PROMO_CODES } from '../utils/format';
 
-const CART_STORAGE_KEY = 'kitroom_cart_v1';
-const WISHLIST_STORAGE_KEY = 'kitroom_wishlist_v1';
-const ORDERS_STORAGE_KEY = 'kitroom_orders_v1';
-const RECENT_SEARCHES_KEY = 'kitroom_recent_searches_v1';
+const CART_STORAGE_KEY = 'kitlocker_cart_v1';
+const WISHLIST_STORAGE_KEY = 'kitlocker_wishlist_v1';
+const ORDERS_STORAGE_KEY = 'kitlocker_orders_v1';
+const RECENT_SEARCHES_KEY = 'kitlocker_recent_searches_v1';
 
 const SEEDED_ORDERS: Order[] = [
   {
-    orderNumber: 'KR-26-4918',
+    orderNumber: 'KL-26-4918',
     createdAt: '2026-10-18T14:22:00.000Z',
     status: 'Delivered',
     estimatedDelivery: 'Delivered 21 Oct 2026',
     customer: {
-      email: 'jordan@kitroom.co.za',
+      email: 'jordan@kitlocker.co.za',
       firstName: 'Jordan',
       surname: 'Morrison',
       phone: '+27 82 555 0194',
@@ -49,7 +49,7 @@ const SEEDED_ORDERS: Order[] = [
       cost: 175,
     },
     paymentMethod: 'payfast',
-    paymentProviderReference: 'PAYFAST-KR-26-4918-88A1',
+    paymentProviderReference: 'PAYFAST-KL-26-4918-88A1',
     items: [
       {
         productId: 'rsa-home-26',
@@ -73,12 +73,12 @@ const SEEDED_ORDERS: Order[] = [
     total: 2174,
   },
   {
-    orderNumber: 'KR-26-7304',
+    orderNumber: 'KL-26-7304',
     createdAt: '2026-11-24T09:15:00.000Z',
     status: 'Out for Delivery',
     estimatedDelivery: 'Expected Today by 17:00',
     customer: {
-      email: 'jordan@kitroom.co.za',
+      email: 'jordan@kitlocker.co.za',
       firstName: 'Jordan',
       surname: 'Morrison',
       phone: '+27 82 555 0194',
@@ -102,7 +102,7 @@ const SEEDED_ORDERS: Order[] = [
       cost: 0,
     },
     paymentMethod: 'card',
-    paymentProviderReference: 'PEACHPAYMENTS-KR-26-7304-9C4E',
+    paymentProviderReference: 'PEACHPAYMENTS-KL-26-7304-9C4E',
     items: [
       {
         productId: 'retro-acm-89',
@@ -126,7 +126,7 @@ const SEEDED_ORDERS: Order[] = [
     subtotal: 3148,
     deliveryCost: 0,
     discount: 315,
-    promoCode: 'KITROOM10',
+    promoCode: 'KITLOCKER10',
     total: 2833,
   },
 ];
@@ -390,7 +390,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     if (!rule) {
       return {
         ok: false,
-        message: 'Code not recognised. Try KITROOM10, WELCOME150, or FREESHIP.',
+        message: 'Code not recognised. Try KITLOCKER10, WELCOME150, or FREESHIP.',
       };
     }
     setAppliedPromo(code);
@@ -455,7 +455,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const signOut = useCallback(() => {
     authService.signOut();
     setUser(null);
-    showToast('Signed out of MY KITROOM', 'neutral');
+    showToast('Signed out of MY KIT LOCKER', 'neutral');
   }, [showToast]);
 
   const updateUserProfile = useCallback((patch: Partial<AuthUser>) => {

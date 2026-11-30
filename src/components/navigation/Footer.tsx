@@ -45,11 +45,11 @@ export function Footer() {
                 className="flex flex-col gap-3 sm:flex-row"
                 aria-label="Newsletter signup"
               >
-                <label htmlFor="kitroom-newsletter" className="sr-only">
+                <label htmlFor="kitlocker-newsletter" className="sr-only">
                   Email address
                 </label>
                 <input
-                  id="kitroom-newsletter"
+                  id="kitlocker-newsletter"
                   type="email"
                   required
                   value={email}
@@ -73,11 +73,11 @@ export function Footer() {
         <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-1">
             <Link to="/" className="inline-flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded bg-[#C8FF00] font-display text-lg font-black text-[#08090B]">
-                KR
+              <span className="flex h-8 w-8 items-center justify-center bg-[#C8FF00] font-display text-lg font-black text-[#08090B]">
+                KL
               </span>
               <span className="font-display text-2xl font-black uppercase tracking-[0.14em] text-[#F4F5F2]">
-                KITROOM
+                KIT LOCKER
               </span>
             </Link>
             <p className="mt-4 text-xs leading-relaxed text-zinc-500">
@@ -136,7 +136,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="mailto:concierge@kitroom.co.za"
+                  href="mailto:concierge@kitlocker.co.za"
                   className="transition-colors hover:text-[#C8FF00]"
                 >
                   Contact
@@ -186,7 +186,7 @@ export function Footer() {
 
         {/* Bottom Legal Line */}
         <div className="flex flex-col justify-between gap-4 border-t border-white/[0.07] pt-8 text-xs text-zinc-500 sm:flex-row sm:items-center">
-          <p>© 2026 KITROOM (Pty) Ltd. All rights reserved. Prices in ZAR.</p>
+          <p>© 2026 KIT LOCKER (Pty) Ltd. All rights reserved. Prices in ZAR.</p>
           <p className="font-mono uppercase tracking-[0.18em]">
             Rosebank, Johannesburg · V&A Waterfront, Cape Town
           </p>

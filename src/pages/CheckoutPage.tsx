@@ -53,7 +53,7 @@ const DELIVERY_OPTIONS: DeliveryMethod[] = [
     id: 'collection',
     name: 'Collection',
     eta: 'Ready within 24 hours',
-    description: 'Collect at KITROOM Rosebank (JHB) or V&A Waterfront (CPT).',
+    description: 'Collect at KIT LOCKER Rosebank (JHB) or V&A Waterfront (CPT).',
     cost: 0,
   },
 ];
@@ -478,7 +478,7 @@ export default function CheckoutPage() {
                           type="email"
                           value={customer.email}
                           onChange={(e) => setCustomer({ ...customer, email: e.target.value })}
-                          placeholder="jordan@kitroom.co.za"
+                          placeholder="jordan@kitlocker.co.za"
                           className="mt-1.5 h-12 w-full rounded-lg border border-white/12 bg-[#08090B] px-4 text-sm text-white focus:border-[#C8FF00] focus:outline-none"
                         />
                         {errors.email && (

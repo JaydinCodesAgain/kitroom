@@ -39,7 +39,7 @@ export function SizeGuideModal() {
           onClick={() => setSizeGuideOpen(false)}
           role="dialog"
           aria-modal="true"
-          aria-label="KITROOM Size Guide"
+          aria-label="KIT LOCKER Size Guide"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 12 }}
@@ -56,7 +56,7 @@ export function SizeGuideModal() {
                   Tailored Fit Intelligence
                 </p>
                 <h2 className="mt-1 font-display text-3xl font-black uppercase tracking-wide text-[#F4F5F2]">
-                  KITROOM SIZE GUIDE
+                  KIT LOCKER SIZE GUIDE
                 </h2>
               </div>
               <button

@@ -251,7 +251,7 @@ function drawAthleticSeams(ctx: CanvasRenderingContext2D, d: JerseyDesign, size:
   ctx.fillRect(size - 8, 260, 8, size - 320);
   ctx.globalAlpha = 1;
 
-  // Lower right front authentic KITROOM jock-tag
+  // Lower right front authentic KIT LOCKER jock-tag
   ctx.fillStyle = 'rgba(10,12,16,0.75)';
   ctx.fillRect(396, size - 102, 54, 24);
   ctx.strokeStyle = '#C8FF00';
@@ -309,7 +309,7 @@ function drawFrontDetails(ctx: CanvasRenderingContext2D, d: JerseyDesign, cx: nu
       ctx.fillRect(-16 + i * 11, -10 + i * 3, 6, 20 - i * 3);
       ctx.restore();
     }
-  } else if (d.brandMark === 'kitroom-wing') {
+  } else if (d.brandMark === 'kitlocker-wing') {
     ctx.beginPath();
     ctx.moveTo(-20, 4);
     ctx.quadraticCurveTo(-4, 14, 22, -8);
@@ -357,7 +357,7 @@ function drawBackDetails(
   ctx.globalAlpha = 0.75;
   ctx.font = '700 14px "JetBrains Mono", monospace';
   ctx.textAlign = 'center';
-  ctx.fillText('KITROOM · EST. 26', cx, size * 0.14);
+  ctx.fillText('KIT LOCKER · EST. 26', cx, size * 0.14);
   ctx.restore();
 
   const name = personalisation?.playerName?.trim().toUpperCase();
