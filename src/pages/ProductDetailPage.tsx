@@ -4,9 +4,7 @@ import { motion } from 'framer-motion';
 import {
   Check,
   ChevronDown,
-  Eye,
   Heart,
-  RotateCcw,
   Ruler,
   ShieldCheck,
   ShoppingBag,
@@ -20,8 +18,6 @@ import { getProductById, getRelatedProducts } from '../data/products';
 import { JerseySize, KitVersion } from '../types/models';
 import { formatZAR, PERSONALISATION_FEE } from '../utils/format';
 import { useStore } from '../context/StoreContext';
-import { Jersey3DViewer } from '../components/3d/Jersey3DViewer';
-import type { CameraPreset } from '../components/3d/JerseyScene';
 import { JerseyArtwork } from '../components/product/JerseyArtwork';
 import { ProductCard } from '../components/product/ProductCard';
 import { MagneticButton } from '../components/ui/MagneticButton';
@@ -40,9 +36,7 @@ export default function ProductDetailPage() {
   const [customEnabled, setCustomEnabled] = useState(false);
   const [playerName, setPlayerName] = useState('');
   const [playerNumber, setPlayerNumber] = useState('');
-  const [displayMode, setDisplayMode] = useState<'3d' | '2d'>('3d');
-  const [cameraPreset, setCameraPreset] = useState<CameraPreset>('hero');
-  const [studio2DView, setStudio2DView] = useState<'front' | 'back'>('front');
+  const [studioView, setStudioView] = useState<'front' | 'back' | 'fabric'>('front');
   const [zoom, setZoom] = useState(1);
   const [openAccordion, setOpenAccordion] = useState<InfoTab>('details');
   const [addPulse, setAddPulse] = useState(false);
@@ -53,20 +47,19 @@ export default function ProductDetailPage() {
     setCustomEnabled(false);
     setPlayerName('');
     setPlayerNumber('');
-    setCameraPreset('hero');
-    setStudio2DView('front');
+    setStudioView('front');
     setZoom(1);
   }, [id]);
 
   if (!product) {
     return (
       <div className="flex min-h-[70vh] flex-col items-center justify-center px-4 pt-24 text-center">
-        <h1 className="font-display text-5xl font-black uppercase text-[#F4F5F2]">
+        <h1 className="font-display text-5xl font-black uppercase text-[#F0ECE1]">
           Jersey Not Found
         </h1>
         <Link
           to="/shop"
-          className="mt-6 rounded-lg bg-[#C8FF00] px-6 py-3 font-display text-lg font-extrabold uppercase text-[#08090B]"
+          className="mt-6 rounded-lg bg-[#E65A5A] px-6 py-3 font-display text-lg font-extrabold uppercase text-[#08111E]"
         >
           Return to Catalogue
         </Link>
@@ -113,8 +106,7 @@ export default function ProductDetailPage() {
     setPlayerName(nextName.replace(/[^a-zA-Z\s-]/g, '').slice(0, 14));
     setPlayerNumber(nextNum.replace(/[^0-9]/g, '').slice(0, 2));
     if (nextName.trim() || nextNum.trim()) {
-      setCameraPreset('back');
-      setStudio2DView('back');
+      setStudioView('back');
     }
   };
 
@@ -125,7 +117,7 @@ export default function ProductDetailPage() {
       content: (
         <div className="space-y-3 text-sm leading-relaxed text-zinc-300">
           <p>{product.description}</p>
-          <p className="font-editorial text-lg italic text-[#C8FF00]">“{product.storyNote}”</p>
+          <p className="font-editorial text-lg italic text-[#E65A5A]">“{product.storyNote}”</p>
           <ul className="list-disc space-y-1.5 pl-5 text-zinc-400">
             {product.details.map((d) => (
               <li key={d}>{d}</li>
@@ -187,7 +179,7 @@ export default function ProductDetailPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#08090B] pt-20 pb-28 lg:pb-24">
+    <div className="min-h-screen bg-[#08111E] pt-20 pb-28 lg:pb-24">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="py-5 font-mono text-xs uppercase tracking-[0.16em] text-zinc-500">
@@ -203,124 +195,33 @@ export default function ProductDetailPage() {
         </nav>
 
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-          {/* LEFT: CLEAN ARCHITECTURAL 3D / STUDIO JERSEY STAGE (ZERO PANELS/BLOBS/PILLS) */}
+          {/* LEFT: LIGHTWEIGHT, ZERO-BLOAT STUDIO KIT VIEWER */}
           <div className="lg:col-span-7">
-            <div className="relative overflow-hidden border border-white/[0.08] bg-[#0B0D11]">
-              {/* Clean Top Mode Bar */}
+            <div className="relative overflow-hidden border border-white/[0.08] bg-[#0D192B]">
+              {/* Clean Architectural Top View Tabs */}
               <div className="relative z-20 flex items-center justify-between border-b border-white/[0.08] px-4 sm:px-5">
                 <div className="flex items-center gap-5">
-                  <button
-                    type="button"
-                    onClick={() => setDisplayMode('3d')}
-                    className={`relative py-3.5 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors ${
-                      displayMode === '3d' ? 'text-[#F4F5F2]' : 'text-zinc-500 hover:text-zinc-200'
-                    }`}
-                  >
-                    3D 360°
-                    {displayMode === '3d' && (
-                      <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[#C8FF00]" />
-                    )}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setDisplayMode('2d')}
-                    className={`relative py-3.5 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors ${
-                      displayMode === '2d' ? 'text-[#F4F5F2]' : 'text-zinc-500 hover:text-zinc-200'
-                    }`}
-                  >
-                    Studio Flat
-                    {displayMode === '2d' && (
-                      <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[#C8FF00]" />
-                    )}
-                  </button>
-                </div>
-
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">
-                  {hasValidCustom
-                    ? 'Live Print Active'
-                    : displayMode === '3d'
-                      ? 'Drag to Rotate'
-                      : 'Studio View'}
-                </span>
-              </div>
-
-              {/* Main Canvas / Visual */}
-              <motion.div
-                animate={{ scale: addPulse ? 0.96 : 1 }}
-                transition={{ duration: 0.25 }}
-                className="relative z-10 flex h-[340px] items-center justify-center sm:h-[520px]"
-              >
-                {displayMode === '3d' ? (
-                  <Jersey3DViewer
-                    design={product.design}
-                    imageUrl={product.imageUrl}
-                    accentGlow={product.clubColor}
-                    personalisation={
-                      customEnabled ? { playerName, number: playerNumber } : undefined
-                    }
-                    interactiveOrbit={true}
-                    cameraPreset={cameraPreset}
-                    zoom={zoom}
-                    autoRotate={cameraPreset === 'hero'}
-                    className="h-full w-full"
-                    alt={`${product.name} interactive 3D jersey`}
-                  />
-                ) : (
-                  <div
-                    className="flex h-full w-full items-center justify-center p-8 transition-transform duration-300"
-                    style={{ transform: `scale(${zoom})` }}
-                  >
-                    <JerseyArtwork
-                      design={product.design}
-                      imageUrl={product.imageUrl}
-                      view={studio2DView}
-                      personalisation={
-                        customEnabled ? { playerName, number: playerNumber } : undefined
-                      }
-                      className="h-full max-h-[430px] w-auto"
-                      alt={`${product.name} ${studio2DView} view`}
-                    />
-                  </div>
-                )}
-              </motion.div>
-
-              {/* Bottom View Switcher & Zoom Controls */}
-              <div className="relative z-20 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-[#090B0F]/90 px-4 py-3.5 sm:px-5">
-                <div className="flex flex-wrap items-center gap-1.5">
                   {(
                     [
                       { id: 'front', label: 'Front' },
-                      { id: 'back', label: 'Back' },
+                      { id: 'back', label: 'Back Print' },
                       { id: 'fabric', label: 'Fabric Detail' },
-                      { id: 'hero', label: '360° Spin' },
                     ] as const
-                  ).map((viewBtn) => {
-                    const active =
-                      displayMode === '3d'
-                        ? cameraPreset === viewBtn.id
-                        : studio2DView === viewBtn.id;
+                  ).map((tab) => {
+                    const active = studioView === tab.id;
                     return (
                       <button
-                        key={viewBtn.id}
+                        key={tab.id}
                         type="button"
-                        onClick={() => {
-                          if (viewBtn.id === 'fabric' || viewBtn.id === 'hero') {
-                            setDisplayMode('3d');
-                            setCameraPreset(viewBtn.id);
-                          } else {
-                            setCameraPreset(viewBtn.id);
-                            setStudio2DView(viewBtn.id);
-                          }
-                        }}
-                        className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${
-                          active
-                            ? 'bg-white text-[#08090B] font-semibold'
-                            : 'border border-white/10 text-zinc-300 hover:border-white/30'
+                        onClick={() => setStudioView(tab.id)}
+                        className={`relative py-3.5 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors ${
+                          active ? 'text-[#F0ECE1]' : 'text-zinc-500 hover:text-zinc-200'
                         }`}
                       >
-                        {viewBtn.id === 'hero' && <RotateCcw className="h-3 w-3" />}
-                        {viewBtn.id === 'fabric' && <Eye className="h-3 w-3" />}
-                        {viewBtn.label}
+                        {tab.label}
+                        {active && (
+                          <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[#E65A5A]" />
+                        )}
                       </button>
                     );
                   })}
@@ -331,51 +232,79 @@ export default function ProductDetailPage() {
                     type="button"
                     aria-label="Zoom out"
                     onClick={() => setZoom((z) => Math.max(0.85, Number((z - 0.15).toFixed(2))))}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 text-zinc-300 hover:border-white/30"
+                    className="flex h-8 w-8 items-center justify-center border border-white/10 text-zinc-300 hover:border-white/30"
                   >
                     <ZoomOut className="h-3.5 w-3.5" />
                   </button>
-                  <span className="w-10 text-center font-mono text-[11px] text-zinc-400">
+                  <span className="hidden w-10 text-center font-mono text-[11px] text-zinc-400 sm:inline">
                     {Math.round(zoom * 100)}%
                   </span>
                   <button
                     type="button"
                     aria-label="Zoom in"
                     onClick={() => setZoom((z) => Math.min(1.45, Number((z + 0.15).toFixed(2))))}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 text-zinc-300 hover:border-white/30"
+                    className="flex h-8 w-8 items-center justify-center border border-white/10 text-zinc-300 hover:border-white/30"
                   >
                     <ZoomIn className="h-3.5 w-3.5" />
                   </button>
                 </div>
               </div>
+
+              {/* Main Kit Stage */}
+              <motion.div
+                animate={{ scale: addPulse ? 0.96 : 1 }}
+                transition={{ duration: 0.25 }}
+                className="relative z-10 flex h-[340px] items-center justify-center overflow-hidden sm:h-[510px]"
+              >
+                {studioView === 'fabric' ? (
+                  <img
+                    src="/images/fabric-craft-macro.jpg"
+                    alt={`${product.name} engineered fabric macro`}
+                    className="h-full w-full object-cover transition-transform duration-300"
+                    style={{ transform: `scale(${zoom})` }}
+                  />
+                ) : (
+                  <div
+                    className="flex h-full w-full items-center justify-center p-6 transition-transform duration-300 sm:p-10"
+                    style={{ transform: `scale(${zoom})` }}
+                  >
+                    <JerseyArtwork
+                      design={product.design}
+                      imageUrl={product.imageUrl}
+                      view={studioView}
+                      personalisation={
+                        customEnabled ? { playerName, number: playerNumber } : undefined
+                      }
+                      className="h-full max-h-[420px] w-auto"
+                      alt={`${product.name} ${studioView} view`}
+                    />
+                  </div>
+                )}
+              </motion.div>
             </div>
 
             {/* Thumbnail Strip (Front, Back, Fabric Macro) */}
-            <div className="mt-4 grid grid-cols-3 gap-3">
+            <div className="mt-3 grid grid-cols-3 gap-3">
               <button
                 type="button"
-                onClick={() => {
-                  setDisplayMode('2d');
-                  setStudio2DView('front');
-                  setCameraPreset('front');
-                }}
-                className="flex items-center gap-3 rounded-xl border border-white/[0.08] bg-[#0D1016] p-3 text-left transition-colors hover:border-[#C8FF00]/50"
+                onClick={() => setStudioView('front')}
+                className={`flex items-center gap-3 border bg-[#0E1B2E] p-3 text-left transition-colors ${
+                  studioView === 'front' ? 'border-[#E65A5A]' : 'border-white/[0.08] hover:border-white/25'
+                }`}
               >
-                <JerseyArtwork design={product.design} imageUrl={product.imageUrl} view="front" className="h-14 w-12 shrink-0" />
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">View 01</p>
-                  <p className="font-display text-lg font-bold uppercase text-white">Front View</p>
+                <JerseyArtwork design={product.design} imageUrl={product.imageUrl} view="front" className="h-12 w-10 shrink-0 sm:h-14 sm:w-12" />
+                <div className="min-w-0">
+                  <p className="font-mono text-[9px] uppercase tracking-wider text-zinc-400">01</p>
+                  <p className="truncate font-display text-base font-bold uppercase text-[#F0ECE1] sm:text-lg">Front</p>
                 </div>
               </button>
 
               <button
                 type="button"
-                onClick={() => {
-                  setDisplayMode('2d');
-                  setStudio2DView('back');
-                  setCameraPreset('back');
-                }}
-                className="flex items-center gap-3 rounded-xl border border-white/[0.08] bg-[#0D1016] p-3 text-left transition-colors hover:border-[#C8FF00]/50"
+                onClick={() => setStudioView('back')}
+                className={`flex items-center gap-3 border bg-[#0E1B2E] p-3 text-left transition-colors ${
+                  studioView === 'back' ? 'border-[#E65A5A]' : 'border-white/[0.08] hover:border-white/25'
+                }`}
               >
                 <JerseyArtwork
                   design={product.design}
@@ -383,30 +312,29 @@ export default function ProductDetailPage() {
                   personalisation={
                     customEnabled ? { playerName, number: playerNumber } : { playerName: 'MORRISON', number: '10' }
                   }
-                  className="h-14 w-12 shrink-0"
+                  className="h-12 w-10 shrink-0 sm:h-14 sm:w-12"
                 />
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">View 02</p>
-                  <p className="font-display text-lg font-bold uppercase text-white">Back Print</p>
+                <div className="min-w-0">
+                  <p className="font-mono text-[9px] uppercase tracking-wider text-zinc-400">02</p>
+                  <p className="truncate font-display text-base font-bold uppercase text-[#F0ECE1] sm:text-lg">Back</p>
                 </div>
               </button>
 
               <button
                 type="button"
-                onClick={() => {
-                  setDisplayMode('3d');
-                  setCameraPreset('fabric');
-                }}
-                className="flex items-center gap-3 rounded-xl border border-white/[0.08] bg-[#0D1016] p-3 text-left transition-colors hover:border-[#C8FF00]/50"
+                onClick={() => setStudioView('fabric')}
+                className={`flex items-center gap-3 border bg-[#0E1B2E] p-3 text-left transition-colors ${
+                  studioView === 'fabric' ? 'border-[#E65A5A]' : 'border-white/[0.08] hover:border-white/25'
+                }`}
               >
                 <img
                   src="/images/fabric-craft-macro.jpg"
                   alt="Fabric weave close-up"
-                  className="h-14 w-14 shrink-0 rounded-lg object-cover"
+                  className="h-12 w-12 shrink-0 object-cover sm:h-14 sm:w-14"
                 />
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">View 03</p>
-                  <p className="font-display text-lg font-bold uppercase text-white">Weave Zoom</p>
+                <div className="min-w-0">
+                  <p className="font-mono text-[9px] uppercase tracking-wider text-zinc-400">03</p>
+                  <p className="truncate font-display text-base font-bold uppercase text-[#F0ECE1] sm:text-lg">Fabric</p>
                 </div>
               </button>
             </div>
@@ -417,7 +345,7 @@ export default function ProductDetailPage() {
             <div className="flex flex-wrap items-center gap-2">
               <Link
                 to={product.isNationalTeam ? '/national-teams' : `/clubs/${product.clubSlug}`}
-                className="font-mono text-xs uppercase tracking-[0.2em] text-[#C8FF00] hover:underline"
+                className="font-mono text-xs uppercase tracking-[0.2em] text-[#E65A5A] hover:underline"
               >
                 {product.club}
               </Link>
@@ -427,14 +355,14 @@ export default function ProductDetailPage() {
               </span>
             </div>
 
-            <h1 className="mt-2 font-display text-5xl font-black uppercase leading-[0.94] text-[#F4F5F2] sm:text-6xl">
+            <h1 className="mt-2 font-display text-5xl font-black uppercase leading-[0.94] text-[#F0ECE1] sm:text-6xl">
               {product.name}
             </h1>
 
             {/* Price, Rating & Stock */}
             <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
               <div>
-                <p className="font-mono text-3xl font-bold text-[#F4F5F2]">
+                <p className="font-mono text-3xl font-bold text-[#F0ECE1]">
                   {formatZAR(activePrice)}
                 </p>
                 <p className="mt-0.5 flex items-center gap-1.5 text-xs text-emerald-400">
@@ -443,7 +371,7 @@ export default function ProductDetailPage() {
                 </p>
               </div>
               <div className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5">
-                <Star className="h-4 w-4 fill-[#C8FF00] text-[#C8FF00]" />
+                <Star className="h-4 w-4 fill-[#E65A5A] text-[#E65A5A]" />
                 <span className="font-mono text-xs font-semibold text-white">
                   {product.rating.toFixed(1)}
                 </span>
@@ -480,16 +408,16 @@ export default function ProductDetailPage() {
                         onClick={() => setVersion(opt.id)}
                         className={`rounded-xl border p-3.5 text-left transition-all ${
                           active
-                            ? 'border-[#C8FF00] bg-[#C8FF00]/10'
-                            : 'border-white/10 bg-[#0D1016] hover:border-white/25'
+                            ? 'border-[#E65A5A] bg-[#E65A5A]/10'
+                            : 'border-white/10 bg-[#0E1B2E] hover:border-white/25'
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="font-display text-xl font-bold uppercase text-[#F4F5F2]">
+                          <span className="font-display text-xl font-bold uppercase text-[#F0ECE1]">
                             {opt.id}
                           </span>
                           {opt.delta > 0 && (
-                            <span className="font-mono text-[11px] text-[#C8FF00]">
+                            <span className="font-mono text-[11px] text-[#E65A5A]">
                               +{formatZAR(opt.delta)}
                             </span>
                           )}
@@ -511,7 +439,7 @@ export default function ProductDetailPage() {
                 <button
                   type="button"
                   onClick={() => setSizeGuideOpen(true)}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#C8FF00] underline underline-offset-4 hover:text-[#dcff66]"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#E65A5A] underline underline-offset-4 hover:text-[#F06E6E]"
                 >
                   <Ruler className="h-3.5 w-3.5" />
                   Not sure about your size?
@@ -525,8 +453,8 @@ export default function ProductDetailPage() {
                     onClick={() => setSize(sz)}
                     className={`h-12 rounded-xl font-mono text-sm font-semibold transition-all ${
                       size === sz
-                        ? 'bg-[#C8FF00] text-[#08090B]'
-                        : 'border border-white/12 bg-[#0D1016] text-zinc-200 hover:border-white/35'
+                        ? 'bg-[#E65A5A] text-[#08111E]'
+                        : 'border border-white/12 bg-[#0E1B2E] text-zinc-200 hover:border-white/35'
                     }`}
                   >
                     {sz}
@@ -536,12 +464,12 @@ export default function ProductDetailPage() {
             </div>
 
             {/* OPTIONAL PERSONALISATION */}
-            <div className="mt-6 rounded-2xl border border-white/10 bg-[#0D1016] p-4">
+            <div className="mt-6 rounded-2xl border border-white/10 bg-[#0E1B2E] p-4">
               <label className="flex cursor-pointer items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <Sparkles className="h-4 w-4 text-[#C8FF00]" />
+                  <Sparkles className="h-4 w-4 text-[#E65A5A]" />
                   <div>
-                    <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#F4F5F2]">
+                    <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#F0ECE1]">
                       Optional Personalisation
                     </p>
                     <p className="text-xs text-zinc-400">
@@ -560,14 +488,12 @@ export default function ProductDetailPage() {
                         setPlayerName('MORRISON');
                         setPlayerNumber('10');
                       }
-                      setCameraPreset('back');
-                      setStudio2DView('back');
+                      setStudioView('back');
                     } else {
-                      setCameraPreset('front');
-                      setStudio2DView('front');
+                      setStudioView('front');
                     }
                   }}
-                  className="h-5 w-5 accent-[#C8FF00]"
+                  className="h-5 w-5 accent-[#E65A5A]"
                 />
               </label>
 
@@ -587,7 +513,7 @@ export default function ProductDetailPage() {
                       onChange={(e) => handleCustomInput(e.target.value, playerNumber)}
                       placeholder="MORRISON"
                       maxLength={14}
-                      className="mt-1.5 h-11 w-full rounded-lg border border-white/15 bg-[#08090B] px-3 font-display text-xl font-bold uppercase tracking-wider text-white placeholder:text-zinc-600 focus:border-[#C8FF00] focus:outline-none"
+                      className="mt-1.5 h-11 w-full rounded-lg border border-white/15 bg-[#08111E] px-3 font-display text-xl font-bold uppercase tracking-wider text-white placeholder:text-zinc-600 focus:border-[#E65A5A] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -605,11 +531,11 @@ export default function ProductDetailPage() {
                       onChange={(e) => handleCustomInput(playerName, e.target.value)}
                       placeholder="10"
                       maxLength={2}
-                      className="mt-1.5 h-11 w-full rounded-lg border border-white/15 bg-[#08090B] px-3 text-center font-display text-2xl font-black text-white placeholder:text-zinc-600 focus:border-[#C8FF00] focus:outline-none"
+                      className="mt-1.5 h-11 w-full rounded-lg border border-white/15 bg-[#08111E] px-3 text-center font-display text-2xl font-black text-white placeholder:text-zinc-600 focus:border-[#E65A5A] focus:outline-none"
                     />
                   </div>
-                  <p className="col-span-3 font-mono text-[10px] uppercase tracking-wider text-[#C8FF00]">
-                    Previewing live on back of 3D jersey above
+                  <p className="col-span-3 font-mono text-[10px] uppercase tracking-wider text-[#E65A5A]">
+                    Previewing live on back of jersey above
                   </p>
                 </div>
               )}
@@ -619,7 +545,7 @@ export default function ProductDetailPage() {
             <div className="mt-6 space-y-3">
               <MagneticButton
                 onClick={() => handleAddToBag(false)}
-                className="flex h-14 w-full items-center justify-center gap-2.5 rounded-xl bg-[#C8FF00] font-display text-2xl font-black uppercase tracking-[0.12em] text-[#08090B] shadow-[0_0_32px_rgba(200,255,0,0.2)] transition-colors hover:bg-[#d8ff4a]"
+                className="flex h-14 w-full items-center justify-center gap-2.5 rounded-xl bg-[#E65A5A] font-display text-2xl font-black uppercase tracking-[0.12em] text-[#08111E] shadow-[0_0_32px_rgba(230,90,90,0.2)] transition-colors hover:bg-[#F06E6E]"
               >
                 <ShoppingBag className="h-5 w-5" />
                 ADD TO BAG · {formatZAR(activePrice)}
@@ -629,7 +555,7 @@ export default function ProductDetailPage() {
                 <button
                   type="button"
                   onClick={() => handleAddToBag(true)}
-                  className="h-12 rounded-xl bg-[#F4F5F2] font-display text-lg font-extrabold uppercase tracking-[0.12em] text-[#08090B] transition-colors hover:bg-white"
+                  className="h-12 rounded-xl bg-[#F0ECE1] font-display text-lg font-extrabold uppercase tracking-[0.12em] text-[#08111E] transition-colors hover:bg-white"
                 >
                   BUY NOW
                 </button>
@@ -638,11 +564,11 @@ export default function ProductDetailPage() {
                   onClick={() => toggleWishlist(product.id)}
                   className={`flex h-12 items-center justify-center gap-2 rounded-xl border font-display text-lg font-bold uppercase tracking-[0.1em] transition-colors ${
                     wishlisted
-                      ? 'border-[#C8FF00]/60 bg-[#C8FF00]/10 text-[#C8FF00]'
-                      : 'border-white/15 bg-white/[0.03] text-[#F4F5F2] hover:border-white/35'
+                      ? 'border-[#E65A5A]/60 bg-[#E65A5A]/10 text-[#E65A5A]'
+                      : 'border-white/15 bg-white/[0.03] text-[#F0ECE1] hover:border-white/35'
                   }`}
                 >
-                  <Heart className={`h-4 w-4 ${wishlisted ? 'fill-[#C8FF00]' : ''}`} />
+                  <Heart className={`h-4 w-4 ${wishlisted ? 'fill-[#E65A5A]' : ''}`} />
                   {wishlisted ? 'WISHLISTED' : 'ADD TO WISHLIST'}
                 </button>
               </div>
@@ -651,11 +577,11 @@ export default function ProductDetailPage() {
             {/* Trust Micro-Badges */}
             <div className="mt-6 grid grid-cols-2 gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3.5 text-xs text-zinc-400">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-[#C8FF00]" />
+                <ShieldCheck className="h-4 w-4 shrink-0 text-[#E65A5A]" />
                 <span>Verified Authentic Kit</span>
               </div>
               <div className="flex items-center gap-2">
-                <Truck className="h-4 w-4 shrink-0 text-[#C8FF00]" />
+                <Truck className="h-4 w-4 shrink-0 text-[#E65A5A]" />
                 <span>Free SA Delivery &gt; R2 000</span>
               </div>
             </div>
@@ -672,12 +598,12 @@ export default function ProductDetailPage() {
                       aria-expanded={isOpen}
                       className="flex w-full items-center justify-between py-4 text-left"
                     >
-                      <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#F4F5F2]">
+                      <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#F0ECE1]">
                         {sec.title}
                       </span>
                       <ChevronDown
                         className={`h-4 w-4 text-zinc-400 transition-transform ${
-                          isOpen ? 'rotate-180 text-[#C8FF00]' : ''
+                          isOpen ? 'rotate-180 text-[#E65A5A]' : ''
                         }`}
                       />
                     </button>
@@ -691,10 +617,10 @@ export default function ProductDetailPage() {
 
         {/* YOU MAY ALSO LIKE */}
         <section className="mt-24 border-t border-white/[0.08] pt-14">
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#C8FF00]">
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#E65A5A]">
             Curated Pairings
           </p>
-          <h2 className="mt-2 font-display text-5xl font-black uppercase text-[#F4F5F2]">
+          <h2 className="mt-2 font-display text-5xl font-black uppercase text-[#F0ECE1]">
             YOU MAY ALSO LIKE
           </h2>
           <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-5 lg:grid-cols-4">
@@ -706,20 +632,20 @@ export default function ProductDetailPage() {
       </div>
 
       {/* Mobile Sticky Add to Bag Bar */}
-      <div className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-white/12 bg-[#08090B]/95 px-4 pt-3 backdrop-blur-xl lg:hidden">
+      <div className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-white/12 bg-[#08111E]/95 px-4 pt-3 backdrop-blur-xl lg:hidden">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="truncate font-display text-lg font-bold uppercase text-white">
               {product.name}
             </p>
-            <p className="font-mono text-xs text-[#C8FF00]">
+            <p className="font-mono text-xs text-[#E65A5A]">
               {formatZAR(activePrice)} · Size {size}
             </p>
           </div>
           <button
             type="button"
             onClick={() => handleAddToBag(false)}
-            className="shrink-0 rounded-lg bg-[#C8FF00] px-5 py-3 font-display text-lg font-black uppercase tracking-wider text-[#08090B]"
+            className="shrink-0 rounded-lg bg-[#E65A5A] px-5 py-3 font-display text-lg font-black uppercase tracking-wider text-[#08111E]"
           >
             ADD TO BAG
           </button>

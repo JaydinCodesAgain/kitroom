@@ -12,21 +12,21 @@ export default function WishlistPage() {
   const [selectedSizes, setSelectedSizes] = useState<Record<string, JerseySize>>({});
 
   return (
-    <div className="min-h-screen bg-[#08090B] pt-24 pb-24">
+    <div className="min-h-screen bg-[#08111E] pt-24 pb-24">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <header className="border-b border-white/[0.08] pb-8">
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#C8FF00]">
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#E65A5A]">
             Saved Collection
           </p>
-          <h1 className="mt-2 font-display text-6xl font-black uppercase leading-none text-[#F4F5F2]">
+          <h1 className="mt-2 font-display text-6xl font-black uppercase leading-none text-[#F0ECE1]">
             YOUR WISHLIST
           </h1>
         </header>
 
         {wishlist.length === 0 ? (
-          <div className="mt-14 rounded-3xl border border-white/[0.08] bg-[#0D1016] p-14 text-center">
+          <div className="mt-14 rounded-3xl border border-white/[0.08] bg-[#0E1B2E] p-14 text-center">
             <Heart className="mx-auto h-12 w-12 text-zinc-600" />
-            <h2 className="mt-4 font-display text-4xl font-bold uppercase text-[#F4F5F2]">
+            <h2 className="mt-4 font-display text-4xl font-bold uppercase text-[#F0ECE1]">
               No Saved Shirts Yet
             </h2>
             <p className="mt-2 text-sm text-zinc-400">
@@ -34,7 +34,7 @@ export default function WishlistPage() {
             </p>
             <Link
               to="/shop"
-              className="mt-6 inline-flex h-12 items-center rounded-xl bg-[#C8FF00] px-7 font-display text-xl font-black uppercase tracking-wider text-[#08090B]"
+              className="mt-6 inline-flex h-12 items-center rounded-xl bg-[#E65A5A] px-7 font-display text-xl font-black uppercase tracking-wider text-[#08111E]"
             >
               Explore Kits
             </Link>
@@ -48,7 +48,7 @@ export default function WishlistPage() {
               return (
                 <article
                   key={product.id}
-                  className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0D1016] p-5"
+                  className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0E1B2E] p-5"
                 >
                   <div>
                     <div className="flex items-center justify-between">
@@ -67,7 +67,7 @@ export default function WishlistPage() {
 
                     <Link
                       to={`/product/${product.id}`}
-                      className="my-5 flex items-center justify-center rounded-xl bg-[#121620] p-6"
+                      className="my-5 flex items-center justify-center rounded-xl bg-[#15263F] p-6"
                     >
                       <JerseyArtwork design={product.design} imageUrl={product.imageUrl} className="h-48 w-auto" />
                     </Link>
@@ -75,11 +75,11 @@ export default function WishlistPage() {
                     <div className="flex items-start justify-between gap-3">
                       <Link
                         to={`/product/${product.id}`}
-                        className="font-display text-2xl font-black uppercase text-[#F4F5F2] hover:text-[#C8FF00]"
+                        className="font-display text-2xl font-black uppercase text-[#F0ECE1] hover:text-[#E65A5A]"
                       >
                         {product.name}
                       </Link>
-                      <span className="font-mono text-base font-bold text-[#F4F5F2]">
+                      <span className="font-mono text-base font-bold text-[#F0ECE1]">
                         {formatZAR(product.price)}
                       </span>
                     </div>
@@ -96,7 +96,7 @@ export default function WishlistPage() {
                           }
                           className={`rounded-lg py-1.5 font-mono text-xs transition-colors ${
                             chosenSize === sz
-                              ? 'bg-[#F4F5F2] font-semibold text-[#08090B]'
+                              ? 'bg-[#F0ECE1] font-semibold text-[#08111E]'
                               : 'border border-white/10 text-zinc-400 hover:text-white'
                           }`}
                         >
@@ -115,7 +115,7 @@ export default function WishlistPage() {
                           openDrawer: true,
                         });
                       }}
-                      className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#C8FF00] font-display text-lg font-black uppercase tracking-wider text-[#08090B]"
+                      className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#E65A5A] font-display text-lg font-black uppercase tracking-wider text-[#08111E]"
                     >
                       <ShoppingBag className="h-4 w-4" />
                       Move to Bag ({chosenSize})

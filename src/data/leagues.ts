@@ -39,6 +39,6 @@ export const LEAGUES: League[] = [
     name: 'Ligue 1',
     country: 'France',
     tagline: 'Parisian couture meets raw street flair.',
-    accentColor: '#C8FF00',
+    accentColor: '#E65A5A',
   },
 ];

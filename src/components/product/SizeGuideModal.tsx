@@ -47,15 +47,15 @@ export function SizeGuideModal() {
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.22 }}
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/12 bg-[#0C0E13] p-6 sm:p-8"
+            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/12 bg-[#0E1B2E] p-6 sm:p-8"
           >
             <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
               <div>
-                <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#C8FF00]">
+                <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#E65A5A]">
                   <Ruler className="h-3.5 w-3.5" />
                   Tailored Fit Intelligence
                 </p>
-                <h2 className="mt-1 font-display text-3xl font-black uppercase tracking-wide text-[#F4F5F2]">
+                <h2 className="mt-1 font-display text-3xl font-black uppercase tracking-wide text-[#F0ECE1]">
                   KIT LOCKER SIZE GUIDE
                 </h2>
               </div>
@@ -72,7 +72,7 @@ export function SizeGuideModal() {
             {/* Fan Fit vs Player Fit Comparison */}
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
-                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#C8FF00]">
+                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#E65A5A]">
                   Fan Version · Stadium Fit
                 </span>
                 <p className="mt-2 text-sm leading-relaxed text-zinc-300">
@@ -81,7 +81,7 @@ export function SizeGuideModal() {
                 </p>
               </div>
               <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
-                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#C8FF00]">
+                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#E65A5A]">
                   Player Version · Athletic Match Fit
                 </span>
                 <p className="mt-2 text-sm leading-relaxed text-zinc-300">
@@ -93,12 +93,12 @@ export function SizeGuideModal() {
             </div>
 
             {/* Quick Interactive Fit Recommender */}
-            <div className="mt-6 rounded-xl border border-[#C8FF00]/25 bg-[#C8FF00]/[0.04] p-4">
+            <div className="mt-6 rounded-xl border border-[#E65A5A]/25 bg-[#E65A5A]/[0.04] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-xs uppercase tracking-[0.16em] text-zinc-200">
                   Quick Fit Finder
                 </span>
-                <span className="font-mono text-xs text-[#C8FF00]">
+                <span className="font-mono text-xs text-[#E65A5A]">
                   Recommended: <strong className="text-base">{recommendedSize}</strong>
                 </span>
               </div>
@@ -111,7 +111,7 @@ export function SizeGuideModal() {
                     max={205}
                     value={height}
                     onChange={(e) => setHeight(Number(e.target.value))}
-                    className="mt-1.5 w-full accent-[#C8FF00]"
+                    className="mt-1.5 w-full accent-[#E65A5A]"
                   />
                 </label>
                 <label className="block text-xs text-zinc-400">
@@ -122,7 +122,7 @@ export function SizeGuideModal() {
                     max={120}
                     value={weight}
                     onChange={(e) => setWeight(Number(e.target.value))}
-                    className="mt-1.5 w-full accent-[#C8FF00]"
+                    className="mt-1.5 w-full accent-[#E65A5A]"
                   />
                 </label>
                 <div className="text-xs text-zinc-400">
@@ -133,7 +133,7 @@ export function SizeGuideModal() {
                       onClick={() => setFitPref('fan')}
                       className={`rounded py-1.5 font-mono text-[11px] uppercase ${
                         fitPref === 'fan'
-                          ? 'bg-[#C8FF00] font-semibold text-[#08090B]'
+                          ? 'bg-[#E65A5A] font-semibold text-[#08111E]'
                           : 'border border-white/10 text-zinc-300'
                       }`}
                     >
@@ -144,7 +144,7 @@ export function SizeGuideModal() {
                       onClick={() => setFitPref('player')}
                       className={`rounded py-1.5 font-mono text-[11px] uppercase ${
                         fitPref === 'player'
-                          ? 'bg-[#C8FF00] font-semibold text-[#08090B]'
+                          ? 'bg-[#E65A5A] font-semibold text-[#08111E]'
                           : 'border border-white/10 text-zinc-300'
                       }`}
                     >
@@ -171,9 +171,9 @@ export function SizeGuideModal() {
                   {SIZE_ROWS.map((row) => (
                     <tr
                       key={row.size}
-                      className={row.size === recommendedSize ? 'bg-[#C8FF00]/[0.08]' : ''}
+                      className={row.size === recommendedSize ? 'bg-[#E65A5A]/[0.08]' : ''}
                     >
-                      <td className="py-3 pr-4 font-display text-lg font-bold text-[#F4F5F2]">
+                      <td className="py-3 pr-4 font-display text-lg font-bold text-[#F0ECE1]">
                         {row.size}
                       </td>
                       <td className="py-3 pr-4 font-mono text-xs">{row.chestCm}</td>

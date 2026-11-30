@@ -6,13 +6,15 @@
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --font-editorial: "Instrument Serif", Georgia, serif;
 
-  --color-obsidian: #08090B;
-  --color-charcoal: #0E1014;
-  --color-surface: #14171D;
-  --color-surface-elevated: #1B1F27;
-  --color-bone: #F4F5F2;
-  --color-muted: #9499A6;
-  --color-lime-electric: #C8FF00;
+  /* 3-Color Brand Palette pulled directly from The Kit Locker crest */
+  --color-navy-deep: #08111E;
+  --color-navy-surface: #0E1B2E;
+  --color-navy-elevated: #15253D;
+  --color-cream: #F0ECE1;
+  --color-steel: #97A6B8;
+  --color-coral-pop: #E65A5A;
+  --color-coral-hover: #F06E6E;
+
   --color-sa-green: #007A4D;
   --color-sa-gold: #FFB612;
   --color-vault-amber: #D6A566;
@@ -24,8 +26,8 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #08090B;
-  color: #F4F5F2;
+  background-color: #08111E;
+  color: #F0ECE1;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -36,8 +38,8 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background-color: #08090B;
-  color: #F4F5F2;
+  background-color: #08111E;
+  color: #F0ECE1;
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
   -webkit-font-smoothing: antialiased;
@@ -56,22 +58,21 @@ body {
   padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
 
-/* Lightweight static vignette depth (zero SVG feTurbulence repaint cost!) */
+/* Subtle dark-navy stadium vignette */
 .kitlocker-grain::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 30;
-  background: radial-gradient(ellipse 85% 85% at 50% 45%, transparent 62%, rgba(0, 0, 0, 0.38) 100%);
+  background: radial-gradient(ellipse 85% 85% at 50% 45%, transparent 64%, rgba(4, 10, 18, 0.42) 100%);
 }
 
-/* Warm archival vault tint (lightweight static gradient) */
+/* Warm archival vault tint */
 .vault-grain {
   background: radial-gradient(circle at 50% 30%, rgba(214, 165, 102, 0.08), transparent 70%);
 }
 
-/* Typography helpers */
 .font-display {
   font-family: var(--font-display);
 }
@@ -86,11 +87,10 @@ body {
 
 /* Focus rings for WCAG AA keyboard accessibility */
 :focus-visible {
-  outline: 2px solid #C8FF00;
+  outline: 2px solid #E65A5A;
   outline-offset: 2px;
 }
 
-/* Hide scrollbars cleanly where horizontal shelves are used */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -99,10 +99,8 @@ body {
   scrollbar-width: none;
 }
 
-/* Stadium floodlight ambient backdrop */
 .stadium-floodlight {
   background:
-    radial-gradient(ellipse 65% 45% at 50% -5%, rgba(226, 240, 255, 0.14), transparent 65%),
-    radial-gradient(ellipse 40% 30% at 20% 10%, rgba(200, 255, 0, 0.06), transparent 60%),
-    radial-gradient(ellipse 40% 30% at 80% 10%, rgba(160, 210, 255, 0.08), transparent 60%);
+    radial-gradient(ellipse 65% 45% at 50% -5%, rgba(240, 236, 225, 0.1), transparent 65%),
+    radial-gradient(ellipse 40% 30% at 80% 10%, rgba(230, 90, 90, 0.06), transparent 60%);
 }

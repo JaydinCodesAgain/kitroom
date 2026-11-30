@@ -45,14 +45,14 @@ export function ProductCard({ product, variant = 'standard' }: ProductCardProps)
       className={`group relative flex flex-col border transition-colors duration-200 ${
         isVault
           ? 'border-[#D6A566]/20 bg-[#110F0D] hover:border-[#D6A566]/55'
-          : 'border-white/[0.08] bg-[#0E1014] hover:border-white/25'
+          : 'border-white/[0.08] bg-[#0F1D31] hover:border-white/25'
       }`}
     >
       {/* Top Meta Row (sharp editorial labels, no rounded pills) */}
       <div className="relative z-10 flex items-center justify-between px-3 pt-3 sm:px-4 sm:pt-4">
         <div className="flex items-center gap-1.5">
           {product.isNewDrop && !product.isRetro && (
-            <span className="bg-[#C8FF00] px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-[#08090B] sm:px-2 sm:text-[10px]">
+            <span className="bg-[#E65A5A] px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-[#08111E] sm:px-2 sm:text-[10px]">
               NEW
             </span>
           )}
@@ -83,7 +83,7 @@ export function ProductCard({ product, variant = 'standard' }: ProductCardProps)
         >
           <Heart
             className={`h-4 w-4 transition-colors ${
-              wishlisted ? 'fill-[#C8FF00] text-[#C8FF00]' : ''
+              wishlisted ? 'fill-[#E65A5A] text-[#E65A5A]' : ''
             }`}
           />
         </motion.button>
@@ -122,7 +122,7 @@ export function ProductCard({ product, variant = 'standard' }: ProductCardProps)
           }}
         >
           {showSizes ? (
-            <div className="border border-white/15 bg-[#08090B]/95 p-2">
+            <div className="border border-white/15 bg-[#08111E]/95 p-2">
               <div className="mb-1.5 flex items-center justify-between px-1">
                 <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">
                   Select Size
@@ -141,7 +141,7 @@ export function ProductCard({ product, variant = 'standard' }: ProductCardProps)
                     key={size}
                     type="button"
                     onClick={(e) => handleQuickAdd(size, e)}
-                    className="bg-white/[0.06] py-1.5 font-mono text-xs font-medium text-white transition-colors hover:bg-[#C8FF00] hover:text-[#08090B]"
+                    className="bg-white/[0.06] py-1.5 font-mono text-xs font-medium text-white transition-colors hover:bg-[#E65A5A] hover:text-[#08111E]"
                   >
                     {size}
                   </button>
@@ -156,7 +156,7 @@ export function ProductCard({ product, variant = 'standard' }: ProductCardProps)
                 e.stopPropagation();
                 setShowSizes(true);
               }}
-              className="flex w-full items-center justify-center gap-2 bg-[#F4F5F2] py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#08090B] transition-colors hover:bg-[#C8FF00]"
+              className="flex w-full items-center justify-center gap-2 bg-[#F0ECE1] py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#08111E] transition-colors hover:bg-[#E65A5A]"
             >
               <Plus className="h-3.5 w-3.5" />
               Quick Add
@@ -166,7 +166,7 @@ export function ProductCard({ product, variant = 'standard' }: ProductCardProps)
       </Link>
 
       {/* Product Info Footer */}
-      <div className="relative z-10 border-t border-white/[0.06] bg-[#0A0C10] px-3 py-3 sm:px-4 sm:py-4">
+      <div className="relative z-10 border-t border-white/[0.06] bg-[#0C1829] px-3 py-3 sm:px-4 sm:py-4">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
           <div className="min-w-0">
             <p className="truncate font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">
@@ -174,12 +174,12 @@ export function ProductCard({ product, variant = 'standard' }: ProductCardProps)
             </p>
             <Link
               to={`/product/${product.id}`}
-              className="mt-0.5 block truncate font-display text-base font-bold uppercase tracking-wide text-[#F4F5F2] transition-colors group-hover:text-[#C8FF00] sm:text-xl"
+              className="mt-0.5 block truncate font-display text-base font-bold uppercase tracking-wide text-[#F0ECE1] transition-colors group-hover:text-[#E65A5A] sm:text-xl"
             >
               {product.name}
             </Link>
           </div>
-          <span className="shrink-0 font-mono text-xs font-semibold text-[#F4F5F2] sm:text-sm">
+          <span className="shrink-0 font-mono text-xs font-semibold text-[#F0ECE1] sm:text-sm">
             {formatZAR(product.price)}
           </span>
         </div>
@@ -200,7 +200,7 @@ export function ProductCard({ product, variant = 'standard' }: ProductCardProps)
             type="button"
             onClick={(e) => handleQuickAdd('L', e)}
             aria-label={`Quick add ${product.name} size L to bag`}
-            className="inline-flex items-center gap-1 border border-white/15 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-zinc-200 transition-colors active:bg-[#C8FF00] active:text-[#08090B] lg:hidden"
+            className="inline-flex items-center gap-1 border border-white/15 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-zinc-200 transition-colors active:bg-[#E65A5A] active:text-[#08111E] lg:hidden"
           >
             <ShoppingBag className="h-3 w-3" />
             Add

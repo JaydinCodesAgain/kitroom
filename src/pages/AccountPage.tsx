@@ -64,7 +64,7 @@ export default function AccountPage() {
   const handleAuthSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (authTab === 'signin') {
-      await signIn(email || 'jordan@kitlocker.co.za', password || 'kitroom');
+      await signIn(email || 'jordan@kitlocker.co.za', password || 'kitlocker');
       showToast('Welcome back to MY KIT LOCKER');
     } else if (authTab === 'register') {
       await register({
@@ -105,16 +105,16 @@ export default function AccountPage() {
   // SIGNED-OUT AUTH VIEW
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#08090B] pt-28 pb-24">
+      <div className="min-h-screen bg-[#08111E] pt-28 pb-24">
         <div className="mx-auto max-w-md px-4">
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#C8FF00]">
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#E65A5A]">
             Squad Access
           </p>
-          <h1 className="mt-2 font-display text-6xl font-black uppercase leading-none text-[#F4F5F2]">
+          <h1 className="mt-2 font-display text-6xl font-black uppercase leading-none text-[#F0ECE1]">
             MY KIT LOCKER
           </h1>
 
-          <div className="mt-6 grid grid-cols-3 gap-1 rounded-xl border border-white/10 bg-[#0D1016] p-1">
+          <div className="mt-6 grid grid-cols-3 gap-1 rounded-xl border border-white/10 bg-[#0E1B2E] p-1">
             {(
               [
                 { id: 'signin', label: 'Sign In' },
@@ -131,7 +131,7 @@ export default function AccountPage() {
                 }}
                 className={`rounded-lg py-2 font-mono text-xs uppercase transition-colors ${
                   authTab === t.id
-                    ? 'bg-[#C8FF00] font-semibold text-[#08090B]'
+                    ? 'bg-[#E65A5A] font-semibold text-[#08111E]'
                     : 'text-zinc-400 hover:text-white'
                 }`}
               >
@@ -142,7 +142,7 @@ export default function AccountPage() {
 
           <form
             onSubmit={handleAuthSubmit}
-            className="mt-6 space-y-4 rounded-2xl border border-white/[0.08] bg-[#0D1016] p-6"
+            className="mt-6 space-y-4 rounded-2xl border border-white/[0.08] bg-[#0E1B2E] p-6"
           >
             {authTab === 'register' && (
               <div className="grid grid-cols-2 gap-3">
@@ -156,7 +156,7 @@ export default function AccountPage() {
                     required
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
-                    className="mt-1.5 h-11 w-full rounded-lg border border-white/12 bg-[#08090B] px-3.5 text-sm text-white focus:border-[#C8FF00] focus:outline-none"
+                    className="mt-1.5 h-11 w-full rounded-lg border border-white/12 bg-[#08111E] px-3.5 text-sm text-white focus:border-[#E65A5A] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -169,7 +169,7 @@ export default function AccountPage() {
                     required
                     value={surname}
                     onChange={(e) => setSurname(e.target.value)}
-                    className="mt-1.5 h-11 w-full rounded-lg border border-white/12 bg-[#08090B] px-3.5 text-sm text-white focus:border-[#C8FF00] focus:outline-none"
+                    className="mt-1.5 h-11 w-full rounded-lg border border-white/12 bg-[#08111E] px-3.5 text-sm text-white focus:border-[#E65A5A] focus:outline-none"
                   />
                 </div>
               </div>
@@ -186,7 +186,7 @@ export default function AccountPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="jordan@kitlocker.co.za"
-                className="mt-1.5 h-11 w-full rounded-lg border border-white/12 bg-[#08090B] px-3.5 text-sm text-white focus:border-[#C8FF00] focus:outline-none"
+                className="mt-1.5 h-11 w-full rounded-lg border border-white/12 bg-[#08111E] px-3.5 text-sm text-white focus:border-[#E65A5A] focus:outline-none"
               />
             </div>
 
@@ -201,7 +201,7 @@ export default function AccountPage() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+27 82 555 0194"
-                  className="mt-1.5 h-11 w-full rounded-lg border border-white/12 bg-[#08090B] px-3.5 text-sm text-white focus:border-[#C8FF00] focus:outline-none"
+                  className="mt-1.5 h-11 w-full rounded-lg border border-white/12 bg-[#08111E] px-3.5 text-sm text-white focus:border-[#E65A5A] focus:outline-none"
                 />
               </div>
             )}
@@ -218,20 +218,20 @@ export default function AccountPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="mt-1.5 h-11 w-full rounded-lg border border-white/12 bg-[#08090B] px-3.5 text-sm text-white focus:border-[#C8FF00] focus:outline-none"
+                  className="mt-1.5 h-11 w-full rounded-lg border border-white/12 bg-[#08111E] px-3.5 text-sm text-white focus:border-[#E65A5A] focus:outline-none"
                 />
               </div>
             )}
 
             {resetSent && (
-              <p className="rounded-lg bg-[#C8FF00]/10 px-3.5 py-2.5 text-xs text-[#C8FF00]">
+              <p className="rounded-lg bg-[#E65A5A]/10 px-3.5 py-2.5 text-xs text-[#E65A5A]">
                 Password reset instructions have been sent to {email}.
               </p>
             )}
 
             <button
               type="submit"
-              className="h-12 w-full rounded-xl bg-[#C8FF00] font-display text-xl font-black uppercase tracking-wider text-[#08090B]"
+              className="h-12 w-full rounded-xl bg-[#E65A5A] font-display text-xl font-black uppercase tracking-wider text-[#08111E]"
             >
               {authTab === 'signin'
                 ? 'SIGN IN'
@@ -244,7 +244,7 @@ export default function AccountPage() {
               <button
                 type="button"
                 onClick={() => signIn('jordan@kitlocker.co.za', 'demo')}
-                className="h-11 w-full rounded-xl border border-white/12 font-mono text-xs uppercase tracking-wider text-zinc-300 hover:border-[#C8FF00] hover:text-[#C8FF00]"
+                className="h-11 w-full rounded-xl border border-white/12 font-mono text-xs uppercase tracking-wider text-zinc-300 hover:border-[#E65A5A] hover:text-[#E65A5A]"
               >
                 Quick Demo Sign-In (Jordan Morrison)
               </button>
@@ -257,14 +257,14 @@ export default function AccountPage() {
 
   // SIGNED-IN MY KIT LOCKER DASHBOARD
   return (
-    <div className="min-h-screen bg-[#08090B] pt-24 pb-24">
+    <div className="min-h-screen bg-[#08111E] pt-24 pb-24">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <header className="flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-8 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#C8FF00]">
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#E65A5A]">
               {user.tier} · Member Since {user.memberSince}
             </p>
-            <h1 className="mt-2 font-display text-6xl font-black uppercase leading-none text-[#F4F5F2]">
+            <h1 className="mt-2 font-display text-6xl font-black uppercase leading-none text-[#F0ECE1]">
               MY KIT LOCKER
             </h1>
             <p className="mt-2 text-sm text-zinc-400">
@@ -299,8 +299,8 @@ export default function AccountPage() {
                 onClick={() => setAccountTab(t.id)}
                 className={`inline-flex items-center gap-2 rounded-xl px-5 py-3 font-mono text-xs uppercase tracking-[0.14em] transition-colors ${
                   active
-                    ? 'bg-[#C8FF00] font-semibold text-[#08090B]'
-                    : 'border border-white/10 bg-[#0D1016] text-zinc-300 hover:border-white/25'
+                    ? 'bg-[#E65A5A] font-semibold text-[#08111E]'
+                    : 'border border-white/10 bg-[#0E1B2E] text-zinc-300 hover:border-white/25'
                 }`}
               >
                 <Icon className="h-4 w-4" />
@@ -318,7 +318,7 @@ export default function AccountPage() {
               return (
                 <article
                   key={order.orderNumber}
-                  className="rounded-2xl border border-white/[0.08] bg-[#0D1016] p-6"
+                  className="rounded-2xl border border-white/[0.08] bg-[#0E1B2E] p-6"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.07] pb-4">
                     <div className="flex flex-wrap items-center gap-4">
@@ -326,7 +326,7 @@ export default function AccountPage() {
                         <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
                           Order Number
                         </p>
-                        <p className="font-mono text-base font-bold text-[#F4F5F2]">
+                        <p className="font-mono text-base font-bold text-[#F0ECE1]">
                           {order.orderNumber}
                         </p>
                       </div>
@@ -340,13 +340,13 @@ export default function AccountPage() {
                         <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
                           Total
                         </p>
-                        <p className="font-mono text-sm font-semibold text-[#C8FF00]">
+                        <p className="font-mono text-sm font-semibold text-[#E65A5A]">
                           {formatZAR(order.total)}
                         </p>
                       </div>
                     </div>
 
-                    <span className="border border-[#C8FF00]/45 bg-[#C8FF00]/10 px-3 py-1 font-mono text-xs uppercase tracking-wider text-[#C8FF00]">
+                    <span className="border border-[#E65A5A]/45 bg-[#E65A5A]/10 px-3 py-1 font-mono text-xs uppercase tracking-wider text-[#E65A5A]">
                       {order.status}
                     </span>
                   </div>
@@ -359,7 +359,7 @@ export default function AccountPage() {
                         <div key={st} className="space-y-1.5">
                           <div
                             className={`h-1.5 rounded-full ${
-                              done ? 'bg-[#C8FF00]' : 'bg-white/10'
+                              done ? 'bg-[#E65A5A]' : 'bg-white/10'
                             }`}
                           />
                           <p
@@ -381,10 +381,10 @@ export default function AccountPage() {
                       return (
                         <div
                           key={`${item.productId}-${idx}`}
-                          className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-[#090B10] p-3"
+                          className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-[#0A1525] p-3"
                         >
                           {prod && (
-                            <div className="flex h-16 w-14 shrink-0 items-center justify-center rounded-lg bg-[#121620] p-1">
+                            <div className="flex h-16 w-14 shrink-0 items-center justify-center rounded-lg bg-[#15263F] p-1">
                               <JerseyArtwork
                                 design={prod.design}
                                 imageUrl={prod.imageUrl}
@@ -427,18 +427,18 @@ export default function AccountPage() {
                 return (
                   <div
                     key={w.productId}
-                    className="flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-[#0D1016] p-4"
+                    className="flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-[#0E1B2E] p-4"
                   >
                     <Link
                       to={`/product/${product.id}`}
-                      className="flex h-24 w-20 shrink-0 items-center justify-center rounded-xl bg-[#121620] p-2"
+                      className="flex h-24 w-20 shrink-0 items-center justify-center rounded-xl bg-[#15263F] p-2"
                     >
                       <JerseyArtwork design={product.design} imageUrl={product.imageUrl} className="h-full w-auto" />
                     </Link>
                     <div className="min-w-0 flex-1">
                       <Link
                         to={`/product/${product.id}`}
-                        className="block truncate font-display text-xl font-bold uppercase text-white hover:text-[#C8FF00]"
+                        className="block truncate font-display text-xl font-bold uppercase text-white hover:text-[#E65A5A]"
                       >
                         {product.name}
                       </Link>
@@ -449,7 +449,7 @@ export default function AccountPage() {
                           onClick={() =>
                             addToCart({ product, size: 'L', version: 'Fan Version', openDrawer: true })
                           }
-                          className="rounded-lg bg-[#C8FF00] px-3 py-1.5 font-mono text-[11px] font-semibold uppercase text-[#08090B]"
+                          className="rounded-lg bg-[#E65A5A] px-3 py-1.5 font-mono text-[11px] font-semibold uppercase text-[#08111E]"
                         >
                           Move to Bag
                         </button>
@@ -476,9 +476,9 @@ export default function AccountPage() {
               {user.savedAddresses.map((addr) => (
                 <div
                   key={addr.id}
-                  className="rounded-2xl border border-white/[0.08] bg-[#0D1016] p-5"
+                  className="rounded-2xl border border-white/[0.08] bg-[#0E1B2E] p-5"
                 >
-                  <p className="font-mono text-xs uppercase tracking-wider text-[#C8FF00]">
+                  <p className="font-mono text-xs uppercase tracking-wider text-[#E65A5A]">
                     {addr.label || 'Saved Address'}
                   </p>
                   <p className="mt-2 text-sm text-white">{addr.streetAddress}</p>
@@ -494,7 +494,7 @@ export default function AccountPage() {
               <button
                 type="button"
                 onClick={() => setShowNewAddr((s) => !s)}
-                className="flex min-h-[140px] flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 text-zinc-400 transition-colors hover:border-[#C8FF00] hover:text-[#C8FF00]"
+                className="flex min-h-[140px] flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 text-zinc-400 transition-colors hover:border-[#E65A5A] hover:text-[#E65A5A]"
               >
                 <Plus className="h-5 w-5" />
                 <span className="font-mono text-xs uppercase tracking-wider">Add New Address</span>
@@ -504,7 +504,7 @@ export default function AccountPage() {
             {showNewAddr && (
               <form
                 onSubmit={handleAddAddress}
-                className="max-w-xl space-y-4 rounded-2xl border border-white/10 bg-[#0D1016] p-6"
+                className="max-w-xl space-y-4 rounded-2xl border border-white/10 bg-[#0E1B2E] p-6"
               >
                 <h2 className="font-display text-2xl font-bold uppercase text-white">
                   New South African Address
@@ -514,7 +514,7 @@ export default function AccountPage() {
                   value={newStreet}
                   onChange={(e) => setNewStreet(e.target.value)}
                   placeholder="Street Address"
-                  className="h-11 w-full rounded-lg border border-white/12 bg-[#08090B] px-3.5 text-sm text-white"
+                  className="h-11 w-full rounded-lg border border-white/12 bg-[#08111E] px-3.5 text-sm text-white"
                 />
                 <div className="grid grid-cols-2 gap-3">
                   <input
@@ -522,21 +522,21 @@ export default function AccountPage() {
                     value={newSuburb}
                     onChange={(e) => setNewSuburb(e.target.value)}
                     placeholder="Suburb"
-                    className="h-11 rounded-lg border border-white/12 bg-[#08090B] px-3.5 text-sm text-white"
+                    className="h-11 rounded-lg border border-white/12 bg-[#08111E] px-3.5 text-sm text-white"
                   />
                   <input
                     required
                     value={newCity}
                     onChange={(e) => setNewCity(e.target.value)}
                     placeholder="City"
-                    className="h-11 rounded-lg border border-white/12 bg-[#08090B] px-3.5 text-sm text-white"
+                    className="h-11 rounded-lg border border-white/12 bg-[#08111E] px-3.5 text-sm text-white"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <select
                     value={newProvince}
                     onChange={(e) => setNewProvince(e.target.value as SouthAfricanProvince)}
-                    className="h-11 rounded-lg border border-white/12 bg-[#08090B] px-3 text-sm text-white"
+                    className="h-11 rounded-lg border border-white/12 bg-[#08111E] px-3 text-sm text-white"
                   >
                     {SOUTH_AFRICAN_PROVINCES.map((p) => (
                       <option key={p} value={p}>
@@ -549,12 +549,12 @@ export default function AccountPage() {
                     value={newPostal}
                     onChange={(e) => setNewPostal(e.target.value)}
                     placeholder="Postal Code"
-                    className="h-11 rounded-lg border border-white/12 bg-[#08090B] px-3.5 text-sm text-white"
+                    className="h-11 rounded-lg border border-white/12 bg-[#08111E] px-3.5 text-sm text-white"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="h-11 rounded-lg bg-[#C8FF00] px-6 font-display text-lg font-black uppercase text-[#08090B]"
+                  className="h-11 rounded-lg bg-[#E65A5A] px-6 font-display text-lg font-black uppercase text-[#08111E]"
                 >
                   Save Address
                 </button>
@@ -570,7 +570,7 @@ export default function AccountPage() {
               e.preventDefault();
               showToast('Profile details updated');
             }}
-            className="mt-8 max-w-xl space-y-4 rounded-2xl border border-white/[0.08] bg-[#0D1016] p-6"
+            className="mt-8 max-w-xl space-y-4 rounded-2xl border border-white/[0.08] bg-[#0E1B2E] p-6"
           >
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
@@ -578,7 +578,7 @@ export default function AccountPage() {
                 <input
                   value={user.firstName}
                   onChange={(e) => updateUserProfile({ firstName: e.target.value })}
-                  className="mt-1.5 h-11 w-full rounded-lg border border-white/12 bg-[#08090B] px-3.5 text-sm text-white"
+                  className="mt-1.5 h-11 w-full rounded-lg border border-white/12 bg-[#08111E] px-3.5 text-sm text-white"
                 />
               </div>
               <div>
@@ -586,7 +586,7 @@ export default function AccountPage() {
                 <input
                   value={user.surname}
                   onChange={(e) => updateUserProfile({ surname: e.target.value })}
-                  className="mt-1.5 h-11 w-full rounded-lg border border-white/12 bg-[#08090B] px-3.5 text-sm text-white"
+                  className="mt-1.5 h-11 w-full rounded-lg border border-white/12 bg-[#08111E] px-3.5 text-sm text-white"
                 />
               </div>
             </div>
@@ -596,7 +596,7 @@ export default function AccountPage() {
                 type="email"
                 value={user.email}
                 onChange={(e) => updateUserProfile({ email: e.target.value })}
-                className="mt-1.5 h-11 w-full rounded-lg border border-white/12 bg-[#08090B] px-3.5 text-sm text-white"
+                className="mt-1.5 h-11 w-full rounded-lg border border-white/12 bg-[#08111E] px-3.5 text-sm text-white"
               />
             </div>
             <div>
@@ -604,12 +604,12 @@ export default function AccountPage() {
               <input
                 value={user.phone}
                 onChange={(e) => updateUserProfile({ phone: e.target.value })}
-                className="mt-1.5 h-11 w-full rounded-lg border border-white/12 bg-[#08090B] px-3.5 text-sm text-white"
+                className="mt-1.5 h-11 w-full rounded-lg border border-white/12 bg-[#08111E] px-3.5 text-sm text-white"
               />
             </div>
             <button
               type="submit"
-              className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#C8FF00] px-6 font-display text-lg font-black uppercase text-[#08090B]"
+              className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#E65A5A] px-6 font-display text-lg font-black uppercase text-[#08111E]"
             >
               <Check className="h-4 w-4" /> Save Changes
             </button>

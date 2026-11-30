@@ -41,14 +41,14 @@ function ToastBanner() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 12 }}
-          className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 border border-white/15 bg-[#0A0C10]/95 px-5 py-2.5 shadow-2xl backdrop-blur-xl lg:bottom-6"
+          className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 border border-white/15 bg-[#0C1829]/95 px-5 py-2.5 shadow-2xl backdrop-blur-xl lg:bottom-6"
           role="status"
           aria-live="polite"
         >
-          <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#F4F5F2]">
+          <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#F0ECE1]">
             <span
               className={`h-2 w-2 rounded-full ${
-                toast.accent === 'lime' ? 'bg-[#C8FF00]' : 'bg-zinc-400'
+                toast.accent === 'lime' ? 'bg-[#E65A5A]' : 'bg-zinc-400'
               }`}
             />
             {toast.message}
@@ -61,9 +61,9 @@ function ToastBanner() {
 
 function RouteFallback() {
   return (
-    <div className="flex min-h-[75vh] items-center justify-center bg-[#08090B] pt-24">
+    <div className="flex min-h-[75vh] items-center justify-center bg-[#08111E] pt-24">
       <div className="flex flex-col items-center gap-3">
-        <div className="h-10 w-10 animate-spin rounded-full border-2 border-white/15 border-t-[#C8FF00]" />
+        <div className="h-10 w-10 animate-spin rounded-full border-2 border-white/15 border-t-[#E65A5A]" />
         <span className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-500">
           Entering KIT LOCKER
         </span>
@@ -78,7 +78,7 @@ export default function App() {
       <StoreProvider>
         <BrowserRouter>
           <ScrollToTop />
-          <div className="kitlocker-grain flex min-h-screen flex-col bg-[#08090B] pb-16 text-[#F4F5F2] lg:pb-0">
+          <div className="kitlocker-grain flex min-h-screen flex-col bg-[#08111E] pb-16 text-[#F0ECE1] lg:pb-0">
             <Navbar />
             <main className="flex-1">
               <Suspense fallback={<RouteFallback />}>

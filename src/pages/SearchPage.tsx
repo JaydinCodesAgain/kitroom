@@ -24,10 +24,10 @@ export default function SearchPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#08090B] pt-24 pb-24">
+    <div className="min-h-screen bg-[#08111E] pt-24 pb-24">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <header className="border-b border-white/[0.08] pb-8">
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#C8FF00]">
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#E65A5A]">
             Smart Kit Search
           </p>
           <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-3 sm:flex-row">
@@ -38,12 +38,12 @@ export default function SearchPage() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Search club, player, country or jersey..."
-                className="h-14 w-full rounded-xl border border-white/15 bg-[#0F1218] pl-12 pr-4 font-display text-2xl font-bold uppercase tracking-wide text-[#F4F5F2] placeholder:text-zinc-500 focus:border-[#C8FF00] focus:outline-none"
+                className="h-14 w-full rounded-xl border border-white/15 bg-[#101F35] pl-12 pr-4 font-display text-2xl font-bold uppercase tracking-wide text-[#F0ECE1] placeholder:text-zinc-500 focus:border-[#E65A5A] focus:outline-none"
               />
             </div>
             <button
               type="submit"
-              className="h-14 rounded-xl bg-[#C8FF00] px-8 font-display text-xl font-black uppercase tracking-wider text-[#08090B]"
+              className="h-14 rounded-xl bg-[#E65A5A] px-8 font-display text-xl font-black uppercase tracking-wider text-[#08111E]"
             >
               Search
             </button>
@@ -62,7 +62,7 @@ export default function SearchPage() {
                     <Link
                       key={c.slug}
                       to={`/clubs/${c.slug}`}
-                      className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#10131A] px-4 py-3 hover:border-[#C8FF00]"
+                      className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#112138] px-4 py-3 hover:border-[#E65A5A]"
                     >
                       <ClubCrest
                         monogram={c.crestMonogram}
@@ -74,7 +74,7 @@ export default function SearchPage() {
                         size={36}
                       />
                       <div>
-                        <p className="font-display text-xl font-bold uppercase text-[#F4F5F2]">
+                        <p className="font-display text-xl font-bold uppercase text-[#F0ECE1]">
                           {c.name}
                         </p>
                         <p className="text-xs text-zinc-400">{c.league}</p>
@@ -91,7 +91,7 @@ export default function SearchPage() {
               </h2>
               {results.products.length === 0 ? (
                 <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.02] p-12 text-center">
-                  <p className="font-display text-3xl font-bold uppercase text-[#F4F5F2]">
+                  <p className="font-display text-3xl font-bold uppercase text-[#F0ECE1]">
                     No jerseys found for “{qParam}”
                   </p>
                   <p className="mt-2 text-sm text-zinc-400">
@@ -123,7 +123,7 @@ export default function SearchPage() {
                       setInput(sample);
                       setSearchParams({ q: sample });
                     }}
-                    className="border border-white/12 bg-white/[0.04] px-4 py-2 font-mono text-xs uppercase tracking-wider text-zinc-200 hover:border-[#C8FF00] hover:text-[#C8FF00]"
+                    className="border border-white/12 bg-white/[0.04] px-4 py-2 font-mono text-xs uppercase tracking-wider text-zinc-200 hover:border-[#E65A5A] hover:text-[#E65A5A]"
                   >
                     {sample}
                   </button>

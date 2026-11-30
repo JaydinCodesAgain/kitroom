@@ -40,7 +40,7 @@ export default function NationalTeamsPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#08090B] pb-24">
+    <div className="min-h-screen bg-[#08111E] pb-24">
       {/* South Africa Flagship Editorial Hero */}
       <section className="relative overflow-hidden border-b border-[#FFB612]/20 pt-24 pb-16">
         <div
@@ -56,7 +56,7 @@ export default function NationalTeamsPage() {
               <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFB612]">
                 Home Nation Spotlight · South Africa
               </p>
-              <h1 className="mt-3 font-display text-6xl font-black uppercase leading-[0.9] text-[#F4F5F2] sm:text-8xl">
+              <h1 className="mt-3 font-display text-6xl font-black uppercase leading-[0.9] text-[#F0ECE1] sm:text-8xl">
                 NATIONAL
                 <span className="block text-[#FFB612]">COLOURS.</span>
               </h1>
@@ -68,13 +68,13 @@ export default function NationalTeamsPage() {
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
                   to="/product/rsa-home-26"
-                  className="inline-flex h-12 items-center gap-2 rounded-lg bg-[#FFB612] px-6 font-display text-lg font-black uppercase tracking-wider text-[#08090B] hover:bg-[#ffc642]"
+                  className="inline-flex h-12 items-center gap-2 rounded-lg bg-[#FFB612] px-6 font-display text-lg font-black uppercase tracking-wider text-[#08111E] hover:bg-[#ffc642]"
                 >
                   Shop Bafana Home <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/product/retro-rsa-96"
-                  className="inline-flex h-12 items-center gap-2 rounded-lg border border-[#007A4D] bg-[#007A4D]/20 px-6 font-display text-lg font-bold uppercase tracking-wider text-[#F4F5F2] hover:bg-[#007A4D]/35"
+                  className="inline-flex h-12 items-center gap-2 rounded-lg border border-[#007A4D] bg-[#007A4D]/20 px-6 font-display text-lg font-bold uppercase tracking-wider text-[#F0ECE1] hover:bg-[#007A4D]/35"
                 >
                   1996 Champions Vault
                 </Link>
@@ -88,7 +88,7 @@ export default function NationalTeamsPage() {
                   alt="South Africa national football jersey campaign"
                   className="aspect-[16/9] w-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#08090B]/90 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#08111E]/90 via-transparent to-transparent" />
                 <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
                   <div>
                     <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFB612]">
@@ -115,10 +115,10 @@ export default function NationalTeamsPage() {
       <section className="mx-auto max-w-[1440px] px-4 pt-16 sm:px-6 lg:px-10">
         <div className="flex flex-col justify-between gap-5 border-b border-white/[0.08] pb-8 lg:flex-row lg:items-end">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#C8FF00]">
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#E65A5A]">
               Filter by Continent
             </p>
-            <h2 className="mt-2 font-display text-5xl font-black uppercase text-[#F4F5F2]">
+            <h2 className="mt-2 font-display text-5xl font-black uppercase text-[#F0ECE1]">
               WORLD FEDERATIONS
             </h2>
           </div>
@@ -135,12 +135,12 @@ export default function NationalTeamsPage() {
                     setSelectedTeamSlug('');
                   }}
                   className={`relative shrink-0 pb-2 font-mono text-xs uppercase tracking-[0.16em] transition-colors ${
-                    active ? 'text-[#F4F5F2]' : 'text-zinc-500 hover:text-zinc-200'
+                    active ? 'text-[#F0ECE1]' : 'text-zinc-500 hover:text-zinc-200'
                   }`}
                 >
                   {c}
                   {active && (
-                    <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[#C8FF00]" />
+                    <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[#E65A5A]" />
                   )}
                 </button>
               );
@@ -159,8 +159,8 @@ export default function NationalTeamsPage() {
                 onClick={() => setSelectedTeamSlug(active ? '' : team.slug)}
                 className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left transition-all ${
                   active
-                    ? 'border-[#C8FF00] bg-[#C8FF00]/10 text-white'
-                    : 'border-white/[0.08] bg-[#0F1218] text-zinc-300 hover:border-white/25'
+                    ? 'border-[#E65A5A] bg-[#E65A5A]/10 text-white'
+                    : 'border-white/[0.08] bg-[#101F35] text-zinc-300 hover:border-white/25'
                 }`}
               >
                 <ClubCrest
@@ -173,7 +173,7 @@ export default function NationalTeamsPage() {
                   size={30}
                 />
                 <div>
-                  <p className="font-display text-lg font-bold uppercase leading-none text-[#F4F5F2]">
+                  <p className="font-display text-lg font-bold uppercase leading-none text-[#F0ECE1]">
                     {team.name}
                   </p>
                   <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-zinc-400">

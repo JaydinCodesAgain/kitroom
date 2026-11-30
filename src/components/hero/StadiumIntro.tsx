@@ -176,7 +176,7 @@ export function StadiumIntro({
           key="stadium-cinema-intro"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } }}
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#030406]"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#050B14]"
           aria-label="KIT LOCKER 10 second stadium pitch walkout film"
         >
           {/* Hardware-Decoded 720p Night Stadium Video */}
@@ -208,7 +208,7 @@ export function StadiumIntro({
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                'radial-gradient(ellipse 38% 54% at 50% 50%, transparent 18%, rgba(3,4,6,0.92) 68%, #030406 100%)',
+                'radial-gradient(ellipse 38% 54% at 50% 50%, transparent 18%, rgba(3,4,6,0.92) 68%, #050B14 100%)',
             }}
           />
 
@@ -216,19 +216,25 @@ export function StadiumIntro({
           <div className="pointer-events-none fixed inset-x-0 top-0 z-30 h-8 bg-black/90 sm:h-10" />
           <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-20 bg-gradient-to-t from-black via-black/90 to-transparent" />
 
-          {/* PHASE 0: CLEAN 1-CLICK SOUND GATE */}
+          {/* PHASE 0: CLEAN 1-CLICK SOUND GATE WITH OFFICIAL LOGO */}
           {phase === 'ready' && (
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               className="relative z-20 flex flex-col items-center px-6 text-center"
             >
-              <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#C8FF00]">
-                Matchday Film · Best With Sound
+              <img
+                src="/images/logo.webp"
+                alt="The Kit Locker Est. 2023"
+                className="h-28 w-28 object-contain drop-shadow-[0_18px_36px_rgba(0,0,0,0.75)] sm:h-36 sm:w-36"
+              />
+
+              <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.28em] text-[#E65A5A]">
+                Est. 2023 · Matchday Film · Best With Sound
               </p>
 
-              <h1 className="mt-4 font-display text-6xl font-black uppercase leading-[0.86] tracking-[0.06em] text-[#F4F5F2] sm:text-9xl">
-                KIT LOCKER
+              <h1 className="mt-3 font-display text-5xl font-black uppercase leading-[0.88] tracking-[0.06em] text-[#F0ECE1] sm:text-8xl">
+                THE KIT LOCKER
               </h1>
               <p className="mt-3 font-editorial text-xl italic text-zinc-300 sm:text-3xl">
                 Walk the tunnel. Step under the lights.
@@ -238,7 +244,7 @@ export function StadiumIntro({
                 type="button"
                 whileTap={{ scale: 0.97 }}
                 onClick={handleEnterWithSound}
-                className="mt-8 inline-flex h-14 items-center gap-3 bg-[#C8FF00] px-9 font-display text-xl font-black uppercase tracking-[0.14em] text-[#08090B] transition-colors hover:bg-[#d8ff4a] sm:h-15 sm:text-2xl"
+                className="mt-8 inline-flex h-14 items-center gap-3 bg-[#E65A5A] px-9 font-display text-xl font-black uppercase tracking-[0.14em] text-[#08111E] transition-colors hover:bg-[#F06E6E] sm:h-15 sm:text-2xl"
               >
                 <Play className="h-5 w-5 fill-current" />
                 ENTER THE PITCH
@@ -326,7 +332,7 @@ export function StadiumIntro({
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.35 }}
-                      className="font-mono text-xs uppercase tracking-[0.32em] text-[#C8FF00]"
+                      className="font-mono text-xs uppercase tracking-[0.32em] text-[#E65A5A]"
                     >
                       {phase === 'tunnel' && '20:45 KICK-OFF · TUNNEL WALK'}
                       {phase === 'pitch' && '70,000 ROARING · ON THE PITCH'}
@@ -340,7 +346,7 @@ export function StadiumIntro({
                       initial={{ opacity: 0, y: 18, scale: 0.96 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                      className="mt-4 font-display text-5xl font-black uppercase leading-[0.88] tracking-[0.06em] text-[#F4F5F2] drop-shadow-[0_12px_32px_rgba(0,0,0,0.95)] sm:text-8xl lg:text-9xl"
+                      className="mt-4 font-display text-5xl font-black uppercase leading-[0.88] tracking-[0.06em] text-[#F0ECE1] drop-shadow-[0_12px_32px_rgba(0,0,0,0.95)] sm:text-8xl lg:text-9xl"
                     >
                       {phase === 'tunnel' && 'FEEL THE NOISE.'}
                       {phase === 'pitch' && 'STEP ONTO THE PITCH.'}
@@ -353,7 +359,7 @@ export function StadiumIntro({
                         <span
                           key={n}
                           className={`h-1 w-10 transition-colors duration-200 ${
-                            litTowers >= n ? 'bg-[#C8FF00]' : 'bg-white/20'
+                            litTowers >= n ? 'bg-[#E65A5A]' : 'bg-white/20'
                           }`}
                         />
                       ))}
@@ -377,7 +383,7 @@ export function StadiumIntro({
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.2, duration: 0.35 }}
-                      className="mt-4 font-mono text-xs uppercase tracking-[0.28em] text-[#C8FF00]"
+                      className="mt-4 font-mono text-xs uppercase tracking-[0.28em] text-[#E65A5A]"
                     >
                       {clubName || 'OFFICIAL 2026/27'} · LIVE NOW
                     </motion.p>
@@ -402,7 +408,7 @@ export function StadiumIntro({
                         <span
                           key={b.id}
                           className={`font-mono text-[10px] tracking-[0.18em] transition-colors ${
-                            idx <= currentBeatIdx ? 'text-[#C8FF00]' : 'text-zinc-500'
+                            idx <= currentBeatIdx ? 'text-[#E65A5A]' : 'text-zinc-500'
                           }`}
                         >
                           {b.label}
@@ -420,7 +426,7 @@ export function StadiumIntro({
                           type="button"
                           onClick={handleToggleMute}
                           aria-label={muted ? 'Unmute stadium sound' : 'Mute stadium sound'}
-                          className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-zinc-200 transition-colors hover:text-[#C8FF00]"
+                          className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-zinc-200 transition-colors hover:text-[#E65A5A]"
                         >
                           {muted ? (
                             <>
@@ -428,7 +434,7 @@ export function StadiumIntro({
                             </>
                           ) : (
                             <>
-                              <Volume2 className="h-3.5 w-3.5 text-[#C8FF00]" /> Sound
+                              <Volume2 className="h-3.5 w-3.5 text-[#E65A5A]" /> Sound
                             </>
                           )}
                         </button>
@@ -436,7 +442,7 @@ export function StadiumIntro({
                         <button
                           type="button"
                           onClick={handleSkip}
-                          className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-300 transition-colors hover:text-[#C8FF00]"
+                          className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-300 transition-colors hover:text-[#E65A5A]"
                         >
                           Skip →
                         </button>
@@ -449,7 +455,7 @@ export function StadiumIntro({
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: 1 }}
                       transition={{ duration: TOTAL_DURATION_MS / 1000, ease: 'linear' }}
-                      className="h-full origin-left bg-[#C8FF00]"
+                      className="h-full origin-left bg-[#E65A5A]"
                     />
                   </div>
                 </div>

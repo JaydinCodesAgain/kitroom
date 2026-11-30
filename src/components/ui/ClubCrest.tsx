@@ -43,7 +43,7 @@ export function ClubCrest({
     primaryColor.toLowerCase() === '#ffdf00' ||
     primaryColor.toLowerCase() === '#ffb612';
 
-  const textColor = lightPrimary ? '#0B0D11' : '#F4F5F2';
+  const textColor = lightPrimary ? '#0D192B' : '#F0ECE1';
 
   return (
     <svg

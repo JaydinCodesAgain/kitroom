@@ -127,7 +127,7 @@ export const CLUBS: Club[] = [
     founded: 1908,
     stadium: 'San Siro',
     primaryColor: '#0052A5',
-    secondaryColor: '#0B0D11',
+    secondaryColor: '#0D192B',
     accentColor: '#D4AF37',
     crestMonogram: 'IM',
     crestShape: 'circle',

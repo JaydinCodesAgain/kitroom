@@ -41,13 +41,13 @@ export function MiniCartDrawer() {
             exit={{ x: '100%' }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="ml-auto flex h-full w-full max-w-md flex-col border-l border-white/10 bg-[#0A0C10]"
+            className="ml-auto flex h-full w-full max-w-md flex-col border-l border-white/10 bg-[#0C1829]"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-white/10 px-6 py-5">
               <div className="flex items-center gap-3">
-                <ShoppingBag className="h-5 w-5 text-[#C8FF00]" />
-                <h2 className="font-display text-2xl font-black uppercase tracking-wider text-[#F4F5F2]">
+                <ShoppingBag className="h-5 w-5 text-[#E65A5A]" />
+                <h2 className="font-display text-2xl font-black uppercase tracking-wider text-[#F0ECE1]">
                   YOUR KIT BAG
                 </h2>
                 <span className="rounded bg-white/10 px-2 py-0.5 font-mono text-xs text-zinc-200">
@@ -67,17 +67,17 @@ export function MiniCartDrawer() {
             {/* Free Shipping Progress */}
             <div className="border-b border-white/[0.08] bg-white/[0.02] px-6 py-3.5">
               <div className="flex items-center gap-2 text-xs text-zinc-200">
-                <Truck className="h-4 w-4 shrink-0 text-[#C8FF00]" />
+                <Truck className="h-4 w-4 shrink-0 text-[#E65A5A]" />
                 {freeShippingRemaining > 0 ? (
                   <span>
                     You’re{' '}
-                    <strong className="font-mono text-[#C8FF00]">
+                    <strong className="font-mono text-[#E65A5A]">
                       {formatZAR(freeShippingRemaining)}
                     </strong>{' '}
                     away from free shipping.
                   </span>
                 ) : (
-                  <span className="text-[#C8FF00]">
+                  <span className="text-[#E65A5A]">
                     You’ve unlocked complimentary South African courier delivery.
                   </span>
                 )}
@@ -87,7 +87,7 @@ export function MiniCartDrawer() {
                   initial={{ width: 0 }}
                   animate={{ width: `${shippingProgress}%` }}
                   transition={{ duration: 0.35 }}
-                  className="h-full rounded-full bg-[#C8FF00]"
+                  className="h-full rounded-full bg-[#E65A5A]"
                 />
               </div>
             </div>
@@ -99,7 +99,7 @@ export function MiniCartDrawer() {
                   <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] text-zinc-500">
                     <ShoppingBag className="h-7 w-7" />
                   </div>
-                  <p className="mt-5 font-display text-2xl font-bold uppercase text-[#F4F5F2]">
+                  <p className="mt-5 font-display text-2xl font-bold uppercase text-[#F0ECE1]">
                     Your kit bag is empty
                   </p>
                   <p className="mt-2 max-w-xs text-sm text-zinc-400">
@@ -108,7 +108,7 @@ export function MiniCartDrawer() {
                   <Link
                     to="/shop"
                     onClick={() => setMiniCartOpen(false)}
-                    className="mt-6 rounded-lg bg-[#C8FF00] px-6 py-3 font-display text-base font-extrabold uppercase tracking-wider text-[#08090B]"
+                    className="mt-6 rounded-lg bg-[#E65A5A] px-6 py-3 font-display text-base font-extrabold uppercase tracking-wider text-[#08111E]"
                   >
                     Explore the Catalogue
                   </Link>
@@ -126,7 +126,7 @@ export function MiniCartDrawer() {
                         <Link
                           to={`/product/${product.id}`}
                           onClick={() => setMiniCartOpen(false)}
-                          className="flex h-24 w-20 shrink-0 items-center justify-center rounded-lg bg-[#11141B] p-2"
+                          className="flex h-24 w-20 shrink-0 items-center justify-center rounded-lg bg-[#14243B] p-2"
                         >
                           <JerseyArtwork
                             design={product.design}
@@ -143,7 +143,7 @@ export function MiniCartDrawer() {
                               <Link
                                 to={`/product/${product.id}`}
                                 onClick={() => setMiniCartOpen(false)}
-                                className="truncate font-display text-lg font-bold uppercase tracking-wide text-[#F4F5F2] hover:text-[#C8FF00]"
+                                className="truncate font-display text-lg font-bold uppercase tracking-wide text-[#F0ECE1] hover:text-[#E65A5A]"
                               >
                                 {product.name}
                               </Link>
@@ -160,7 +160,7 @@ export function MiniCartDrawer() {
                               Size {item.size} · {item.version}
                             </p>
                             {item.personalisation?.enabled && (
-                              <p className="mt-1 inline-block rounded bg-[#C8FF00]/12 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#C8FF00]">
+                              <p className="mt-1 inline-block rounded bg-[#E65A5A]/12 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#E65A5A]">
                                 Print: {item.personalisation.playerName || '—'}{' '}
                                 {item.personalisation.number ? `#${item.personalisation.number}` : ''}
                               </p>
@@ -168,7 +168,7 @@ export function MiniCartDrawer() {
                           </div>
 
                           <div className="mt-3 flex items-center justify-between">
-                            <div className="flex items-center rounded-lg border border-white/10 bg-[#08090B]">
+                            <div className="flex items-center rounded-lg border border-white/10 bg-[#08111E]">
                               <button
                                 type="button"
                                 aria-label="Decrease quantity"
@@ -190,7 +190,7 @@ export function MiniCartDrawer() {
                               </button>
                             </div>
 
-                            <span className="font-mono text-sm font-semibold text-[#F4F5F2]">
+                            <span className="font-mono text-sm font-semibold text-[#F0ECE1]">
                               {formatZAR(item.unitPrice * item.quantity)}
                             </span>
                           </div>
@@ -204,11 +204,11 @@ export function MiniCartDrawer() {
 
             {/* Footer Totals + Actions */}
             {cart.length > 0 && (
-              <div className="border-t border-white/10 bg-[#08090B] px-6 py-5">
+              <div className="border-t border-white/10 bg-[#08111E] px-6 py-5">
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between text-zinc-400">
                     <span>Subtotal</span>
-                    <span className="font-mono font-semibold text-[#F4F5F2]">
+                    <span className="font-mono font-semibold text-[#F0ECE1]">
                       {formatZAR(subtotal)}
                     </span>
                   </div>
@@ -224,14 +224,14 @@ export function MiniCartDrawer() {
                   <Link
                     to="/cart"
                     onClick={() => setMiniCartOpen(false)}
-                    className="flex h-12 items-center justify-center rounded-lg border border-white/15 font-display text-base font-bold uppercase tracking-wider text-[#F4F5F2] transition-colors hover:border-white/40"
+                    className="flex h-12 items-center justify-center rounded-lg border border-white/15 font-display text-base font-bold uppercase tracking-wider text-[#F0ECE1] transition-colors hover:border-white/40"
                   >
                     VIEW BAG
                   </Link>
                   <Link
                     to="/checkout"
                     onClick={() => setMiniCartOpen(false)}
-                    className="flex h-12 items-center justify-center rounded-lg bg-[#C8FF00] font-display text-base font-extrabold uppercase tracking-wider text-[#08090B] transition-colors hover:bg-[#d8ff4d]"
+                    className="flex h-12 items-center justify-center rounded-lg bg-[#E65A5A] font-display text-base font-extrabold uppercase tracking-wider text-[#08111E] transition-colors hover:bg-[#F06E6E]"
                   >
                     CHECKOUT
                   </Link>

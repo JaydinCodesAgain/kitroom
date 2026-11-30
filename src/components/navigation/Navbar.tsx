@@ -53,8 +53,8 @@ export function Navbar() {
       <header
         className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
           scrolled
-            ? 'border-b border-white/[0.08] bg-[#08090B]/88 backdrop-blur-xl'
-            : 'border-b border-transparent bg-gradient-to-b from-[#08090B]/90 via-[#08090B]/45 to-transparent'
+            ? 'border-b border-white/[0.08] bg-[#08111E]/88 backdrop-blur-xl'
+            : 'border-b border-transparent bg-gradient-to-b from-[#08111E]/90 via-[#08111E]/45 to-transparent'
         }`}
       >
         <nav
@@ -74,15 +74,22 @@ export function Navbar() {
 
             <Link
               to="/"
-              className="group flex items-center gap-2.5 focus-visible:outline-[#C8FF00]"
-              aria-label="KIT LOCKER Home"
+              className="group flex items-center gap-2.5 focus-visible:outline-[#E65A5A]"
+              aria-label="The Kit Locker Home"
             >
-              <span className="flex h-8 w-8 items-center justify-center bg-[#C8FF00] font-display text-lg font-black tracking-tighter text-[#08090B]">
-                KL
-              </span>
-              <span className="font-display text-xl font-black uppercase tracking-[0.14em] text-[#F4F5F2] sm:text-2xl">
-                KIT LOCKER
-              </span>
+              <img
+                src="/images/logo.webp"
+                alt="The Kit Locker crest"
+                className="h-9 w-9 shrink-0 object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.45)] sm:h-10 sm:w-10"
+              />
+              <div className="leading-none">
+                <span className="block font-display text-xl font-black uppercase tracking-[0.12em] text-[#F0ECE1] sm:text-2xl">
+                  THE KIT LOCKER
+                </span>
+                <span className="hidden font-mono text-[9px] uppercase tracking-[0.24em] text-[#E65A5A] sm:block">
+                  Est. 2023
+                </span>
+              </div>
             </Link>
           </div>
 
@@ -95,7 +102,7 @@ export function Navbar() {
                   key={item.label}
                   to={item.to}
                   className={`relative px-3.5 py-2 text-xs font-medium uppercase tracking-[0.16em] transition-colors ${
-                    active ? 'text-[#F4F5F2]' : 'text-zinc-400 hover:text-[#F4F5F2]'
+                    active ? 'text-[#F0ECE1]' : 'text-zinc-400 hover:text-[#F0ECE1]'
                   }`}
                 >
                   {item.label}
@@ -103,7 +110,7 @@ export function Navbar() {
                     <motion.span
                       layoutId="kitlocker-nav-underline"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-x-3.5 -bottom-[1px] h-[2px] bg-[#C8FF00]"
+                      className="absolute inset-x-3.5 -bottom-[1px] h-[2px] bg-[#E65A5A]"
                     />
                   )}
                 </Link>
@@ -135,7 +142,7 @@ export function Navbar() {
             >
               <Heart className="h-4 w-4" />
               {wishlist.length > 0 && (
-                <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#C8FF00]" />
+                <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#E65A5A]" />
               )}
             </Link>
 
@@ -146,7 +153,7 @@ export function Navbar() {
             >
               <User className="h-4 w-4" />
               {user && (
-                <span className="absolute bottom-2 right-2 h-1.5 w-1.5 rounded-full bg-[#C8FF00]" />
+                <span className="absolute bottom-2 right-2 h-1.5 w-1.5 rounded-full bg-[#E65A5A]" />
               )}
             </Link>
 
@@ -158,7 +165,7 @@ export function Navbar() {
               type="button"
               onClick={() => setMiniCartOpen(true)}
               aria-label={`Shopping bag with ${cartCount} items`}
-              className="relative flex h-10 items-center gap-2 rounded-lg border border-white/12 bg-white/[0.06] px-3 text-[#F4F5F2] transition-colors hover:border-[#C8FF00]/60 hover:bg-[#C8FF00] hover:text-[#08090B]"
+              className="relative flex h-10 items-center gap-2 rounded-lg border border-white/12 bg-white/[0.06] px-3 text-[#F0ECE1] transition-colors hover:border-[#E65A5A]/60 hover:bg-[#E65A5A] hover:text-[#08111E]"
             >
               <ShoppingBag className="h-4 w-4" />
               <span className="font-mono text-xs font-semibold">{cartCount}</span>
@@ -184,17 +191,24 @@ export function Navbar() {
               exit={{ x: '-100%' }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="flex h-full w-[86%] max-w-sm flex-col justify-between border-r border-white/10 bg-[#0A0C10] p-6"
+              className="flex h-full w-[86%] max-w-sm flex-col justify-between border-r border-white/10 bg-[#0C1829] p-6"
             >
               <div>
                 <div className="flex items-center justify-between border-b border-white/10 pb-5">
-                  <div className="flex items-center gap-2.5">
-                    <span className="flex h-7 w-7 items-center justify-center bg-[#C8FF00] font-display text-base font-black text-[#08090B]">
-                      KL
-                    </span>
-                    <span className="font-display text-xl font-black uppercase tracking-[0.14em]">
-                      The Kit Locker
-                    </span>
+                  <div className="flex items-center gap-3">
+                    <img
+                      src="/images/logo.webp"
+                      alt="The Kit Locker crest"
+                      className="h-9 w-9 object-contain"
+                    />
+                    <div className="flex flex-col leading-none">
+                      <span className="font-display text-xl font-black uppercase tracking-[0.12em] text-[#F0ECE1]">
+                        The Kit Locker
+                      </span>
+                      <span className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.22em] text-[#E65A5A]">
+                        Est. 2023
+                      </span>
+                    </div>
                   </div>
                   <button
                     type="button"
@@ -218,8 +232,8 @@ export function Navbar() {
                         to={item.to}
                         className={`flex items-center justify-between rounded-lg px-3 py-3.5 font-display text-3xl font-bold uppercase tracking-wide transition-colors ${
                           isActive(item.to)
-                            ? 'bg-white/[0.06] text-[#C8FF00]'
-                            : 'text-[#F4F5F2] hover:bg-white/[0.04]'
+                            ? 'bg-white/[0.06] text-[#E65A5A]'
+                            : 'text-[#F0ECE1] hover:bg-white/[0.04]'
                         }`}
                       >
                         {item.label}

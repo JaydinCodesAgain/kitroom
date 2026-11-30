@@ -191,7 +191,7 @@ export default function ShopPage() {
               onClick={() => setFilters((f) => ({ ...f, era: opt.val }))}
               className={`rounded-lg py-2 font-mono text-[11px] uppercase transition-colors ${
                 filters.era === opt.val
-                  ? 'bg-[#C8FF00] font-semibold text-[#08090B]'
+                  ? 'bg-[#E65A5A] font-semibold text-[#08111E]'
                   : 'border border-white/10 text-zinc-300 hover:border-white/25'
               }`}
             >
@@ -210,7 +210,7 @@ export default function ShopPage() {
           type="checkbox"
           checked={filters.nationalOnly}
           onChange={(e) => setFilters((f) => ({ ...f, nationalOnly: e.target.checked }))}
-          className="h-4 w-4 accent-[#C8FF00]"
+          className="h-4 w-4 accent-[#E65A5A]"
         />
       </label>
 
@@ -229,7 +229,7 @@ export default function ShopPage() {
               }
               className={`rounded-lg px-3 py-1.5 font-mono text-[11px] uppercase transition-colors ${
                 filters.kitType === kt
-                  ? 'bg-[#F4F5F2] font-semibold text-[#08090B]'
+                  ? 'bg-[#F0ECE1] font-semibold text-[#08111E]'
                   : 'border border-white/10 text-zinc-400 hover:text-white'
               }`}
             >
@@ -252,7 +252,7 @@ export default function ShopPage() {
               onClick={() => setFilters((f) => ({ ...f, version: f.version === v ? '' : v }))}
               className={`rounded-lg py-2 font-mono text-[11px] uppercase transition-colors ${
                 filters.version === v
-                  ? 'bg-[#C8FF00] font-semibold text-[#08090B]'
+                  ? 'bg-[#E65A5A] font-semibold text-[#08111E]'
                   : 'border border-white/10 text-zinc-300 hover:border-white/25'
               }`}
             >
@@ -275,7 +275,7 @@ export default function ShopPage() {
               onClick={() => setFilters((f) => ({ ...f, size: f.size === sz ? '' : sz }))}
               className={`rounded-lg py-2 font-mono text-xs transition-colors ${
                 filters.size === sz
-                  ? 'bg-[#C8FF00] font-semibold text-[#08090B]'
+                  ? 'bg-[#E65A5A] font-semibold text-[#08111E]'
                   : 'border border-white/10 text-zinc-300 hover:border-white/25'
               }`}
             >
@@ -298,7 +298,7 @@ export default function ShopPage() {
             id="filter-club"
             value={filters.club}
             onChange={(e) => setFilters((f) => ({ ...f, club: e.target.value }))}
-            className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#0E1014] px-3 py-2.5 text-sm text-[#F4F5F2] focus:border-[#C8FF00] focus:outline-none"
+            className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#0F1D31] px-3 py-2.5 text-sm text-[#F0ECE1] focus:border-[#E65A5A] focus:outline-none"
           >
             <option value="">All Clubs & Teams</option>
             {uniqueClubs.map((c) => (
@@ -320,7 +320,7 @@ export default function ShopPage() {
             id="filter-league"
             value={filters.league}
             onChange={(e) => setFilters((f) => ({ ...f, league: e.target.value }))}
-            className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#0E1014] px-3 py-2.5 text-sm text-[#F4F5F2] focus:border-[#C8FF00] focus:outline-none"
+            className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#0F1D31] px-3 py-2.5 text-sm text-[#F0ECE1] focus:border-[#E65A5A] focus:outline-none"
           >
             <option value="">All Leagues</option>
             {uniqueLeagues.map((l) => (
@@ -342,7 +342,7 @@ export default function ShopPage() {
             id="filter-country"
             value={filters.country}
             onChange={(e) => setFilters((f) => ({ ...f, country: e.target.value }))}
-            className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#0E1014] px-3 py-2.5 text-sm text-[#F4F5F2] focus:border-[#C8FF00] focus:outline-none"
+            className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#0F1D31] px-3 py-2.5 text-sm text-[#F0ECE1] focus:border-[#E65A5A] focus:outline-none"
           >
             <option value="">All Countries</option>
             {uniqueCountries.map((c) => (
@@ -364,7 +364,7 @@ export default function ShopPage() {
             id="filter-season"
             value={filters.season}
             onChange={(e) => setFilters((f) => ({ ...f, season: e.target.value }))}
-            className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#0E1014] px-3 py-2.5 text-sm text-[#F4F5F2] focus:border-[#C8FF00] focus:outline-none"
+            className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#0F1D31] px-3 py-2.5 text-sm text-[#F0ECE1] focus:border-[#E65A5A] focus:outline-none"
           >
             <option value="">All Seasons</option>
             {uniqueSeasons.map((s) => (
@@ -385,7 +385,7 @@ export default function ShopPage() {
           >
             Max Price
           </label>
-          <span className="font-mono text-xs font-semibold text-[#C8FF00]">
+          <span className="font-mono text-xs font-semibold text-[#E65A5A]">
             {formatZAR(filters.maxPrice)}
           </span>
         </div>
@@ -397,7 +397,7 @@ export default function ShopPage() {
           step={50}
           value={filters.maxPrice}
           onChange={(e) => setFilters((f) => ({ ...f, maxPrice: Number(e.target.value) }))}
-          className="mt-2.5 w-full accent-[#C8FF00]"
+          className="mt-2.5 w-full accent-[#E65A5A]"
         />
         <div className="mt-1 flex justify-between font-mono text-[10px] text-zinc-500">
           <span>R1 000</span>
@@ -409,7 +409,7 @@ export default function ShopPage() {
         <button
           type="button"
           onClick={clearAll}
-          className="w-full rounded-lg border border-white/15 py-2.5 font-mono text-xs uppercase tracking-wider text-zinc-300 transition-colors hover:border-[#C8FF00] hover:text-[#C8FF00]"
+          className="w-full rounded-lg border border-white/15 py-2.5 font-mono text-xs uppercase tracking-wider text-zinc-300 transition-colors hover:border-[#E65A5A] hover:text-[#E65A5A]"
         >
           Clear Filters
         </button>
@@ -418,19 +418,19 @@ export default function ShopPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#08090B] pt-24 pb-24">
+    <div className="min-h-screen bg-[#08111E] pt-24 pb-24">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         {/* Header */}
         <header className="border-b border-white/[0.08] pb-8">
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#C8FF00]">
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#E65A5A]">
             {filters.newOnly ? 'Season 2026/27 · New Drops' : 'Complete Kit Catalogue'}
           </p>
           <div className="mt-2 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <h1 className="font-display text-5xl font-black uppercase leading-none text-[#F4F5F2] sm:text-8xl">
+            <h1 className="font-display text-5xl font-black uppercase leading-none text-[#F0ECE1] sm:text-8xl">
               FIND YOUR COLOURS.
             </h1>
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-400">
-              Showing <strong className="text-[#F4F5F2]">{filteredProducts.length}</strong>{' '}
+              Showing <strong className="text-[#F0ECE1]">{filteredProducts.length}</strong>{' '}
               {filteredProducts.length === 1 ? 'jersey' : 'jerseys'}
             </p>
           </div>
@@ -442,9 +442,9 @@ export default function ShopPage() {
             <button
               type="button"
               onClick={() => setMobileFiltersOpen(true)}
-              className="inline-flex items-center gap-2 rounded-lg border border-white/12 bg-white/[0.04] px-4 py-2.5 font-mono text-xs uppercase tracking-wider text-[#F4F5F2] lg:hidden"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/12 bg-white/[0.04] px-4 py-2.5 font-mono text-xs uppercase tracking-wider text-[#F0ECE1] lg:hidden"
             >
-              <SlidersHorizontal className="h-4 w-4 text-[#C8FF00]" />
+              <SlidersHorizontal className="h-4 w-4 text-[#E65A5A]" />
               Filters {activeChips.length > 0 && `(${activeChips.length})`}
             </button>
 
@@ -457,7 +457,7 @@ export default function ShopPage() {
                 exit={{ opacity: 0, scale: 0.9 }}
                 type="button"
                 onClick={chip.clear}
-                className="inline-flex items-center gap-1.5 border border-[#C8FF00]/45 bg-[#C8FF00]/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#C8FF00]"
+                className="inline-flex items-center gap-1.5 border border-[#E65A5A]/45 bg-[#E65A5A]/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#E65A5A]"
               >
                 {chip.label}
                 <X className="h-3 w-3" />
@@ -486,7 +486,7 @@ export default function ShopPage() {
               id="shop-sort"
               value={sort}
               onChange={(e) => setSort(e.target.value as SortOption)}
-              className="rounded-lg border border-white/12 bg-[#0E1014] px-3.5 py-2 text-xs font-medium text-[#F4F5F2] focus:border-[#C8FF00] focus:outline-none"
+              className="rounded-lg border border-white/12 bg-[#0F1D31] px-3.5 py-2 text-xs font-medium text-[#F0ECE1] focus:border-[#E65A5A] focus:outline-none"
             >
               <option value="featured">Featured</option>
               <option value="newest">Newest</option>
@@ -500,7 +500,7 @@ export default function ShopPage() {
         {/* Main Grid + Desktop Filter Rail */}
         <div className="mt-8 grid gap-10 lg:grid-cols-12">
           <aside className="hidden lg:col-span-3 lg:block">
-            <div className="sticky top-24 rounded-2xl border border-white/[0.08] bg-[#0C0E13] p-5">
+            <div className="sticky top-24 rounded-2xl border border-white/[0.08] bg-[#0E1B2E] p-5">
               {renderFilterControls()}
             </div>
           </aside>
@@ -508,7 +508,7 @@ export default function ShopPage() {
           <div className="lg:col-span-9">
             {filteredProducts.length === 0 ? (
               <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-14 text-center">
-                <p className="font-display text-3xl font-bold uppercase text-[#F4F5F2]">
+                <p className="font-display text-3xl font-bold uppercase text-[#F0ECE1]">
                   No jerseys match those filters
                 </p>
                 <p className="mt-2 text-sm text-zinc-400">
@@ -517,7 +517,7 @@ export default function ShopPage() {
                 <button
                   type="button"
                   onClick={clearAll}
-                  className="mt-6 rounded-lg bg-[#C8FF00] px-6 py-3 font-display text-base font-extrabold uppercase tracking-wider text-[#08090B]"
+                  className="mt-6 rounded-lg bg-[#E65A5A] px-6 py-3 font-display text-base font-extrabold uppercase tracking-wider text-[#08111E]"
                 >
                   Clear Filters
                 </button>
@@ -553,10 +553,10 @@ export default function ShopPage() {
               exit={{ x: '-100%' }}
               transition={{ duration: 0.25 }}
               onClick={(e) => e.stopPropagation()}
-              className="flex h-full w-[88%] max-w-sm flex-col bg-[#0B0D12]"
+              className="flex h-full w-[88%] max-w-sm flex-col bg-[#0D192B]"
             >
               <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
-                <h2 className="font-display text-2xl font-black uppercase text-[#F4F5F2]">
+                <h2 className="font-display text-2xl font-black uppercase text-[#F0ECE1]">
                   Filters
                 </h2>
                 <button
@@ -573,7 +573,7 @@ export default function ShopPage() {
                 <button
                   type="button"
                   onClick={() => setMobileFiltersOpen(false)}
-                  className="w-full rounded-lg bg-[#C8FF00] py-3 font-display text-lg font-black uppercase tracking-wider text-[#08090B]"
+                  className="w-full rounded-lg bg-[#E65A5A] py-3 font-display text-lg font-black uppercase tracking-wider text-[#08111E]"
                 >
                   Show {filteredProducts.length} Jerseys
                 </button>

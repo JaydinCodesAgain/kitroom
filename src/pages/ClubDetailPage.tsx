@@ -21,12 +21,12 @@ export default function ClubDetailPage() {
   if (!club) {
     return (
       <div className="flex min-h-[70vh] flex-col items-center justify-center px-4 pt-24 text-center">
-        <h1 className="font-display text-5xl font-black uppercase text-[#F4F5F2]">
+        <h1 className="font-display text-5xl font-black uppercase text-[#F0ECE1]">
           Club Room Not Found
         </h1>
         <Link
           to="/clubs"
-          className="mt-6 rounded-lg bg-[#C8FF00] px-6 py-3 font-display text-lg font-extrabold uppercase text-[#08090B]"
+          className="mt-6 rounded-lg bg-[#E65A5A] px-6 py-3 font-display text-lg font-extrabold uppercase text-[#08111E]"
         >
           Back to Club Explorer
         </Link>
@@ -37,7 +37,7 @@ export default function ClubDetailPage() {
   const clubProducts = JERSEY_PRODUCTS.filter((p) => p.clubSlug === club.slug);
 
   return (
-    <div className="min-h-screen bg-[#08090B] pb-24">
+    <div className="min-h-screen bg-[#08111E] pb-24">
       {/* Club Atmospheric Header */}
       <section className="relative overflow-hidden border-b border-white/[0.08] pt-28 pb-16">
         <div
@@ -49,7 +49,7 @@ export default function ClubDetailPage() {
         <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <Link
             to="/clubs"
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-zinc-400 transition-colors hover:text-[#C8FF00]"
+            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-zinc-400 transition-colors hover:text-[#E65A5A]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             All Clubs
@@ -70,10 +70,10 @@ export default function ClubDetailPage() {
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-300">
                   {club.city}, {club.country} · {club.league}
                 </p>
-                <h1 className="mt-1 font-display text-6xl font-black uppercase leading-none text-[#F4F5F2] sm:text-8xl">
+                <h1 className="mt-1 font-display text-6xl font-black uppercase leading-none text-[#F0ECE1] sm:text-8xl">
                   {club.name}
                 </h1>
-                <p className="mt-2 font-editorial text-2xl italic text-[#C8FF00] sm:text-3xl">
+                <p className="mt-2 font-editorial text-2xl italic text-[#E65A5A] sm:text-3xl">
                   {club.nickname}
                 </p>
               </div>
@@ -97,7 +97,7 @@ export default function ClubDetailPage() {
             <section key={section.key}>
               <div className="flex flex-wrap items-end justify-between gap-2 border-b border-white/[0.07] pb-4">
                 <div>
-                  <h2 className="font-display text-4xl font-black uppercase tracking-wide text-[#F4F5F2]">
+                  <h2 className="font-display text-4xl font-black uppercase tracking-wide text-[#F0ECE1]">
                     {section.title}
                   </h2>
                   <p className="text-sm text-zinc-400">{section.subtitle}</p>
@@ -125,7 +125,7 @@ export default function ClubDetailPage() {
                   </p>
                   <Link
                     to="/shop"
-                    className="font-mono text-xs uppercase tracking-[0.16em] text-[#C8FF00] hover:underline"
+                    className="font-mono text-xs uppercase tracking-[0.16em] text-[#E65A5A] hover:underline"
                   >
                     Browse All Kits →
                   </Link>

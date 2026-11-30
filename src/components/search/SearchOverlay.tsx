@@ -76,7 +76,7 @@ export function SearchOverlay() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 overflow-y-auto bg-[#060709]/92 backdrop-blur-2xl"
+          className="fixed inset-0 z-50 overflow-y-auto bg-[#050C17]/92 backdrop-blur-2xl"
           role="dialog"
           aria-modal="true"
           aria-label="Search KIT LOCKER"
@@ -92,14 +92,14 @@ export function SearchOverlay() {
           >
             {/* Top Search Input */}
             <form onSubmit={handleSubmit} className="relative flex items-center gap-3 border-b border-white/15 pb-5">
-              <Search className="h-6 w-6 shrink-0 text-[#C8FF00]" />
+              <Search className="h-6 w-6 shrink-0 text-[#E65A5A]" />
               <input
                 ref={inputRef}
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search club, player, country or jersey..."
-                className="w-full bg-transparent font-display text-3xl font-bold uppercase tracking-wide text-[#F4F5F2] placeholder:text-zinc-600 focus:outline-none sm:text-5xl"
+                className="w-full bg-transparent font-display text-3xl font-bold uppercase tracking-wide text-[#F0ECE1] placeholder:text-zinc-600 focus:outline-none sm:text-5xl"
                 aria-label="Search club, player, country or jersey"
               />
               {query && (
@@ -149,7 +149,7 @@ export function SearchOverlay() {
                           key={term}
                           type="button"
                           onClick={() => setQuery(term)}
-                          className="border border-white/12 bg-white/[0.03] px-3.5 py-2 font-mono text-xs uppercase tracking-wider text-zinc-200 transition-colors hover:border-[#C8FF00] hover:text-[#C8FF00]"
+                          className="border border-white/12 bg-white/[0.03] px-3.5 py-2 font-mono text-xs uppercase tracking-wider text-zinc-200 transition-colors hover:border-[#E65A5A] hover:text-[#E65A5A]"
                         >
                           {term}
                         </button>
@@ -159,7 +159,7 @@ export function SearchOverlay() {
                 </div>
 
                 <div>
-                  <h3 className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#C8FF00]">
+                  <h3 className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#E65A5A]">
                     <TrendingUp className="h-3.5 w-3.5" />
                     Trending in the Tunnel
                   </h3>
@@ -169,7 +169,7 @@ export function SearchOverlay() {
                         key={term}
                         type="button"
                         onClick={() => setQuery(term)}
-                        className="border border-white/12 bg-white/[0.03] px-3.5 py-2 font-mono text-xs uppercase tracking-wider text-zinc-200 transition-colors hover:border-[#C8FF00] hover:text-[#C8FF00]"
+                        className="border border-white/12 bg-white/[0.03] px-3.5 py-2 font-mono text-xs uppercase tracking-wider text-zinc-200 transition-colors hover:border-[#E65A5A] hover:text-[#E65A5A]"
                       >
                         {term}
                       </button>
@@ -184,7 +184,7 @@ export function SearchOverlay() {
               <div className="mt-8 space-y-10">
                 {!hasResults ? (
                   <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-10 text-center">
-                    <p className="font-display text-3xl font-bold uppercase text-[#F4F5F2]">
+                    <p className="font-display text-3xl font-bold uppercase text-[#F0ECE1]">
                       No direct match for “{query}”
                     </p>
                     <p className="mt-2 text-sm text-zinc-400">
@@ -203,7 +203,7 @@ export function SearchOverlay() {
                         <button
                           type="button"
                           onClick={() => submitSearch(query)}
-                          className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-[#C8FF00] hover:underline"
+                          className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-[#E65A5A] hover:underline"
                         >
                           View all results <ArrowRight className="h-3.5 w-3.5" />
                         </button>
@@ -220,18 +220,18 @@ export function SearchOverlay() {
                             }}
                             className="group flex items-center gap-4 rounded-xl border border-white/[0.07] bg-white/[0.03] p-3 transition-colors hover:border-white/25 hover:bg-white/[0.06]"
                           >
-                            <div className="flex h-16 w-14 shrink-0 items-center justify-center rounded-lg bg-[#0B0D12] p-1.5">
+                            <div className="flex h-16 w-14 shrink-0 items-center justify-center rounded-lg bg-[#0D192B] p-1.5">
                               <JerseyArtwork design={p.design} imageUrl={p.imageUrl} className="h-full w-auto" />
                             </div>
                             <div className="min-w-0 flex-1">
                               <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">
                                 {p.club} · {p.season} · {p.kitType}
                               </p>
-                              <p className="truncate font-display text-xl font-bold uppercase tracking-wide text-[#F4F5F2] group-hover:text-[#C8FF00]">
+                              <p className="truncate font-display text-xl font-bold uppercase tracking-wide text-[#F0ECE1] group-hover:text-[#E65A5A]">
                                 {p.name}
                               </p>
                             </div>
-                            <span className="font-mono text-sm font-semibold text-[#F4F5F2]">
+                            <span className="font-mono text-sm font-semibold text-[#F0ECE1]">
                               {formatZAR(p.price)}
                             </span>
                           </Link>
@@ -268,7 +268,7 @@ export function SearchOverlay() {
                                   size={36}
                                 />
                                 <div>
-                                  <p className="font-display text-lg font-bold uppercase text-[#F4F5F2]">
+                                  <p className="font-display text-lg font-bold uppercase text-[#F0ECE1]">
                                     {c.name}
                                   </p>
                                   <p className="text-xs text-zinc-500">
@@ -296,7 +296,7 @@ export function SearchOverlay() {
                                   addRecentSearch(nt.name);
                                   setSearchOpen(false);
                                 }}
-                                className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2 text-sm text-[#F4F5F2] transition-colors hover:border-[#C8FF00]"
+                                className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2 text-sm text-[#F0ECE1] transition-colors hover:border-[#E65A5A]"
                               >
                                 <span
                                   className="h-2.5 w-2.5 rounded-full"
@@ -324,9 +324,9 @@ export function SearchOverlay() {
                                   addRecentSearch(pl.name);
                                   setSearchOpen(false);
                                 }}
-                                className="flex items-center justify-between rounded-lg border border-white/[0.06] bg-white/[0.02] px-3.5 py-2.5 text-sm transition-colors hover:border-[#C8FF00]/50"
+                                className="flex items-center justify-between rounded-lg border border-white/[0.06] bg-white/[0.02] px-3.5 py-2.5 text-sm transition-colors hover:border-[#E65A5A]/50"
                               >
-                                <span className="font-medium text-[#F4F5F2]">{pl.name}</span>
+                                <span className="font-medium text-[#F0ECE1]">{pl.name}</span>
                                 <span className="font-mono text-[11px] uppercase text-zinc-400">
                                   {pl.team}
                                 </span>
