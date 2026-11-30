@@ -39,6 +39,21 @@ body {
   background-color: #08090B;
   color: #F4F5F2;
   overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Prevent iOS Safari auto-zoom when focusing inputs on mobile */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
 
 /* Lightweight static vignette depth (zero SVG feTurbulence repaint cost!) */

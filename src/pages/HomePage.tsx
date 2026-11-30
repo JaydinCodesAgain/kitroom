@@ -5,7 +5,7 @@ import { ArrowRight, ArrowUpRight, Compass, Play, Sparkles } from 'lucide-react'
 import { FEATURED_DROPS, getProductById, JERSEY_PRODUCTS } from '../data/products';
 import { LEAGUES } from '../data/leagues';
 import { CLUBS } from '../data/clubs';
-import { Jersey3DViewer } from '../components/3d/Jersey3DViewer';
+import { HeroKitStage } from '../components/hero/HeroKitStage';
 import { ProductCard } from '../components/product/ProductCard';
 import { MagneticButton } from '../components/ui/MagneticButton';
 import { ClubCrest } from '../components/ui/ClubCrest';
@@ -71,7 +71,6 @@ export default function HomePage() {
         : introPhase === 'lock'
           ? 0.85
           : 1.05;
-  const revealScale = isRevealed ? 1 : 0.78;
 
   return (
     <div className="bg-[#08090B]">
@@ -88,7 +87,7 @@ export default function HomePage() {
       {/* ======================== 1. HERO SECTION ======================== */}
       <section
         ref={heroRef}
-        className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-20"
+        className="relative flex min-h-[92svh] flex-col justify-between overflow-hidden pt-16 sm:min-h-[100svh] sm:pt-20"
       >
         {/* Atmospheric Stadium Tunnel Backdrop + Live Floodlight Beams */}
         <motion.div
@@ -149,7 +148,7 @@ export default function HomePage() {
               initial={{ opacity: 0, y: 24 }}
               animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
               transition={{ duration: 0.48, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-5 font-display text-[4.5rem] font-black uppercase leading-[0.86] tracking-[-0.02em] text-[#F4F5F2] sm:text-[6.2rem] xl:text-[7.6rem]"
+              className="mt-4 font-display text-[3.6rem] font-black uppercase leading-[0.88] tracking-[-0.02em] text-[#F4F5F2] sm:mt-5 sm:text-[6.2rem] xl:text-[7.6rem]"
             >
               WEAR THE
               <span className="block text-[#C8FF00]">GAME.</span>
@@ -159,7 +158,7 @@ export default function HomePage() {
               initial={{ opacity: 0, y: 16 }}
               animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
               transition={{ duration: 0.5, delay: 0.16 }}
-              className="mt-5 max-w-md text-base leading-relaxed text-zinc-300 sm:text-lg"
+              className="mt-4 max-w-md text-sm leading-relaxed text-zinc-300 sm:mt-5 sm:text-lg"
             >
               The shirts. The colours. The moments you’ll never forget.
             </motion.p>
@@ -168,55 +167,42 @@ export default function HomePage() {
               initial={{ opacity: 0, y: 16 }}
               animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
               transition={{ duration: 0.5, delay: 0.24 }}
-              className="mt-8 flex flex-wrap items-center gap-3.5"
+              className="mt-6 grid w-full grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-3.5"
             >
               <MagneticButton
                 onClick={() => navigate('/shop?filter=new')}
-                className="inline-flex h-13 items-center gap-2.5 rounded-lg bg-[#C8FF00] px-7 font-display text-xl font-black uppercase tracking-[0.1em] text-[#08090B] shadow-[0_0_40px_rgba(200,255,0,0.22)] transition-colors hover:bg-[#d7ff47]"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#C8FF00] px-4 font-display text-lg font-black uppercase tracking-[0.08em] text-[#08090B] shadow-[0_0_40px_rgba(200,255,0,0.22)] transition-colors hover:bg-[#d7ff47] sm:h-13 sm:px-7 sm:text-xl sm:tracking-[0.1em]"
               >
-                SHOP NEW DROPS
-                <ArrowRight className="h-4 w-4" />
+                SHOP DROPS
+                <ArrowRight className="h-4 w-4 shrink-0" />
               </MagneticButton>
 
               <MagneticButton
                 onClick={() => navigate('/clubs')}
-                className="inline-flex h-13 items-center gap-2 rounded-lg border border-white/18 bg-white/[0.04] px-7 font-display text-xl font-bold uppercase tracking-[0.1em] text-[#F4F5F2] backdrop-blur-md transition-colors hover:border-white/45 hover:bg-white/[0.08]"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-white/18 bg-white/[0.04] px-4 font-display text-lg font-bold uppercase tracking-[0.08em] text-[#F4F5F2] backdrop-blur-md transition-colors hover:border-white/45 hover:bg-white/[0.08] sm:h-13 sm:px-7 sm:text-xl sm:tracking-[0.1em]"
               >
                 EXPLORE CLUBS
               </MagneticButton>
             </motion.div>
           </motion.div>
 
-          {/* Center-Right Floating Sculpted 3D Realistic Jersey */}
+          {/* Center-Right Clean Pressed Stadium Kit Stage */}
           <motion.div
             style={{ y: jerseyY, scale: jerseyScale }}
-            className="relative order-1 flex h-[400px] flex-col items-center justify-center sm:h-[500px] lg:order-2 lg:col-span-7 lg:h-[630px]"
+            className="relative order-1 flex h-[340px] flex-col items-center justify-center sm:h-[480px] lg:order-2 lg:col-span-7 lg:h-[600px]"
           >
-            {/* Stadium Spotlight Halo Behind Real 3D Kit */}
-            <motion.div
-              animate={{
-                opacity: isRevealed ? 1 : 0,
-                scale: isRevealed ? 1 : 0.65,
-              }}
-              transition={{ duration: 0.55 }}
-              className="pointer-events-none absolute h-80 w-80 rounded-full blur-[90px] transition-colors duration-700"
-              style={{ backgroundColor: `${heroProduct.clubColor}36` }}
-            />
-
-            <Jersey3DViewer
-              design={heroProduct.design}
+            <HeroKitStage
               imageUrl={heroProduct.imageUrl}
-              accentGlow={heroProduct.clubColor}
-              autoRotate={true}
-              showParticles={true}
+              design={heroProduct.design}
+              clubColor={heroProduct.clubColor}
+              secondaryColor={heroProduct.secondaryClubColor}
+              name={heroProduct.name}
+              isRevealed={isRevealed}
               floodlightPower={floodlightPower}
-              revealScale={revealScale}
-              className="h-full w-full"
-              alt={`${heroProduct.name} interactive 3D sculpted jersey`}
             />
 
-            {/* Video-Game-Menu Style Real Kit Switcher */}
-            <div className="relative z-20 -mt-3 flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-white/10 bg-[#0B0D12]/85 px-3 py-1.5 backdrop-blur-xl">
+            {/* Video-Game-Menu Style Real Kit Switcher (swipeable on mobile) */}
+            <div className="no-scrollbar relative z-20 -mt-1 flex max-w-full items-center gap-1.5 overflow-x-auto rounded-full border border-white/10 bg-[#0B0D12]/85 px-2.5 py-1.5 backdrop-blur-xl sm:-mt-2 sm:px-3">
               {HERO_SHOWCASE_IDS.map((id, idx) => {
                 const item = getProductById(id);
                 if (!item) return null;
@@ -226,7 +212,7 @@ export default function HomePage() {
                     key={id}
                     type="button"
                     onClick={() => setHeroIndex(idx)}
-                    className={`flex items-center gap-2 rounded-full px-3 py-1 font-mono text-[11px] uppercase tracking-wider transition-all ${
+                    className={`flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition-all sm:gap-2 sm:px-3 sm:text-[11px] ${
                       active
                         ? 'bg-[#C8FF00] font-semibold text-[#08090B]'
                         : 'text-zinc-400 hover:text-white'
@@ -243,7 +229,7 @@ export default function HomePage() {
               })}
               <Link
                 to={`/product/${heroProduct.id}`}
-                className="ml-1 inline-flex items-center gap-1 rounded-full border border-white/15 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-zinc-200 hover:border-[#C8FF00] hover:text-[#C8FF00]"
+                className="ml-0.5 inline-flex shrink-0 items-center gap-1 rounded-full border border-white/15 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-zinc-200 hover:border-[#C8FF00] hover:text-[#C8FF00] sm:ml-1 sm:px-3 sm:text-[11px]"
               >
                 Inspect <ArrowUpRight className="h-3 w-3" />
               </Link>
@@ -286,7 +272,7 @@ export default function HomePage() {
         </div>
 
         {/* Asymmetric Editorial Top Pair (Real Madrid & FC Barcelona) */}
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-6">
           {FEATURED_DROPS.slice(0, 2).map((product, idx) => (
             <motion.div
               key={product.id}
@@ -301,7 +287,7 @@ export default function HomePage() {
         </div>
 
         {/* Remaining 6 Flagship Drops */}
-        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-3 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-5 lg:grid-cols-3">
           {FEATURED_DROPS.slice(2, 8).map((product, idx) => (
             <motion.div
               key={product.id}
@@ -329,7 +315,11 @@ export default function HomePage() {
               </h2>
             </div>
 
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Football Leagues">
+            <div
+              className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap"
+              role="tablist"
+              aria-label="Football Leagues"
+            >
               {LEAGUES.map((league) => {
                 const active = league.slug === selectedLeague;
                 return (
@@ -339,7 +329,7 @@ export default function HomePage() {
                     aria-selected={active}
                     type="button"
                     onClick={() => setSelectedLeague(league.slug)}
-                    className={`rounded-full px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] transition-all ${
+                    className={`shrink-0 rounded-full px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] transition-all ${
                       active
                         ? 'bg-[#F4F5F2] font-semibold text-[#08090B]'
                         : 'border border-white/10 text-zinc-400 hover:border-white/25 hover:text-white'
@@ -483,7 +473,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-3">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 md:grid-cols-3">
             {saProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
@@ -546,7 +536,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-4">
             {vaultHighlights.map((product) => (
               <ProductCard key={product.id} product={product} variant="vault" />
             ))}

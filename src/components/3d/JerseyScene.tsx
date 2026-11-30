@@ -113,25 +113,25 @@ export default function JerseyScene({
         />
       </Environment>
 
-      {/* Stadium Floodlight Lighting (no expensive per-frame shadow-map pass) */}
-      <ambientLight intensity={0.44 * floodlightPower} color="#DCE6F5" />
+      {/* Stadium Floodlight Lighting tuned for dark obsidian integration */}
+      <ambientLight intensity={0.28 * floodlightPower} color="#C9D8F0" />
       <spotLight
-        position={[2.4, 5.2, 4.8]}
-        angle={0.5}
-        penumbra={0.9}
-        intensity={2.7 * floodlightPower}
-        color="#FFFFFF"
+        position={[2.2, 4.8, 4.4]}
+        angle={0.48}
+        penumbra={0.92}
+        intensity={2.15 * floodlightPower}
+        color="#F8FAFF"
       />
       <directionalLight
-        position={[-4.5, 2.2, -2.5]}
-        intensity={1.25 * floodlightPower}
-        color="#A6CCFF"
+        position={[-4.2, 2.0, -2.5]}
+        intensity={1.15 * floodlightPower}
+        color="#9CC4FF"
       />
       <pointLight
-        position={[3.0, -0.8, -2.5]}
-        intensity={1.9 * floodlightPower}
+        position={[3.0, -0.6, -2.5]}
+        intensity={1.65 * floodlightPower}
         color={accentGlow}
-        distance={10}
+        distance={9}
       />
 
       <JerseyMesh

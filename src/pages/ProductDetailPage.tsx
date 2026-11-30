@@ -40,7 +40,7 @@ export default function ProductDetailPage() {
   const [customEnabled, setCustomEnabled] = useState(false);
   const [playerName, setPlayerName] = useState('');
   const [playerNumber, setPlayerNumber] = useState('');
-  const [displayMode, setDisplayMode] = useState<'3d' | '2d'>('3d');
+  const [displayMode, setDisplayMode] = useState<'3d' | '2d'>('2d');
   const [cameraPreset, setCameraPreset] = useState<CameraPreset>('hero');
   const [studio2DView, setStudio2DView] = useState<'front' | 'back'>('front');
   const [zoom, setZoom] = useState(1);
@@ -257,7 +257,7 @@ export default function ProductDetailPage() {
               <motion.div
                 animate={{ scale: addPulse ? 0.96 : 1 }}
                 transition={{ duration: 0.25 }}
-                className="relative z-10 flex h-[430px] items-center justify-center sm:h-[540px]"
+                className="relative z-10 flex h-[340px] items-center justify-center sm:h-[520px]"
               >
                 {displayMode === '3d' ? (
                   <Jersey3DViewer
@@ -706,7 +706,7 @@ export default function ProductDetailPage() {
           <h2 className="mt-2 font-display text-5xl font-black uppercase text-[#F4F5F2]">
             YOU MAY ALSO LIKE
           </h2>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-5 lg:grid-cols-4">
             {related.map((item) => (
               <ProductCard key={item.id} product={item} variant={item.isRetro ? 'vault' : 'standard'} />
             ))}
@@ -715,7 +715,7 @@ export default function ProductDetailPage() {
       </div>
 
       {/* Mobile Sticky Add to Bag Bar */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/12 bg-[#08090B]/95 px-4 py-3 backdrop-blur-xl lg:hidden">
+      <div className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-white/12 bg-[#08090B]/95 px-4 pt-3 backdrop-blur-xl lg:hidden">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="truncate font-display text-lg font-bold uppercase text-white">

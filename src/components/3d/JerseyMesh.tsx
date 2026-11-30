@@ -112,9 +112,10 @@ function buildSmoothDualUVGeometry(source: THREE.BufferGeometry): THREE.BufferGe
 
     const curr = new Float32Array(posAttr.array as Float32Array);
     const next = new Float32Array(curr.length);
-    const lambda = 0.45;
+    const lambda = 0.48;
 
-    for (let pass = 0; pass < 4; pass++) {
+    // 10 seam-preserving smoothing passes to iron out crumpled creases into clean pressed jersey cloth
+    for (let pass = 0; pass < 10; pass++) {
       for (let i = 0; i < vCount; i++) {
         const nSet = neighbors[i];
         if (nSet.size < 3) {
@@ -419,11 +420,11 @@ export function JerseyMesh({
     const t = state.clock.getElapsedTime();
     const dt = Math.min(delta, 0.05);
 
-    const targetS = 4.25 * revealScale;
+    const targetS = 3.05 * revealScale;
     g.scale.setScalar(THREE.MathUtils.lerp(g.scale.x, targetS, Math.min(1, dt * 7)));
 
     if (!reducedMotion) {
-      g.position.y = 0.14 + Math.sin(t * 1.1) * 0.04;
+      g.position.y = 0.04 + Math.sin(t * 1.1) * 0.035;
     }
 
     if (targetYaw !== null) {
@@ -445,14 +446,14 @@ export function JerseyMesh({
   const activeMap = compositeMap ?? fallbackTextures?.map ?? null;
 
   return (
-    <group ref={groupRef} scale={4.25 * revealScale} position={[0, 0.14, 0]}>
+    <group ref={groupRef} scale={3.05 * revealScale} position={[0, 0.04, 0]}>
       <mesh geometry={smoothGeometry}>
         <meshStandardMaterial
           map={activeMap}
           bumpMap={smoothBump}
-          bumpScale={0.0035}
-          roughness={design.fabricFinish === 'vintage-cotton' ? 0.82 : 0.66}
-          metalness={0.03}
+          bumpScale={0.0012}
+          roughness={design.fabricFinish === 'vintage-cotton' ? 0.85 : 0.72}
+          metalness={0.02}
           side={THREE.DoubleSide}
         />
       </mesh>

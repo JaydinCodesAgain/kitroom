@@ -29,6 +29,7 @@ export function ProductCard({ product, variant = 'standard' }: ProductCardProps)
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
     if (!cardRef.current) return;
+    if (window.matchMedia('(pointer: coarse)').matches) return;
     const rect = cardRef.current.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
@@ -77,20 +78,20 @@ export function ProductCard({ product, variant = 'standard' }: ProductCardProps)
       />
 
       {/* Top Overlay Badges + Wishlist Heart */}
-      <div className="relative z-10 flex items-center justify-between px-4 pt-4">
-        <div className="flex items-center gap-2">
+      <div className="relative z-10 flex items-center justify-between px-2.5 pt-2.5 sm:px-4 sm:pt-4">
+        <div className="flex items-center gap-1.5">
           {product.isNewDrop && !product.isRetro && (
-            <span className="bg-[#C8FF00] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#08090B]">
+            <span className="bg-[#C8FF00] px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-[#08090B] sm:px-2 sm:text-[10px]">
               NEW
             </span>
           )}
           {product.isRetro && (
-            <span className="border border-[#D6A566]/40 bg-[#D6A566]/10 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-[#E6C08A]">
-              VAULT · {product.season}
+            <span className="border border-[#D6A566]/40 bg-[#D6A566]/10 px-1.5 py-0.5 font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-[#E6C08A] sm:px-2 sm:text-[10px]">
+              {product.season}
             </span>
           )}
           {!product.isNewDrop && !product.isRetro && (
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+            <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-zinc-500 sm:text-[10px]">
               {product.kitType}
             </span>
           )}
@@ -105,10 +106,10 @@ export function ProductCard({ product, variant = 'standard' }: ProductCardProps)
             e.stopPropagation();
             toggleWishlist(product.id);
           }}
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#08090B]/70 text-zinc-300 transition-colors hover:border-white/30 hover:text-white"
+          className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-[#08090B]/70 text-zinc-300 transition-colors hover:border-white/30 hover:text-white sm:h-9 sm:w-9"
         >
           <Heart
-            className={`h-4 w-4 transition-all duration-200 ${
+            className={`h-3.5 w-3.5 transition-all duration-200 sm:h-4 sm:w-4 ${
               wishlisted ? 'scale-110 fill-[#C8FF00] text-[#C8FF00]' : ''
             }`}
           />
@@ -118,26 +119,26 @@ export function ProductCard({ product, variant = 'standard' }: ProductCardProps)
       {/* Jersey Visual Stage */}
       <Link
         to={`/product/${product.id}`}
-        className={`relative z-10 flex flex-1 items-center justify-center px-6 ${
-          isEditorial ? 'py-8 sm:py-10' : 'py-5'
+        className={`relative z-10 flex flex-1 items-center justify-center px-3 sm:px-6 ${
+          isEditorial ? 'py-5 sm:py-10' : 'py-3.5 sm:py-5'
         }`}
       >
         <div
           className={`w-full transition-transform duration-300 ease-out will-change-transform ${
-            isEditorial ? 'max-w-[270px]' : 'max-w-[215px]'
+            isEditorial ? 'max-w-[190px] sm:max-w-[270px]' : 'max-w-[145px] sm:max-w-[215px]'
           } ${justAdded ? 'scale-95' : hovered ? '-translate-y-2 scale-[1.05] -rotate-1' : ''}`}
         >
           <JerseyArtwork
             design={product.design}
             imageUrl={product.imageUrl}
             alt={`${product.name} (${product.season})`}
-            className="h-auto max-h-[255px] w-full"
+            className="h-auto max-h-[175px] w-full sm:max-h-[255px]"
           />
         </div>
 
-        {/* Quick-Add Drawer Reveal on Hover */}
+        {/* Desktop Quick-Add Drawer Reveal on Hover */}
         <div
-          className={`absolute inset-x-3 bottom-3 z-20 transition-all duration-200 ${
+          className={`absolute inset-x-3 bottom-3 z-20 hidden transition-all duration-200 lg:block ${
             hovered || showSizes
               ? 'translate-y-0 opacity-100'
               : 'pointer-events-none translate-y-2 opacity-0'
@@ -192,31 +193,31 @@ export function ProductCard({ product, variant = 'standard' }: ProductCardProps)
       </Link>
 
       {/* Product Info Footer */}
-      <div className="relative z-10 border-t border-white/[0.06] bg-[#0B0D11]/90 px-4 py-4">
-        <div className="flex items-start justify-between gap-3">
+      <div className="relative z-10 border-t border-white/[0.06] bg-[#0B0D11]/90 px-3 py-3 sm:px-4 sm:py-4">
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
           <div className="min-w-0">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-400">
-              {product.club} · {product.season}
+            <p className="truncate font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400 sm:text-[11px]">
+              {product.club}
             </p>
             <Link
               to={`/product/${product.id}`}
-              className="mt-1 block truncate font-display text-xl font-bold uppercase tracking-wide text-[#F4F5F2] transition-colors group-hover:text-[#C8FF00]"
+              className="mt-0.5 block truncate font-display text-base font-bold uppercase tracking-wide text-[#F4F5F2] transition-colors group-hover:text-[#C8FF00] sm:text-xl"
             >
               {product.name}
             </Link>
           </div>
-          <span className="shrink-0 font-mono text-sm font-semibold text-[#F4F5F2]">
+          <span className="shrink-0 font-mono text-xs font-semibold text-[#F4F5F2] sm:text-sm">
             {formatZAR(product.price)}
           </span>
         </div>
 
-        <div className="mt-3 flex items-center justify-between">
+        <div className="mt-2.5 flex items-center justify-between gap-2 sm:mt-3">
           <div className="flex items-center gap-1.5" aria-label="Available colours">
-            {product.availableColors.map((c) => (
+            {product.availableColors.slice(0, 3).map((c) => (
               <span
                 key={c.name}
                 title={c.name}
-                className="h-3 w-3 rounded-full border border-white/25"
+                className="h-2.5 w-2.5 rounded-full border border-white/25 sm:h-3 sm:w-3"
                 style={{ backgroundColor: c.hex }}
               />
             ))}
@@ -226,9 +227,9 @@ export function ProductCard({ product, variant = 'standard' }: ProductCardProps)
             type="button"
             onClick={(e) => handleQuickAdd('L', e)}
             aria-label={`Quick add ${product.name} size L to bag`}
-            className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-zinc-400 transition-colors hover:text-[#C8FF00] lg:hidden"
+            className="inline-flex items-center gap-1 rounded-md border border-white/12 bg-white/[0.05] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-zinc-200 transition-colors active:bg-[#C8FF00] active:text-[#08090B] lg:hidden"
           >
-            <ShoppingBag className="h-3.5 w-3.5" />
+            <ShoppingBag className="h-3 w-3" />
             Add
           </button>
         </div>

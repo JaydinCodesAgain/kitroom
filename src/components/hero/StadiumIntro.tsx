@@ -250,10 +250,10 @@ export function StadiumIntro({
                 </span>
               </div>
 
-              <h1 className="mt-6 font-display text-7xl font-black uppercase leading-[0.86] tracking-[0.06em] text-[#F4F5F2] sm:text-9xl">
+              <h1 className="mt-5 font-display text-6xl font-black uppercase leading-[0.86] tracking-[0.06em] text-[#F4F5F2] sm:mt-6 sm:text-9xl">
                 KITROOM
               </h1>
-              <p className="mt-3 font-editorial text-2xl italic text-zinc-300 sm:text-3xl">
+              <p className="mt-3 font-editorial text-xl italic text-zinc-300 sm:text-3xl">
                 Walk the tunnel. Step under the lights.
               </p>
 
@@ -262,7 +262,7 @@ export function StadiumIntro({
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
                 onClick={handleEnterWithSound}
-                className="mt-9 inline-flex h-15 items-center gap-3 rounded-full bg-[#C8FF00] px-9 font-display text-2xl font-black uppercase tracking-[0.14em] text-[#08090B] shadow-[0_0_55px_rgba(200,255,0,0.38)] transition-colors hover:bg-[#d8ff4a]"
+                className="mt-8 inline-flex h-14 items-center gap-3 rounded-full bg-[#C8FF00] px-8 font-display text-xl font-black uppercase tracking-[0.12em] text-[#08090B] shadow-[0_0_55px_rgba(200,255,0,0.38)] transition-colors hover:bg-[#d8ff4a] sm:mt-9 sm:h-15 sm:px-9 sm:text-2xl sm:tracking-[0.14em]"
               >
                 <Play className="h-5 w-5 fill-current" />
                 ENTER THE PITCH
@@ -421,7 +421,7 @@ export function StadiumIntro({
                       <img
                         src={kitImageUrl}
                         alt={kitName || 'Official Matchday Kit'}
-                        className="h-[310px] w-auto object-contain drop-shadow-[0_32px_64px_rgba(0,0,0,0.95)] sm:h-[400px]"
+                        className="h-[235px] w-auto object-contain drop-shadow-[0_32px_64px_rgba(0,0,0,0.95)] sm:h-[390px]"
                       />
                     )}
                     <motion.p
@@ -445,7 +445,7 @@ export function StadiumIntro({
               </div>
 
               {/* Bottom Cinema Timeline + Mute Toggle + Skip */}
-              <div className="absolute inset-x-0 bottom-0 z-30 px-5 pb-5 sm:px-10">
+              <div className="pb-safe absolute inset-x-0 bottom-0 z-30 px-4 pt-3 sm:px-10 sm:pb-5">
                 <div className="mx-auto max-w-5xl">
                   <div className="mb-2.5 flex items-center justify-between gap-3">
                     <div className="hidden items-center gap-4 md:flex">

@@ -426,7 +426,7 @@ export default function ShopPage() {
             {filters.newOnly ? 'Season 2026/27 · New Drops' : 'Complete Kit Catalogue'}
           </p>
           <div className="mt-2 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <h1 className="font-display text-6xl font-black uppercase leading-none text-[#F4F5F2] sm:text-8xl">
+            <h1 className="font-display text-5xl font-black uppercase leading-none text-[#F4F5F2] sm:text-8xl">
               FIND YOUR COLOURS.
             </h1>
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-400">
@@ -523,7 +523,7 @@ export default function ShopPage() {
                 </button>
               </div>
             ) : (
-              <motion.div layout className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              <motion.div layout className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
                 {filteredProducts.map((product) => (
                   <ProductCard
                     key={product.id}

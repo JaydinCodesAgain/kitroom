@@ -106,7 +106,7 @@ export default function NationalTeamsPage() {
             </div>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-3">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 md:grid-cols-3">
             {saProducts.map((p) => (
               <ProductCard key={p.id} product={p} variant={p.isRetro ? 'vault' : 'standard'} />
             ))}
@@ -188,7 +188,7 @@ export default function NationalTeamsPage() {
         </div>
 
         {/* Filtered National Team Kits */}
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
           {visibleProducts.map((product) => (
             <ProductCard
               key={product.id}

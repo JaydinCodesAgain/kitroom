@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { StoreProvider, useStore } from './context/StoreContext';
 import { Navbar } from './components/navigation/Navbar';
+import { MobileBottomNav } from './components/navigation/MobileBottomNav';
 import { Footer } from './components/navigation/Footer';
 import { MiniCartDrawer } from './components/cart/MiniCartDrawer';
 import { SearchOverlay } from './components/search/SearchOverlay';
@@ -77,7 +78,7 @@ export default function App() {
       <StoreProvider>
         <BrowserRouter>
           <ScrollToTop />
-          <div className="kitroom-grain flex min-h-screen flex-col bg-[#08090B] text-[#F4F5F2]">
+          <div className="kitroom-grain flex min-h-screen flex-col bg-[#08090B] pb-16 text-[#F4F5F2] lg:pb-0">
             <Navbar />
             <main className="flex-1">
               <Suspense fallback={<RouteFallback />}>
@@ -99,6 +100,7 @@ export default function App() {
               </Suspense>
             </main>
             <Footer />
+            <MobileBottomNav />
             <MiniCartDrawer />
             <SearchOverlay />
             <SizeGuideModal />

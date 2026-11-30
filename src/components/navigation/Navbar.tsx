@@ -59,7 +59,7 @@ export function Navbar() {
       >
         <nav
           aria-label="Primary Navigation"
-          className="mx-auto flex h-18 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10"
+          className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-3.5 sm:px-6 lg:h-18 lg:px-10"
         >
           {/* Left: Brand Wordmark */}
           <div className="flex items-center gap-3">
