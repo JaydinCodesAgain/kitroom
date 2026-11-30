@@ -11,20 +11,11 @@ interface StadiumIntroProps {
 }
 
 const VIDEO_CUT_TO_TAGLINE_SEC = 27.6;
-const TOTAL_VIDEO_SEC = 27.6;
-
-const CHAPTERS = [
-  { id: 'locker', label: '01 LOCKER ROOM', start: 0 },
-  { id: 'tunnel', label: '02 THE TUNNEL', start: 14.2 },
-  { id: 'pitch', label: '03 THE PITCH', start: 19.5 },
-  { id: 'tagline', label: '04 WEAR THE GAME', start: 27.6 },
-];
 
 /**
  * The Kit Locker Hero Launch Film.
- * Plays the full Gemini matchday walkout film immediately on load,
- * then slams into "WEAR. THE. GAME." word-by-word with synchronized sound hits
- * right on the final pitch blackout before revealing the storefront.
+ * Zero timeline clutter — pure full-bleed cinema playback that cuts right at the
+ * final blackout into a spacious, loud EA-Sports-style "WEAR. THE. GAME." finale.
  */
 export function StadiumIntro({ phase, onPhaseChange }: StadiumIntroProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -34,7 +25,6 @@ export function StadiumIntro({ phase, onPhaseChange }: StadiumIntroProps) {
 
   const [muted, setMuted] = useState(false);
   const [needsSoundUnlock, setNeedsSoundUnlock] = useState(false);
-  const [currentTime, setCurrentTime] = useState(0);
   const [wordStep, setWordStep] = useState<0 | 1 | 2 | 3>(0);
   const [flashKey, setFlashKey] = useState(0);
 
@@ -59,8 +49,6 @@ export function StadiumIntro({ phase, onPhaseChange }: StadiumIntroProps) {
     }
 
     taglineTriggeredRef.current = false;
-    setWordStep(0);
-    setCurrentTime(0);
 
     const vid = videoRef.current;
     if (!vid) return;
@@ -88,7 +76,7 @@ export function StadiumIntro({ phase, onPhaseChange }: StadiumIntroProps) {
     void startPlayback();
   }, [phase]);
 
-  // Run the synchronized "WEAR." -> "THE." -> "GAME." finale with sound effects
+  // Spacious, loud "WEAR." -> "THE." -> "GAME." finale with generous breathing room
   useEffect(() => {
     if (phase !== 'tagline') return;
 
@@ -97,37 +85,42 @@ export function StadiumIntro({ phase, onPhaseChange }: StadiumIntroProps) {
       vid.pause();
     }
 
-    setWordStep(0);
     const timers: number[] = [];
 
+    timers.push(window.setTimeout(() => setWordStep(0), 0));
+
+    // Beat 1: "WEAR." after a clean 450ms beat of darkness
     timers.push(
       window.setTimeout(() => {
         setWordStep(1);
         setFlashKey((k) => k + 1);
         void stadiumAudio.playWordHit(1, mutedRef.current);
-      }, 160)
+      }, 450)
     );
 
+    // Beat 2: "THE." after 1.10s of deliberate breathing room
     timers.push(
       window.setTimeout(() => {
         setWordStep(2);
         setFlashKey((k) => k + 1);
         void stadiumAudio.playWordHit(2, mutedRef.current);
-      }, 980)
+      }, 1550)
     );
 
+    // Beat 3: "GAME." after 1.15s — full EA-Sports-style arena brass boom stinger
     timers.push(
       window.setTimeout(() => {
         setWordStep(3);
         setFlashKey((k) => k + 1);
         void stadiumAudio.playWordHit(3, mutedRef.current);
-      }, 1820)
+      }, 2700)
     );
 
+    // Hold on the completed lockup + crest for 2.75s before dissolving into the store
     timers.push(
       window.setTimeout(() => {
         onPhaseChangeRef.current('complete');
-      }, 3750)
+      }, 5450)
     );
 
     return () => {
@@ -146,7 +139,6 @@ export function StadiumIntro({ phase, onPhaseChange }: StadiumIntroProps) {
   const handleTimeUpdate = () => {
     const vid = videoRef.current;
     if (!vid || phase !== 'playing') return;
-    setCurrentTime(vid.currentTime);
 
     if (vid.currentTime >= VIDEO_CUT_TO_TAGLINE_SEC && !taglineTriggeredRef.current) {
       taglineTriggeredRef.current = true;
@@ -194,31 +186,17 @@ export function StadiumIntro({ phase, onPhaseChange }: StadiumIntroProps) {
     onPhaseChange('complete');
   };
 
-  const activeChapterIdx =
-    phase === 'tagline'
-      ? 3
-      : currentTime >= 19.5
-        ? 2
-        : currentTime >= 14.2
-          ? 1
-          : 0;
-
-  const progressRatio =
-    phase === 'tagline'
-      ? 1
-      : Math.min(1, Math.max(0, currentTime / TOTAL_VIDEO_SEC));
-
   return (
     <AnimatePresence>
       {isOverlayOpen && (
         <motion.div
           key="kitlocker-hero-film"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } }}
+          exit={{ opacity: 0, transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] } }}
           className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#050B14]"
           aria-label="The Kit Locker matchday launch film"
         >
-          {/* Full-Bleed Gemini Hero Video */}
+          {/* Pure Full-Bleed Gemini Hero Video — zero timeline, zero clutter */}
           <video
             ref={videoRef}
             src="/videos/hero-walkout.mp4"
@@ -233,63 +211,46 @@ export function StadiumIntro({ phase, onPhaseChange }: StadiumIntroProps) {
             } ${needsSoundUnlock ? 'cursor-pointer' : ''}`}
           />
 
-          {/* Subtle Cinema Letterbox Framing */}
-          <div className="pointer-events-none fixed inset-x-0 top-0 z-20 h-14 bg-gradient-to-b from-black/80 to-transparent" />
-          <div className="pointer-events-none fixed inset-x-0 bottom-0 z-20 h-24 bg-gradient-to-t from-black/90 via-black/55 to-transparent" />
+          {/* Only shown if browser auto-muted on cold load */}
+          {needsSoundUnlock && phase === 'playing' && (
+            <motion.button
+              type="button"
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              onClick={handleEnableSound}
+              className="fixed right-5 top-5 z-30 inline-flex items-center gap-2 bg-[#E65A5A] px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#08111E] transition-colors hover:bg-[#F06E6E] sm:right-8 sm:top-7"
+            >
+              <Volume2 className="h-3.5 w-3.5" />
+              Tap for Sound
+            </motion.button>
+          )}
 
-          {/* Top Bar: Minimal Crest + Sound Prompt if browser auto-muted */}
-          <div className="fixed inset-x-0 top-0 z-30 flex items-center justify-between px-4 py-3.5 sm:px-8 sm:py-5">
-            <div className="flex items-center gap-2.5">
-              <img
-                src="/images/logo.webp"
-                alt="The Kit Locker"
-                className="h-8 w-8 object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)] sm:h-9 sm:w-9"
-              />
-              <span className="font-display text-sm font-black uppercase tracking-[0.18em] text-[#F0ECE1]/90 sm:text-base">
-                The Kit Locker
-              </span>
-            </div>
-
-            {needsSoundUnlock && phase === 'playing' && (
-              <motion.button
-                type="button"
-                initial={{ opacity: 0, y: -6 }}
-                animate={{ opacity: 1, y: 0 }}
-                onClick={handleEnableSound}
-                className="inline-flex items-center gap-2 bg-[#E65A5A] px-3.5 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#08111E] transition-colors hover:bg-[#F06E6E]"
-              >
-                <Volume2 className="h-3.5 w-3.5" />
-                Tap for Sound
-              </motion.button>
-            )}
-          </div>
-
-          {/* FINALE OVERLAY: "WEAR." -> "THE." -> "GAME." ONE BY ONE WITH SFX */}
+          {/* FINALE: SPACIOUS "WEAR." -> "THE." -> "GAME." WITH BREATHING ROOM + LOUD STINGER */}
           {phase === 'tagline' && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.25 }}
-              className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#08111E] px-6 text-center"
+              transition={{ duration: 0.3 }}
+              className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#08111E] px-8 py-16 text-center sm:px-16"
             >
-              {/* Faint Stadium Floodlight Haze behind typography */}
+              {/* Atmospheric Stadium Glow */}
               <div
-                className="pointer-events-none absolute inset-0"
+                className="pointer-events-none absolute inset-0 transition-all duration-500"
                 style={{
                   background:
                     wordStep === 3
-                      ? 'radial-gradient(ellipse 65% 45% at 50% 45%, rgba(230,90,90,0.18) 0%, rgba(14,27,46,0.4) 48%, transparent 75%)'
-                      : 'radial-gradient(ellipse 55% 40% at 50% 45%, rgba(240,236,225,0.08) 0%, transparent 70%)',
+                      ? 'radial-gradient(ellipse 68% 48% at 50% 46%, rgba(230,90,90,0.22) 0%, rgba(14,27,46,0.45) 48%, transparent 78%)'
+                      : 'radial-gradient(ellipse 52% 38% at 50% 46%, rgba(240,236,225,0.07) 0%, transparent 72%)',
                 }}
               />
 
-              {/* Subtle Impact Light Flash on each word hit */}
+              {/* Crisp Impact Flash on Each Word Hit */}
               {wordStep > 0 && (
                 <motion.div
                   key={`flash-${flashKey}`}
-                  initial={{ opacity: wordStep === 3 ? 0.32 : 0.14 }}
+                  initial={{ opacity: wordStep === 3 ? 0.4 : 0.16 }}
                   animate={{ opacity: 0 }}
-                  transition={{ duration: wordStep === 3 ? 0.65 : 0.32, ease: 'easeOut' }}
+                  transition={{ duration: wordStep === 3 ? 0.8 : 0.4, ease: 'easeOut' }}
                   className="pointer-events-none absolute inset-0"
                   style={{
                     backgroundColor: wordStep === 3 ? '#E65A5A' : '#F0ECE1',
@@ -297,20 +258,20 @@ export function StadiumIntro({ phase, onPhaseChange }: StadiumIntroProps) {
                 />
               )}
 
-              {/* One-by-one Impact Tagline */}
+              {/* Generously Spaced Typography Stage */}
               <motion.div
-                key={`shake-${wordStep}`}
-                initial={wordStep > 0 ? { scale: 1.03 } : false}
+                key={`impact-${wordStep}`}
+                initial={wordStep > 0 ? { scale: 1.035 } : false}
                 animate={{ scale: 1 }}
-                transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                className="relative z-10 flex flex-col items-center justify-center sm:flex-row sm:items-baseline sm:gap-6"
+                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                className="relative z-10 flex min-h-[240px] flex-col items-center justify-center gap-6 sm:min-h-[160px] sm:flex-row sm:items-baseline sm:gap-12 lg:gap-16"
               >
                 {wordStep >= 1 && (
                   <motion.span
-                    initial={{ opacity: 0, scale: 1.24, y: 12 }}
+                    initial={{ opacity: 0, scale: 1.28, y: 14 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
-                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                    className="font-display text-[4.5rem] font-black uppercase leading-[0.86] tracking-[0.04em] text-[#F0ECE1] sm:text-[7rem] lg:text-[9.5rem]"
+                    transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                    className="font-display text-[4.75rem] font-black uppercase leading-[0.88] tracking-[0.1em] text-[#F0ECE1] sm:text-[6.75rem] lg:text-[9.25rem]"
                   >
                     WEAR.
                   </motion.span>
@@ -318,10 +279,10 @@ export function StadiumIntro({ phase, onPhaseChange }: StadiumIntroProps) {
 
                 {wordStep >= 2 && (
                   <motion.span
-                    initial={{ opacity: 0, scale: 1.24, y: 12 }}
+                    initial={{ opacity: 0, scale: 1.28, y: 14 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
-                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                    className="font-display text-[4.5rem] font-black uppercase leading-[0.86] tracking-[0.04em] text-[#F0ECE1] sm:text-[7rem] lg:text-[9.5rem]"
+                    transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                    className="font-display text-[4.75rem] font-black uppercase leading-[0.88] tracking-[0.1em] text-[#F0ECE1] sm:text-[6.75rem] lg:text-[9.25rem]"
                   >
                     THE.
                   </motion.span>
@@ -329,100 +290,65 @@ export function StadiumIntro({ phase, onPhaseChange }: StadiumIntroProps) {
 
                 {wordStep >= 3 && (
                   <motion.span
-                    initial={{ opacity: 0, scale: 1.32, y: 14 }}
+                    initial={{ opacity: 0, scale: 1.38, y: 16 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
-                    transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
-                    className="font-display text-[4.5rem] font-black uppercase leading-[0.86] tracking-[0.04em] text-[#E65A5A] drop-shadow-[0_0_40px_rgba(230,90,90,0.45)] sm:text-[7rem] lg:text-[9.5rem]"
+                    transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                    className="font-display text-[4.75rem] font-black uppercase leading-[0.88] tracking-[0.1em] text-[#E65A5A] drop-shadow-[0_0_48px_rgba(230,90,90,0.5)] sm:text-[6.75rem] lg:text-[9.25rem]"
                   >
                     GAME.
                   </motion.span>
                 )}
               </motion.div>
 
-              {/* Official Crest Stamp on Final Beat */}
-              {wordStep >= 3 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.28, duration: 0.45 }}
-                  className="relative z-10 mt-8 flex items-center gap-3"
-                >
-                  <img
-                    src="/images/logo.webp"
-                    alt="The Kit Locker Est. 2023"
-                    className="h-11 w-11 object-contain sm:h-12 sm:w-12"
-                  />
-                  <div className="text-left">
-                    <p className="font-display text-lg font-black uppercase tracking-[0.16em] text-[#F0ECE1]">
-                      THE KIT LOCKER
-                    </p>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-zinc-400">
-                      Est. 2023 · Authentic Football Shirts
-                    </p>
-                  </div>
-                </motion.div>
-              )}
+              {/* Official Crest Stamp with Generous Breathing Room Below */}
+              <div className="relative z-10 mt-14 flex min-h-[72px] flex-col items-center sm:mt-16">
+                {wordStep >= 3 && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.45, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                    className="flex flex-col items-center gap-4"
+                  >
+                    <div className="h-[1px] w-16 bg-white/15" />
+                    <div className="flex items-center gap-3.5">
+                      <img
+                        src="/images/logo.webp"
+                        alt="The Kit Locker Est. 2023"
+                        className="h-12 w-12 object-contain sm:h-14 sm:w-14"
+                      />
+                      <div className="text-left">
+                        <p className="font-display text-xl font-black uppercase tracking-[0.2em] text-[#F0ECE1]">
+                          THE KIT LOCKER
+                        </p>
+                        <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.28em] text-zinc-400">
+                          Est. 2023
+                        </p>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </div>
             </motion.div>
           )}
 
-          {/* Bottom Cinema Controls */}
-          <div className="pb-safe fixed inset-x-0 bottom-0 z-30 px-4 pt-3 sm:px-8 sm:pb-5">
-            <div className="mx-auto max-w-6xl">
-              <div className="mb-2.5 flex items-center justify-between gap-3">
-                <div className="hidden items-center gap-5 md:flex">
-                  {CHAPTERS.map((ch, idx) => (
-                    <span
-                      key={ch.id}
-                      className={`font-mono text-[10px] tracking-[0.18em] transition-colors ${
-                        idx <= activeChapterIdx ? 'text-[#E65A5A]' : 'text-zinc-500'
-                      }`}
-                    >
-                      {ch.label}
-                    </span>
-                  ))}
-                </div>
+          {/* Minimal Floating Corner Controls Only — Zero Timeline */}
+          <div className="pb-safe fixed bottom-5 right-5 z-30 flex items-center gap-5 sm:bottom-7 sm:right-8">
+            <button
+              type="button"
+              onClick={handleToggleMute}
+              aria-label={muted ? 'Unmute audio' : 'Mute audio'}
+              className="inline-flex h-9 w-9 items-center justify-center text-[#F0ECE1]/70 transition-colors hover:text-[#E65A5A]"
+            >
+              {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+            </button>
 
-                <div className="flex w-full items-center justify-between gap-4 md:w-auto">
-                  <span className="font-mono text-[11px] tabular-nums text-zinc-300">
-                    00:{Math.floor(Math.min(currentTime, TOTAL_VIDEO_SEC)).toString().padStart(2, '0')} / 00:31
-                  </span>
-
-                  <div className="flex items-center gap-5">
-                    <button
-                      type="button"
-                      onClick={handleToggleMute}
-                      aria-label={muted ? 'Unmute film audio' : 'Mute film audio'}
-                      className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-zinc-200 transition-colors hover:text-[#E65A5A]"
-                    >
-                      {muted ? (
-                        <>
-                          <VolumeX className="h-3.5 w-3.5" /> Muted
-                        </>
-                      ) : (
-                        <>
-                          <Volume2 className="h-3.5 w-3.5 text-[#E65A5A]" /> Sound On
-                        </>
-                      )}
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={handleSkip}
-                      className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-200 transition-colors hover:text-[#E65A5A]"
-                    >
-                      Skip →
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div className="h-[2px] w-full overflow-hidden bg-white/15">
-                <div
-                  className="h-full bg-[#E65A5A] transition-[width] duration-150 ease-linear"
-                  style={{ width: `${progressRatio * 100}%` }}
-                />
-              </div>
-            </div>
+            <button
+              type="button"
+              onClick={handleSkip}
+              className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#F0ECE1]/70 transition-colors hover:text-[#E65A5A]"
+            >
+              Skip
+            </button>
           </div>
         </motion.div>
       )}
