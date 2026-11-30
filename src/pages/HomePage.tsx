@@ -10,6 +10,7 @@ import { MagneticButton } from '../components/ui/MagneticButton';
 import { ClubCrest } from '../components/ui/ClubCrest';
 import { IntroPhase, StadiumIntro } from '../components/hero/StadiumIntro';
 import { useStore } from '../context/StoreContext';
+import { stadiumAudio } from '../utils/stadiumAudio';
 
 const HERO_SHOWCASE_IDS = ['rm-home-26', 'mufc-home-26', 'rsa-home-26', 'lfc-home-26', 'acm-home-26'];
 
@@ -23,15 +24,15 @@ export default function HomePage() {
   const [introPhase, setIntroPhase] = useState<IntroPhase>(() => {
     if (typeof window === 'undefined') return 'complete';
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'complete';
-    const seen = sessionStorage.getItem('kitlocker_pitch_intro_seen');
-    return seen ? 'complete' : 'ready';
+    const seen = sessionStorage.getItem('kitlocker_hero_film_seen');
+    return seen ? 'complete' : 'playing';
   });
 
   const handlePhaseChange = (next: IntroPhase) => {
     setIntroPhase(next);
     if (next === 'complete') {
       try {
-        sessionStorage.setItem('kitlocker_pitch_intro_seen', '1');
+        sessionStorage.setItem('kitlocker_hero_film_seen', '1');
       } catch {
         /* ignore */
       }
@@ -39,8 +40,9 @@ export default function HomePage() {
   };
 
   const replayIntro = () => {
+    void stadiumAudio.unlock();
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    setIntroPhase('tunnel');
+    setIntroPhase('playing');
   };
 
   const heroProduct = getProductById(HERO_SHOWCASE_IDS[heroIndex]) ?? FEATURED_DROPS[0];
@@ -59,19 +61,12 @@ export default function HomePage() {
   const saProducts = JERSEY_PRODUCTS.filter((p) => p.clubSlug === 'south-africa');
   const vaultHighlights = JERSEY_PRODUCTS.filter((p) => p.isRetro).slice(0, 4);
 
-  const isRevealed = introPhase === 'boom' || introPhase === 'complete';
+  const isRevealed = introPhase === 'complete';
 
   return (
     <div className="bg-[#08111E]">
-      {/* 10-Second Stadium Walkout Film */}
-      <StadiumIntro
-        phase={introPhase}
-        onPhaseChange={handlePhaseChange}
-        clubColor={heroProduct.clubColor}
-        kitImageUrl={heroProduct.imageUrl}
-        kitName={heroProduct.name}
-        clubName={heroProduct.club}
-      />
+      {/* Gemini Matchday Launch Film + Synchronized WEAR. THE. GAME. Finale */}
+      <StadiumIntro phase={introPhase} onPhaseChange={handlePhaseChange} />
 
       {/* ======================== 1. HERO SECTION (MOBILE-FIRST EDITORIAL) ======================== */}
       <section
@@ -215,10 +210,10 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={replayIntro}
-                className="hidden items-center gap-1.5 py-4 font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-400 transition-colors hover:text-white md:inline-flex"
+                className="inline-flex items-center gap-1.5 py-4 font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-400 transition-colors hover:text-white"
               >
                 <Play className="h-3 w-3 fill-current" />
-                Walkout Film
+                <span className="hidden sm:inline">Watch</span> Film
               </button>
             </div>
           </div>
